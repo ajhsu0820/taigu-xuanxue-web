@@ -1,0 +1,3709 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>台股玄學預測</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  button, select, input { min-height: 2.5rem; font: inherit; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    --bg:#eef0f2; --panel:#ffffff; --panel2:#f6f7f8; --ink:#1b2027; --muted:#5d6672;
+    --line:#dde1e6; --accent:#b8351f; --accent-ink:#ffffff; --gold:#9a6b1e;
+    --up:#c0392b; --up-bg:#fbeae7; --down:#0e7a4f; --down-bg:#e4f3ec;
+    --up-strong:#a52a1c; --up-soft:#cd5f4c; --up-soft-bg:#fdf0ed;
+    --down-strong:#085c3a; --down-soft:#2f8a64; --down-soft-bg:#edf6f1;
+    --flat:#8a6d1f; --flat-bg:#f6efdb; --rest:#7a828c; --rest-bg:#eceef0;
+    --wood:#2e8b57; --fire:#c0392b; --earth:#b07d2b; --metal:#8d99a6; --water:#2b6cb0;
+    --shadow:0 10px 30px rgba(20,26,34,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10141a; --panel:#1a2029; --panel2:#151b23; --ink:#ece7dc; --muted:#9aa5b1;
+      --line:#2b333f; --accent:#d84f35; --gold:#d3a44e;
+      --up:#f0765f; --up-bg:#3a211c; --down:#3fbf8f; --down-bg:#173128;
+      --up-strong:#f0765f; --up-soft:#f2a08e; --up-soft-bg:#2e211d;
+      --down-strong:#3fbf8f; --down-soft:#7fd6b2; --down-soft-bg:#16261f;
+      --flat:#e0bc62; --flat-bg:#332b16; --rest:#8b95a1; --rest-bg:#222933;
+      --wood:#4cc38a; --fire:#f0765f; --earth:#e0a44e; --metal:#b6c2cf; --water:#63a4d6;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1060px;margin:0 auto;padding:18px 16px 40px}
+  .serif{font-family:"Noto Serif TC","Songti TC",serif}
+
+  .intro{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:4px 2px 14px}
+  .intro h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.7rem;margin:0;letter-spacing:.04em}
+  .intro p{margin:0;color:var(--muted);font-size:.95rem}
+  .intro .seal{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:6px;
+    background:var(--accent);color:#fff;font-family:"Noto Serif TC",serif;font-weight:900;font-size:1rem;align-self:center}
+
+  .app-banner{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;
+    background:var(--flat-bg);border:1px solid var(--line);border-radius:10px;
+    padding:6px 12px;margin:0 0 12px;font-size:.82rem;line-height:1.45}
+  .app-banner .badge{display:inline-grid;place-items:center;padding:0 7px;border-radius:5px;
+    background:var(--accent);color:#fff;
+    font-weight:700;font-size:.72rem;letter-spacing:.18em;text-indent:.18em;white-space:nowrap}
+  .app-banner .msg{flex:1 1 240px;min-width:0}
+  .app-banner .msg strong{font-weight:700;font-size:.82rem}
+  .app-banner .msg span{color:var(--muted);font-size:.82rem}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:12px}
+  .seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+  .seg button{border:0;background:transparent;color:var(--muted);padding:6px 20px;border-radius:999px;
+    cursor:pointer;font-weight:700;font-size:1rem;min-height:40px;white-space:nowrap;
+    transition:background .18s ease,color .18s ease}
+  /* 選中膠囊底色：層級分頁紅底白字，與 iOS 底部選單選中樣式一致 */
+  .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);
+    box-shadow:0 2px 8px rgba(184,53,31,.28)}
+  @media (prefers-reduced-motion: reduce){.seg button{transition:none}}
+  .seg.ver button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .seg button[hidden]{display:none}
+  #mode-turning,#mode-personal{padding:6px 14px}
+  [hidden]{display:none!important}
+
+  .picker{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);
+    border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .picker label{font-weight:700;color:var(--muted);font-size:.9rem}
+  .picker select,.picker input[type="date"]{background:var(--panel2);color:var(--ink);
+    border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:1rem}
+  .btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:10px;
+    padding:6px 14px;cursor:pointer;font-weight:600}
+  .btn:hover{border-color:var(--gold)}
+  .picker .spacer{flex:1}
+  .picker .hint{color:var(--muted);font-size:.85rem}
+
+  .result{background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:22px 22px 18px;margin-bottom:16px;position:relative;overflow:hidden}
+  .result::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;
+    background:linear-gradient(90deg,var(--wood),var(--fire),var(--earth),var(--metal),var(--water))}
+  .ctx{color:var(--muted);font-size:.95rem;margin-bottom:2px}
+  .ctx b{color:var(--ink)}
+  .ctx .nowrap{white-space:nowrap}
+  /* 流日趨勢卡：底色為該日在本節氣月內的相對強弱（同轉折日曆色階、濃度減半），
+     與下方每日格同色系，點格子進來顏色不斷層；休市灰底 */
+  .verdict-card{border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px}
+  .verdict-card .oneline{background:var(--panel)}
+  .verdict{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:8px 0 4px}
+  .trend{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.15;letter-spacing:.02em}
+  .trend.up{color:var(--up)} .trend.down{color:var(--down)} .trend.flat{color:var(--flat)} .trend.rest{color:var(--rest)}
+  .trend.up-strong,.arrow.up-strong{color:var(--up-strong)} .trend.up-soft,.arrow.up-soft{color:var(--up-soft)}
+  .trend.down-soft,.arrow.down-soft{color:var(--down-soft)} .trend.down-strong,.arrow.down-strong{color:var(--down-strong)}
+  .arrow{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1}
+  .arrow.up{color:var(--up)} .arrow.down{color:var(--down)} .arrow.flat{color:var(--flat)} .arrow.rest{color:var(--rest)}
+  .pattern{font-size:1.15rem;font-weight:700}
+  .pattern small{display:block;color:var(--muted);font-weight:500;font-size:.9rem}
+  .oneline{margin:12px 0 0;padding:12px 14px;background:var(--panel2);border-radius:12px;
+    font-family:"Noto Serif TC",serif;font-size:1.08rem;font-weight:700}
+  .disclaimer{margin:12px 0 0;color:var(--muted);font-size:.85rem}
+
+  .share-btn{border:0;background:var(--accent);color:var(--accent-ink);border-radius:999px;
+    padding:8px 22px;cursor:pointer;font-weight:700;font-size:1rem;min-height:44px}
+  .share-btn:hover{filter:brightness(1.08)}
+  .intro .share-top{margin-left:auto;padding:3px 14px;min-height:34px;font-size:.88rem;white-space:nowrap}
+
+  .share-modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+    padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    background:rgba(16,20,26,.62)}
+  .share-modal[hidden]{display:none!important}
+  .share-panel{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);width:min(460px,100%);max-height:100%;overflow-y:auto;padding:18px 18px 16px}
+  .share-panel h2{font-family:"Noto Serif TC",serif;font-size:1.2rem;margin:0 0 4px}
+  .share-panel .sub{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+  .share-preview{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel2);
+    -webkit-touch-callout:default}
+  .share-loading{display:grid;place-items:center;aspect-ratio:4/5;border:1px solid var(--line);border-radius:12px;
+    background:var(--panel2);color:var(--muted);font-weight:700}
+  .share-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+  .share-actions .btn{flex:1 1 auto;min-height:44px}
+  .share-actions .btn:disabled{opacity:.5;cursor:default}
+  .share-actions .share-btn{flex:1 1 100%}
+  .share-caption{width:100%;margin:12px 0 0;background:var(--panel2);color:var(--ink);
+    border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:.92rem;line-height:1.6;resize:vertical}
+  .share-status{margin:10px 0 0;color:var(--muted);font-size:.88rem;min-height:1.4em}
+  /* 下載 PNG 是真實連結（非程式模擬點擊），樣式與按鈕一致；
+     不可加 font:inherit，會把 .btn 的 font-weight:600 蓋成細體 */
+  .share-actions a.btn{display:inline-flex;align-items:center;justify-content:center;
+    text-decoration:none}
+  .share-actions a.btn[aria-disabled="true"]{opacity:.5;cursor:default}
+  /* 手機存圖備援：全螢幕大圖，長按儲存 */
+  .share-save{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;
+    align-items:center;gap:12px;overflow-y:auto;padding:16px;
+    padding-bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    background:rgba(16,20,26,.88)}
+  .share-save[hidden]{display:none!important}
+  .share-save p{margin:0;color:#fff;font-weight:700;font-size:1rem;text-align:center;line-height:1.55}
+  .share-save img{display:block;width:min(460px,100%);height:auto;border-radius:12px;background:#fff;
+    -webkit-touch-callout:default}
+  .share-save .btn{min-height:44px;padding:8px 26px}
+
+  .hist{margin:14px 0 0;padding:14px 16px 12px;border:1.5px dashed var(--gold);border-radius:14px;background:var(--panel)}
+  .hist-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px}
+  .hist-head h3{font-family:"Noto Serif TC",serif;font-size:1.08rem;margin:0}
+  .hist-head .sample{color:var(--muted);font-size:.85rem;font-weight:700}
+  .hist-stats{display:grid;grid-template-columns:.85fr .95fr 1.35fr;gap:10px;margin:12px 0 4px}
+  .hist-stat .lab{color:var(--muted);font-size:.82rem;font-weight:700;white-space:nowrap}
+  .hist-stat .val{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.15rem,4.5vw,1.6rem);line-height:1.3;white-space:nowrap}
+  .hist-stat .val.up{color:var(--up)} .hist-stat .val.down{color:var(--down)} .hist-stat .val.flat{color:var(--flat)}
+  .hist-band{position:relative;height:22px;margin:14px 2px 4px;border-radius:7px;background:var(--panel2);border:1px solid var(--line)}
+  .hist-range{position:absolute;top:0;bottom:0;border-radius:6px}
+  .hist-range.up{background:var(--up-bg);box-shadow:inset 0 0 0 1.5px var(--up)}
+  .hist-range.down{background:var(--down-bg);box-shadow:inset 0 0 0 1.5px var(--down)}
+  .hist-range.flat{background:var(--flat-bg);box-shadow:inset 0 0 0 1.5px var(--flat)}
+  .hist-zero{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--rest);border-radius:2px}
+  .hist-median{position:absolute;top:-6px;bottom:-6px;width:5px;margin-left:-2.5px;border-radius:3px}
+  .hist-median.up{background:var(--up)} .hist-median.down{background:var(--down)} .hist-median.flat{background:var(--flat)}
+  .hist-scale{position:relative;height:1.3em;color:var(--muted);font-size:.8rem;font-weight:600}
+  .hist-scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  .hist-scale .lo{left:0;transform:none} .hist-scale .hi{left:100%;transform:translateX(-100%)}
+  .hist-note{margin:8px 0 0;color:var(--muted);font-size:.85rem}
+  .hist-empty{margin:8px 0 0;color:var(--muted);font-size:.95rem}
+
+  .pathchart{margin:14px 0 0;padding:14px 16px 12px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+  .pathchart-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px}
+  .pathchart-head h3{font-family:"Noto Serif TC",serif;font-size:1.08rem;margin:0}
+  .pathchart-head .sample{color:var(--muted);font-size:.85rem;font-weight:700}
+  .pathchart svg{width:100%;height:auto;display:block;margin-top:4px}
+  .pathchart .pt{cursor:pointer}
+  .pathchart-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:2px;color:var(--muted);font-size:.88rem}
+  .pathchart-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .pathchart-note{margin:8px 0 0;color:var(--muted);font-size:.85rem}
+  /* 「非大盤走勢重現」置於標題正下方醒目呈現，避免埋在圖下小字說明末尾被漏看 */
+  .pathchart-warn{margin:8px 0 2px;padding:7px 12px;border-radius:10px;
+    background:var(--flat-bg);color:var(--ink);font-size:.95rem;font-weight:700;line-height:1.5}
+  .pathchart-warn span{color:var(--muted);font-weight:500}
+
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 4px}
+  .pillars.two{grid-template-columns:repeat(2,1fr)}
+  .pillars.one{grid-template-columns:minmax(140px,240px)}
+  .pillar{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+  .pillar .lab{color:var(--muted);font-size:.85rem;font-weight:700;letter-spacing:.35em;text-indent:.35em}
+  .pillar .gz{font-family:"Noto Serif TC",serif;font-weight:900;font-size:2.3rem;line-height:1.3}
+  .pillar .el{font-size:.9rem;color:var(--muted)}
+  .pillar .hidden{font-size:.82rem;color:var(--muted)}
+
+  .full h3{font-family:"Noto Serif TC",serif;font-size:1.15rem;margin:22px 0 8px;
+    display:flex;align-items:center;gap:10px}
+  .full h3::after{content:"";flex:1;height:1px;background:var(--line)}
+  .full ul{margin:0;padding-left:1.25em}
+  .full li{margin:5px 0}
+  .full p{margin:6px 0}
+  .bars{display:grid;gap:8px;margin-top:6px}
+  .bar{display:grid;grid-template-columns:2em 1fr 3.2em;align-items:center;gap:10px}
+  .bar .name{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.1rem;text-align:center}
+  .bar .track{height:14px;border-radius:7px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+  .bar .fill{height:100%;border-radius:7px;transition:width .35s ease}
+  .bar .tag{color:var(--muted);font-size:.88rem;font-weight:700}
+  @media (prefers-reduced-motion: reduce){.bar .fill{transition:none}}
+
+  .explore{background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:18px 20px 20px}
+  .explore h2{font-family:"Noto Serif TC",serif;font-size:1.2rem;margin:0 0 4px}
+  .explore .sub{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+  .months{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .month-card{text-align:left;border:1px solid var(--line);background:var(--panel2);color:var(--ink);
+    border-radius:14px;padding:12px 14px;cursor:pointer;min-height:44px}
+  .month-card:hover{border-color:var(--gold)}
+  .month-card[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  .month-card .gz{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.5rem;line-height:1.25}
+  .month-card .range{color:var(--muted);font-size:.82rem}
+  .tagchip{display:inline-block;margin-top:6px;padding:1px 10px;border-radius:999px;font-size:.85rem;font-weight:700}
+  .tagchip.up{background:var(--up-bg);color:var(--up)}
+  .tagchip.down{background:var(--down-bg);color:var(--down)}
+  .tagchip.flat{background:var(--flat-bg);color:var(--flat)}
+  .tagchip.rest{background:var(--rest-bg);color:var(--rest)}
+  .tagchip.up-strong{background:var(--up-bg);color:var(--up-strong)}
+  .tagchip.up-soft{background:var(--up-soft-bg);color:var(--up-soft)}
+  .tagchip.down-soft{background:var(--down-soft-bg);color:var(--down-soft)}
+  .tagchip.down-strong{background:var(--down-bg);color:var(--down-strong)}
+
+  .cal-head,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .cal-head{margin-bottom:6px}
+  .cal-head div{text-align:center;color:var(--muted);font-weight:700;font-size:.88rem;padding:2px 0}
+  .day{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;
+    padding:7px 4px 6px;cursor:pointer;text-align:center;min-height:64px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0}
+  .day .dgz,.day .dtag{max-width:100%;overflow-wrap:anywhere}
+  .day:hover{border-color:var(--gold)}
+  .day[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  .day .dnum{font-weight:700;font-size:1rem;line-height:1.25}
+  .day .dgz{font-family:"Noto Serif TC",serif;font-size:.92rem;color:var(--muted);line-height:1.3}
+  .day .dtag{font-size:.76rem;font-weight:700;line-height:1.35}
+  .day.up .dtag{color:var(--up)} .day.down .dtag{color:var(--down)} .day.flat .dtag{color:var(--flat)}
+  .day.up-strong .dtag{color:var(--up-strong)} .day.up-soft .dtag{color:var(--up-soft)}
+  .day.down-soft .dtag{color:var(--down-soft)} .day.down-strong .dtag{color:var(--down-strong)}
+  .day.rest{opacity:.62;background:var(--rest-bg)} .day.rest .dtag{color:var(--rest)}
+  .day.blank{border:0;background:transparent;cursor:default;min-height:0}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;color:var(--muted);font-size:.88rem}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .chart-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:16px 20px 10px;margin-bottom:16px}
+  .chart-card h2{font-family:"Noto Serif TC",serif;font-size:1.15rem;margin:0}
+  .chart-card .sub{color:var(--muted);font-size:.88rem;margin:2px 0 6px}
+  .chart-card svg{width:100%;height:auto;display:block}
+  .chart-card .pt{cursor:pointer}
+
+  .turning{background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:18px 20px 16px;margin-bottom:16px}
+  .turning h2{font-family:"Noto Serif TC",serif;font-size:1.2rem;margin:0 0 4px}
+  .turning .sub{color:var(--muted);font-size:.9rem;margin:0;max-width:34em}
+  .turning-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 16px}
+  .turn-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .turn-controls label{font-weight:700;color:var(--muted);font-size:.9rem}
+  .turn-controls input[type="date"]{background:var(--panel2);color:var(--ink);
+    border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:1rem}
+  .turning .seg button{padding:6px 16px;font-size:.95rem}
+  .turn-rank{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:14px 0 16px}
+  .turn-col h3{font-family:"Noto Serif TC",serif;font-size:1.05rem;margin:6px 0 8px}
+  .turn-list{display:grid;gap:8px}
+  .turn-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer}
+  .turn-row:hover{border-color:var(--gold)}
+  .turn-row[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  .turn-num{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;
+    background:var(--panel);border:1px solid var(--line);
+    font-family:"Noto Serif TC",serif;font-weight:900;font-size:.95rem}
+  .turn-main{flex:1;min-width:0}
+  .turn-main b{display:block;line-height:1.35}
+  .turn-main small{display:block;color:var(--muted);font-size:.82rem;line-height:1.45}
+  .turn-row .tagchip{margin-top:0;flex:none;background:var(--panel)}
+  .heat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .heat-cell{position:relative;border:1px solid var(--line);color:var(--ink);border-radius:12px;
+    padding:6px 4px;cursor:pointer;text-align:center;min-height:64px;min-width:0;
+    display:flex;flex-direction:column;align-items:center;gap:0;background:var(--panel2)}
+  .heat-cell:hover{border-color:var(--gold)}
+  .heat-cell[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  .heat-top{display:flex;justify-content:space-between;align-items:center;width:100%;min-width:0;gap:2px;min-height:1.3em}
+  .heat-cell .dnum{margin-left:2px;font-weight:700;font-size:.98rem;line-height:1.25;white-space:nowrap;min-width:0}
+  .heat-cell .dgz{font-family:"Noto Serif TC",serif;font-size:.92rem;color:var(--muted);line-height:1.3;max-width:100%;overflow-wrap:anywhere}
+  .heat-cell .dtag{font-size:.76rem;font-weight:700;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+  .heat-cell .dtag.up{color:var(--up)} .heat-cell .dtag.down{color:var(--down)} .heat-cell .dtag.flat{color:var(--flat)}
+  .heat-cell .dtag.up-strong{color:var(--up-strong)} .heat-cell .dtag.up-soft{color:var(--up-soft)}
+  .heat-cell .dtag.down-soft{color:var(--down-soft)} .heat-cell .dtag.down-strong{color:var(--down-strong)}
+  .heat-cell.rest{opacity:.62} .heat-cell.rest .dtag{color:var(--rest)}
+  .heat-badge{flex:none;padding:0 4px;border-radius:999px;
+    background:var(--panel);border:1px solid var(--line);
+    font-size:.65rem;font-weight:800;line-height:1.55}
+  .heat-badge.up{color:var(--up)} .heat-badge.down{color:var(--down)}
+  .turn-note{margin:10px 0 0;color:var(--muted);font-size:.85rem}
+  .turn-teaser{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+  .turn-teaser .btn{flex:none}
+  .turn-controls select{background:var(--panel2);color:var(--ink);
+    border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:1rem}
+  .us-block{margin-top:16px;scroll-margin-top:12px}
+  .us-jump-row{margin:12px 0 0}
+  .us-jump{border:1.5px solid var(--gold);background:var(--flat-bg);color:var(--gold);
+    border-radius:999px;padding:6px 18px;cursor:pointer;font-weight:700;font-size:.95rem;min-height:40px}
+  .us-jump:hover{filter:brightness(1.04)}
+  .us-share{padding:6px 16px;min-height:40px;font-size:.92rem;white-space:nowrap}
+  .us-idx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  .us-card{border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:12px 14px}
+  .us-card h4{font-family:"Noto Serif TC",serif;font-size:1.05rem;margin:0 0 6px}
+  .us-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0}
+  .us-row .lab{color:var(--muted);font-size:.88rem;font-weight:700;white-space:nowrap}
+  .us-row .val{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.08rem;white-space:nowrap}
+  .us-row .val.up{color:var(--up)} .us-row .val.down{color:var(--down)} .us-row .val.flat{color:var(--flat)}
+  .us-card .empty{color:var(--muted);font-size:.92rem;margin:2px 0}
+  .backtest{background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:18px 20px 16px;margin-top:16px}
+  .backtest-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 16px}
+  .backtest h2{font-family:"Noto Serif TC",serif;font-size:1.2rem;margin:0 0 4px}
+  .backtest .sub{color:var(--muted);font-size:.9rem;margin:0;max-width:36em}
+  .bt-rows{display:grid;gap:16px;margin:16px 0 4px}
+  .bt-row .bt-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+  .bt-row .bt-name{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.05rem}
+  .bt-row .bt-sample{color:var(--muted);font-size:.85rem;font-weight:700}
+  .bt-row .bt-hit{margin-left:auto;font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.5rem;color:var(--up);line-height:1.2;white-space:nowrap}
+  .bt-bars{display:grid;gap:5px;margin-top:6px}
+  .bt-bar{display:grid;grid-template-columns:5.2em 1fr 3.4em;align-items:center;gap:10px;font-size:.85rem}
+  .bt-bar .lab{color:var(--muted);font-weight:700;white-space:nowrap}
+  .bt-bar .track{height:12px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+  .bt-bar .fill{height:100%;border-radius:6px;background:var(--accent)}
+  .bt-bar.base .fill{background:var(--rest)}
+  .bt-bar .val{font-weight:700;white-space:nowrap}
+  .bt-note{margin:12px 0 0;color:var(--muted);font-size:.88rem;line-height:1.7}
+  .pillars.four{grid-template-columns:repeat(4,1fr)}
+  .pillars.three{grid-template-columns:repeat(3,1fr)}
+  /* 出生資料表單固定欄位：出生日期佔一列（桌機半寬），時辰與性別並排等寬，
+     不用 auto-fit 讓欄位在手機上忽寬忽窄、標籤對不齊 */
+  .pf-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 4px}
+  .pf-field{min-width:0}
+  .pf-field label{display:block;font-weight:700;color:var(--muted);font-size:.9rem;margin-bottom:4px}
+  .pf-field input[type="date"],.pf-field select{width:100%;min-width:0;background:var(--panel2);color:var(--ink);
+    border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:1rem}
+  .pf-field.pf-birth{grid-column:span 2}
+  .pf-ymd{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:6px}
+  @media (max-width:560px){
+    .pf-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pf-field.pf-birth{grid-column:1/-1}
+  }
+  .pf-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .pf-actions .share-btn{padding:8px 26px}
+  .profile-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:18px 0 2px}
+  .profile-bar .who{font-weight:700}
+  .profile-bar .spacer{flex:1}
+  .profile-actions{display:flex;gap:8px}
+  .fav-line{margin:10px 0 0;font-size:.98rem}
+  .fav-line .fav{color:var(--up);font-weight:800}
+  .fav-line .avoid{color:var(--down);font-weight:800}
+  /* 論斷日期固定兩列：日期一列、前一日／今天／後一日等寬一列，
+     按鈕不再因換行散落左右（「今天」常駐，今日時停用，版面不跳動） */
+  .pd-controls{display:grid;gap:8px;margin:14px 0 4px}
+  .pd-date-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+  .pd-controls label{font-weight:700;color:var(--muted);font-size:.9rem;white-space:nowrap}
+  .pd-controls input[type="date"]{flex:1 1 160px;max-width:230px;min-width:0;background:var(--panel2);color:var(--ink);
+    border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:1rem}
+  .pd-controls .pd-hint{color:var(--muted);font-size:.85rem}
+  .pd-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .pd-nav .btn{width:100%;min-height:44px;padding:6px 8px;white-space:nowrap}
+  .pd-nav .btn:disabled{opacity:.45;cursor:default}
+  /* 個人順逆評分卡：置於個人流日最上方，評比分一眼可見；
+     刻度 -4（逆勢）到 +4（順勢），標記點為當日總分 */
+  .score-hero{margin-top:12px;border:1px solid var(--line);border-radius:16px;
+    padding:16px 18px 14px;background:var(--panel2)}
+  .score-hero.up{background:var(--up-bg)}
+  .score-hero.down{background:var(--down-bg)}
+  .score-hero.flat{background:var(--flat-bg)}
+  .score-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 18px}
+  .score-lab{color:var(--muted);font-weight:700;letter-spacing:.18em;font-size:.88rem}
+  .score-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:2px}
+  .score-word{font-family:"Noto Serif TC",serif;font-weight:900;
+    font-size:clamp(1.9rem,6.5vw,2.7rem);line-height:1.2;white-space:nowrap}
+  .score-num{font-family:"Noto Serif TC",serif;font-weight:900;
+    font-size:clamp(2.7rem,9vw,3.8rem);line-height:1;white-space:nowrap}
+  .score-hero.up .score-word,.score-hero.up .score-num{color:var(--up)}
+  .score-hero.down .score-word,.score-hero.down .score-num{color:var(--down)}
+  .score-hero.flat .score-word,.score-hero.flat .score-num{color:var(--flat)}
+  .score-break{display:flex;flex-wrap:wrap;gap:8px}
+  .score-chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;
+    padding:4px 14px;font-weight:700;white-space:nowrap}
+  .score-chip b{font-family:"Noto Serif TC",serif;font-size:1.08rem}
+  .score-scale{position:relative;height:10px;border-radius:5px;background:var(--panel);
+    border:1px solid var(--line);margin:18px 2px 6px}
+  .score-zero{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--rest)}
+  .score-marker{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;
+    transform:translate(-50%,-50%);border:3px solid var(--panel);
+    box-shadow:0 1px 5px rgba(20,26,34,.3)}
+  .score-hero.up .score-marker{background:var(--up)}
+  .score-hero.down .score-marker{background:var(--down)}
+  .score-hero.flat .score-marker{background:var(--flat)}
+  .score-ticks{display:flex;justify-content:space-between;color:var(--muted);
+    font-size:.8rem;font-weight:700;padding:0 2px}
+  .score-hero .oneline{background:var(--panel);margin-top:12px}
+  .pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .pd-card{border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:14px 16px}
+  .pd-card .lab{color:var(--muted);font-size:.85rem;font-weight:700;letter-spacing:.2em}
+  .pd-card .big{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.3}
+  .pd-card .big.up{color:var(--up)} .pd-card .big.down{color:var(--down)}
+  .pd-card .big.flat{color:var(--flat)} .pd-card .big.rest{color:var(--rest)}
+  .pd-card .big.up-strong{color:var(--up-strong)} .pd-card .big.up-soft{color:var(--up-soft)}
+  .pd-card .big.down-soft{color:var(--down-soft)} .pd-card .big.down-strong{color:var(--down-strong)}
+  .pd-card .sub2{color:var(--muted);font-size:.92rem}
+  .sihua-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+  .sihua-item{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:9px 13px}
+  .sihua-item b{font-family:"Noto Serif TC",serif;font-size:1.05rem}
+  .sihua-item .hua-lu{color:var(--up)} .sihua-item .hua-ji{color:var(--down)}
+  .sihua-item small{display:block;color:var(--muted);font-size:.86rem;line-height:1.5}
+  @media (max-width:560px){
+    .pillars.four{grid-template-columns:repeat(2,1fr)}
+    .pd-grid{grid-template-columns:1fr}
+    .sihua-list{grid-template-columns:1fr}
+  }
+  footer{color:var(--muted);font-size:.85rem;margin:18px 4px 0;line-height:1.7}
+  .foot-link{border:0;background:none;padding:0;color:var(--accent);font:inherit;font-weight:700;
+    text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:0}
+  @media (max-width:560px){
+    .wrap{padding:14px 12px 32px}
+    .result{padding:18px 16px 14px}
+    .seg button{padding:6px 12px;font-size:.95rem;white-space:nowrap}
+    .day{min-height:58px;padding:5px 2px}
+    .day .dgz{font-size:.82rem}
+    .pillar .gz{font-size:1.9rem}
+    .turning{padding:16px 14px 14px}
+    .backtest{padding:16px 14px 14px}
+    .turn-rank{grid-template-columns:1fr}
+    .us-idx{grid-template-columns:1fr}
+    #mode-turning,#mode-personal{padding:6px 8px}
+    .cal-head,.cal,.heat{gap:4px}
+    .heat-cell{min-height:58px;padding:5px 1px}
+    .heat-cell .dnum{margin-left:0;font-size:.9rem}
+    .heat-badge{padding:0 3px;font-size:.6rem}
+    .heat-cell .dgz{font-size:.78rem}
+    .heat-cell .dtag{font-size:.72rem}
+    /* 手機版控制列改整齊堆疊：層級籤一整列等寬、版本籤一整列等寬，
+       不再靠 flex 換行把按鈕擠散 */
+    .controls{flex-direction:column;align-items:stretch;gap:8px}
+    .controls .seg{display:flex;width:100%}
+    .controls .seg button{flex:1 1 0;min-width:0;padding:6px 2px;font-size:.92rem}
+    /* 層級分頁依字數分配寬度：日／月／年單字窄膠囊，轉折日曆／個人流日寬膠囊，
+       五個全開（專業版）時不擠壓四字標籤，選中膠囊比例也一致 */
+    .controls .seg.modes button{flex:.65 1 0}
+    .controls .seg.modes #mode-turning,.controls .seg.modes #mode-personal{flex:1.45 1 0}
+    /* 日期選擇列改兩欄格：標籤與輸入整列，按鈕兩兩等寬並排 */
+    .picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .picker label{grid-column:1/-1}
+    .picker select,.picker input[type="date"]{grid-column:1/-1;width:100%;min-width:0}
+    .picker .spacer{display:none}
+    .picker .btn{width:100%;min-height:44px;white-space:nowrap}
+    .picker .hint{align-self:center}
+    .turn-controls{width:100%}
+    .turn-controls .seg{display:flex;flex:1 1 140px}
+    .turn-controls .seg button{flex:1 1 0;min-width:0}
+    .turn-controls input[type="date"]{flex:1 1 140px;min-width:0}
+    .pd-controls .pd-hint{flex-basis:100%}
+    .pd-controls input[type="date"]{max-width:none}
+    .profile-actions{flex-basis:100%}
+    .profile-actions .btn{flex:1 1 0;min-height:44px}
+    .score-hero{padding:14px 14px 12px}
+    .score-break{flex-basis:100%}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="intro">
+    <span class="seal" aria-hidden="true">卦</span>
+    <h1>台股玄學預測</h1>
+    <button type="button" class="share-btn share-top" id="btn-share-top">分享圖卡</button>
+  </div>
+
+  <aside class="app-banner" aria-label="iOS App 上架預告">
+    <span class="badge">預告</span>
+    <p class="msg" style="margin:0">
+      <strong>iOS App 即將上架，專業版將改為 App 內購買</strong><span>——目前網頁版專業版仍免費開放，歡迎先體驗完整論斷。</span>
+    </p>
+  </aside>
+
+  <div class="controls">
+    <!-- 分頁順序與 iOS 底部選單統一：日／月／年／轉折日曆／個人流日，今日最常用放第一 -->
+    <div class="seg modes" role="group" aria-label="選擇層級">
+      <button type="button" id="mode-day" aria-pressed="true">日</button>
+      <button type="button" id="mode-month" aria-pressed="false">月</button>
+      <button type="button" id="mode-year" aria-pressed="false">年</button>
+      <button type="button" id="mode-turning" aria-pressed="false" hidden>轉折日曆</button>
+      <button type="button" id="mode-personal" aria-pressed="false" hidden>個人流日</button>
+    </div>
+    <div class="seg ver" role="group" aria-label="選擇版本">
+      <button type="button" id="ver-brief" aria-pressed="true">簡易版</button>
+      <button type="button" id="ver-full" aria-pressed="false">專業版</button>
+    </div>
+  </div>
+
+  <div class="picker" id="picker"></div>
+
+  <section class="result" id="result" aria-live="polite"></section>
+
+  <section class="turning" id="turning" hidden></section>
+
+  <section class="turning" id="personal" hidden></section>
+
+  <section class="chart-card" id="chart"></section>
+
+  <section class="explore" id="explore"></section>
+
+  <section class="turning us-block" id="us" hidden aria-label="美股流年"></section>
+
+  <section class="backtest" id="backtest" hidden aria-labelledby="backtest-title">
+    <div class="backtest-head">
+      <div>
+        <h2 id="backtest-title">回測透明</h2>
+        <p class="sub">把這套方法過去的方向命中率攤開，連不強的地方一起。每項都附「一直猜漲」的對照基準——大盤本來就漲多跌少，只贏基準一點點的，我們就寫一點點。</p>
+      </div>
+      <button type="button" class="btn" id="backtest-close">收起</button>
+    </div>
+    <div class="bt-rows">
+      <div class="bt-row">
+        <div class="bt-top"><span class="bt-name">台股流年</span><span class="bt-sample">2006–2025 完整流年，方向命中 15/18（震盪 2 年不計）</span><span class="bt-hit">83.3%</span></div>
+        <div class="bt-bars">
+          <div class="bt-bar"><span class="lab">本方法</span><span class="track"><span class="fill" style="display:block;width:83.3%"></span></span><span class="val">83.3%</span></div>
+          <div class="bt-bar base"><span class="lab">一直猜漲</span><span class="track"><span class="fill" style="display:block;width:70%"></span></span><span class="val">70.0%</span></div>
+        </div>
+      </div>
+      <div class="bt-row">
+        <div class="bt-top"><span class="bt-name">台股流月</span><span class="bt-sample">2006–2025 共 240 個節氣月，方向命中 129/203（震盪月不計）</span><span class="bt-hit">63.5%</span></div>
+        <div class="bt-bars">
+          <div class="bt-bar"><span class="lab">本方法</span><span class="track"><span class="fill" style="display:block;width:63.5%"></span></span><span class="val">63.5%</span></div>
+          <div class="bt-bar base"><span class="lab">一直猜漲</span><span class="track"><span class="fill" style="display:block;width:60.4%"></span></span><span class="val">60.4%</span></div>
+        </div>
+      </div>
+      <div class="bt-row">
+        <div class="bt-top"><span class="bt-name">台股流日</span><span class="bt-sample">2021/12/20–2026/12/18，方向命中 635/1128（震盪日不計）——老實說，僅略高於一直猜漲的基準，接近隨機</span><span class="bt-hit">56.3%</span></div>
+        <div class="bt-bars">
+          <div class="bt-bar"><span class="lab">本方法</span><span class="track"><span class="fill" style="display:block;width:56.3%"></span></span><span class="val">56.3%</span></div>
+          <div class="bt-bar base"><span class="lab">一直猜漲</span><span class="track"><span class="fill" style="display:block;width:55.4%"></span></span><span class="val">55.4%</span></div>
+        </div>
+      </div>
+      <div class="bt-row">
+        <div class="bt-top"><span class="bt-name">美股流年</span><span class="bt-sample">2006–2025 完整流年，S&amp;P 500 方向命中 16/18（震盪 2 年不計）</span><span class="bt-hit">88.9%</span></div>
+        <div class="bt-bars">
+          <div class="bt-bar"><span class="lab">本方法</span><span class="track"><span class="fill" style="display:block;width:88.9%"></span></span><span class="val">88.9%</span></div>
+          <div class="bt-bar base"><span class="lab">一直猜漲</span><span class="track"><span class="fill" style="display:block;width:75%"></span></span><span class="val">75.0%</span></div>
+        </div>
+        <p class="bt-note" style="margin-top:6px">同期間費城半導體（SOX）方向命中 15/18＝83.3%，一直猜漲基準 60.0%；Nasdaq 綜合 15/18、道瓊工業 16/18。美股流月、流日回測不成立，所以只做流年。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="foot"></footer>
+</main>
+
+<div class="share-modal" id="share-modal" hidden>
+  <div class="share-panel" role="dialog" aria-modal="true" aria-labelledby="share-title">
+    <h2 id="share-title">分享圖卡</h2>
+    <p class="sub" id="share-sub">直式圖片，Threads／IG 都合用。專業版圖卡會多五行力量。</p>
+    <div class="share-loading" id="share-loading">圖卡產生中…</div>
+    <img class="share-preview" id="share-preview" alt="分享圖卡預覽" hidden>
+    <div class="share-actions">
+      <button type="button" class="share-btn" id="share-native" hidden>分享圖片</button>
+      <a class="btn" id="share-download" download aria-disabled="true">下載 PNG</a>
+      <button type="button" class="btn" id="share-copy-img">複製圖片</button>
+      <button type="button" class="btn" id="share-copy">複製貼文文字</button>
+      <button type="button" class="btn" id="share-close">關閉</button>
+    </div>
+    <textarea class="share-caption" id="share-caption" rows="5" readonly aria-label="貼文文字"></textarea>
+    <p class="share-status" id="share-status" aria-live="polite"></p>
+  </div>
+</div>
+
+<div class="share-save" id="share-save" hidden>
+  <p>長按下方圖片，選「儲存圖片」<br>即可存到相簿。</p>
+  <img id="share-save-img" alt="分享圖卡，長按儲存">
+  <button type="button" class="btn" id="share-save-close">返回</button>
+</div>
+
+<script>
+"use strict";
+/* ---------- 基本資料 ---------- */
+var STEMS = "甲乙丙丁戊己庚辛壬癸".split("");
+var BRANCHES = "子丑寅卯辰巳午未申酉戌亥".split("");
+var STEM_EL = [0,0,1,1,2,2,3,3,4,4];            // 木木火火土土金金水水
+var BR_EL   = [4,2,0,0,2,1,1,2,3,3,2,4];        // 子水丑土寅木卯木辰土巳火午火未土申金酉金戌土亥水
+var EL = ["木","火","土","金","水"];
+var EL_COLOR = ["var(--wood)","var(--fire)","var(--earth)","var(--metal)","var(--water)"];
+var HIDDEN = {0:[9],1:[5,9,7],2:[0,2,4],3:[1],4:[4,1,9],5:[2,6,4],6:[3,5],7:[5,3,1],8:[6,8,4],9:[7],10:[4,7,3],11:[8,0]};
+var HIDDEN_W = [1,.6,.3]; // 本氣、中氣、餘氣（單藏干時取1）
+/* 節（月令交接）：名稱、太陽黃經、月支、約略日期 */
+var JIE = [
+  {name:"立春", lon:315, br:2,  m:2,  d:4},
+  {name:"驚蟄", lon:345, br:3,  m:3,  d:6},
+  {name:"清明", lon:15,  br:4,  m:4,  d:5},
+  {name:"立夏", lon:45,  br:5,  m:5,  d:6},
+  {name:"芒種", lon:75,  br:6,  m:6,  d:6},
+  {name:"小暑", lon:105, br:7,  m:7,  d:7},
+  {name:"立秋", lon:135, br:8,  m:8,  d:8},
+  {name:"白露", lon:165, br:9,  m:9,  d:8},
+  {name:"寒露", lon:195, br:10, m:10, d:8},
+  {name:"立冬", lon:225, br:11, m:11, d:7},
+  {name:"大雪", lon:255, br:0,  m:12, d:7},
+  {name:"小寒", lon:285, br:1,  m:1,  d:6}
+];
+/* 台股休市日（證交所公告，2025–2027 平日） */
+var HOLIDAYS = {
+  "2025-01-01":"開國紀念日","2025-01-23":"春節前僅辦理結算交割","2025-01-24":"春節前僅辦理結算交割",
+  "2025-01-27":"農曆春節調整放假","2025-01-28":"農曆除夕","2025-01-29":"農曆春節","2025-01-30":"農曆春節","2025-01-31":"農曆春節",
+  "2025-02-28":"和平紀念日","2025-04-03":"兒童節及民族掃墓節補假","2025-04-04":"兒童節及民族掃墓節",
+  "2025-05-01":"勞動節","2025-05-30":"端午節補假","2025-09-29":"教師節補假","2025-10-06":"中秋節",
+  "2025-10-10":"國慶日","2025-10-24":"臺灣光復節補假","2025-12-25":"行憲紀念日",
+  "2026-01-01":"開國紀念日","2026-02-12":"春節前僅辦理結算交割","2026-02-13":"春節前僅辦理結算交割",
+  "2026-02-16":"農曆除夕","2026-02-17":"農曆春節","2026-02-18":"農曆春節","2026-02-19":"農曆春節","2026-02-20":"農曆春節補假",
+  "2026-02-27":"和平紀念日補假","2026-04-03":"兒童節補假","2026-04-06":"民族掃墓節補假",
+  "2026-05-01":"勞動節","2026-06-19":"端午節","2026-09-25":"中秋節","2026-09-28":"教師節",
+  "2026-10-09":"國慶日補假","2026-10-26":"臺灣光復暨金門古寧頭大捷紀念日補假","2026-12-25":"行憲紀念日",
+  "2027-01-01":"開國紀念日","2027-02-02":"春節前僅辦理結算交割","2027-02-03":"春節前僅辦理結算交割",
+  "2027-02-04":"農曆春節","2027-02-05":"農曆除夕","2027-02-08":"農曆春節","2027-02-09":"農曆春節補假","2027-02-10":"農曆春節補假",
+  "2027-03-01":"和平紀念日補假","2027-04-05":"民族掃墓節","2027-04-06":"兒童節補假",
+  "2027-04-30":"勞動節補假","2027-06-09":"端午節","2027-09-15":"中秋節","2027-09-28":"教師節",
+  "2027-10-11":"國慶日補假","2027-10-25":"臺灣光復暨金門古寧頭大捷紀念日",
+  "2027-12-24":"行憲紀念日補假","2027-12-31":"開國紀念日補假"
+};
+/* 2025–2027 以外年份：固定假日推估（含週末補假），農曆節日未計 */
+var FIXED_HOLIDAYS = [[1,1,"開國紀念日"],[2,28,"和平紀念日"],[4,4,"兒童節"],[4,5,"民族掃墓節"],
+  [5,1,"勞動節"],[9,28,"教師節"],[10,10,"國慶日"],[10,25,"臺灣光復節"],[12,25,"行憲紀念日"]];
+
+/* ---------- 日期工具 ---------- */
+function pad(n){ return (n<10?"0":"")+n; }
+function iso(y,m,d){ return y+"-"+pad(m)+"-"+pad(d); }
+function parseISO(s){ var p=s.split("-"); return {y:+p[0], m:+p[1], d:+p[2]}; }
+function utcMs(y,m,d){ return Date.UTC(y,m-1,d); }
+function addDays(s,n){
+  var p=parseISO(s), t=new Date(utcMs(p.y,p.m,p.d)+n*86400000);
+  return iso(t.getUTCFullYear(), t.getUTCMonth()+1, t.getUTCDate());
+}
+function weekday(s){ var p=parseISO(s); return new Date(utcMs(p.y,p.m,p.d)).getUTCDay(); }
+var WD = "日一二三四五六";
+function fmtDate(s){ var p=parseISO(s); return p.y+" 年 "+p.m+" 月 "+p.d+" 日（週"+WD[weekday(s)]+"）"; }
+function fmtShort(s){ var p=parseISO(s); return p.y+"/"+pad(p.m)+"/"+pad(p.d); }
+
+/* ---------- 節氣時刻（太陽黃經） ---------- */
+function sunLon(ms){
+  var jd = ms/86400000 + 2440587.5;
+  var T = (jd - 2451545.0)/36525;
+  var L0 = (280.46646 + T*(36000.76983 + 0.0003032*T)) % 360;
+  var M = (357.52911 + T*(35999.05029 - 0.0001537*T)) * Math.PI/180;
+  var C = (1.914602 - T*(0.004817+0.000014*T))*Math.sin(M)
+        + (0.019993 - 0.000101*T)*Math.sin(2*M) + 0.000289*Math.sin(3*M);
+  var omega = (125.04 - 1934.136*T) * Math.PI/180;
+  var app = L0 + C - 0.00569 - 0.00478*Math.sin(omega);
+  return ((app % 360) + 360) % 360;
+}
+var jieCache = {};
+function jieInstant(calYear, idx){ /* 第 idx 個節在西曆 calYear 年的交節時刻(ms) */
+  var key = calYear+"-"+idx;
+  if (jieCache[key]) return jieCache[key];
+  var j = JIE[idx], center = Date.UTC(calYear, j.m-1, j.d);
+  function diff(ms){ return ((sunLon(ms)-j.lon+540)%360)-180; }
+  var lo = center-12*86400000, hi = center+12*86400000;
+  for (var i=0;i<50;i++){ var mid=(lo+hi)/2; if (diff(mid)<0) lo=mid; else hi=mid; }
+  jieCache[key]=hi; return hi;
+}
+/* 交節後第一個交易時段所在日期（台北時間；收盤後交節則次日生效） */
+function jieEffectiveDate(calYear, idx){
+  var t = new Date(jieInstant(calYear,idx) + 8*3600000); /* 台北時間 */
+  var s = iso(t.getUTCFullYear(), t.getUTCMonth()+1, t.getUTCDate());
+  var mins = t.getUTCHours()*60 + t.getUTCMinutes();
+  return mins > 13*60+30 ? addDays(s,1) : s;
+}
+
+/* ---------- 干支 ---------- */
+function yearPillar(baziYear){
+  return {stem: ((baziYear-4)%10+10)%10, branch: ((baziYear-4)%12+12)%12};
+}
+function monthPillar(baziYear, monthIdx){ /* monthIdx 0=寅月 … 11=丑月；五虎遁 */
+  var ys = yearPillar(baziYear).stem;
+  var base = ((ys%5)*2+2)%10;
+  return {stem:(base+monthIdx)%10, branch:(2+monthIdx)%12};
+}
+var DAY_ANCHOR = utcMs(2026,12,16); /* 2026-12-16 甲子日 */
+function dayPillar(s){
+  var p=parseISO(s);
+  var diff = Math.round((utcMs(p.y,p.m,p.d)-DAY_ANCHOR)/86400000);
+  var idx = ((diff%60)+60)%60;
+  return {stem: idx%10, branch: idx%12};
+}
+function gz(p){ return STEMS[p.stem]+BRANCHES[p.branch]; }
+/* 某日期所屬的八字年與節氣月（以當日收盤時刻判定交節） */
+function locate(s){
+  var p=parseISO(s);
+  var instant = utcMs(p.y,p.m,p.d) + 5.5*3600000; /* 台北 13:30 */
+  var best=null;
+  for (var cy=p.y-1; cy<=p.y+1; cy++){
+    for (var i=0;i<12;i++){
+      var t=jieInstant(cy,i);
+      if (t<=instant && (!best || t>best.t)) best={t:t, calYear:cy, jieIdx:i};
+    }
+  }
+  var baziYear = best.jieIdx===11 ? best.calYear-1 : best.calYear; /* 小寒屬前一年丑月 */
+  return {baziYear:baziYear, monthIdx:best.jieIdx};
+}
+/* 八字年 Y 的十二個節氣月：起訖日期與干支 */
+function monthsOfYear(Y){
+  var out=[];
+  for (var i=0;i<12;i++){
+    var calYear = i===11 ? Y+1 : Y;
+    var start = jieEffectiveDate(calYear,i);
+    var nextCal = i===11 ? Y+1 : (i===10 ? Y+1 : Y);
+    var nextIdx = (i+1)%12;
+    var end = addDays(jieEffectiveDate(nextCal,nextIdx),-1);
+    out.push({idx:i, jie:JIE[i].name, pillar:monthPillar(Y,i), start:start, end:end});
+  }
+  return out;
+}
+
+/* ---------- 交易日 ---------- */
+function holidayName(s){
+  if (HOLIDAYS[s]) return HOLIDAYS[s];
+  var p=parseISO(s);
+  if (p.y>=2025 && p.y<=2027) return null;
+  for (var i=0;i<FIXED_HOLIDAYS.length;i++){
+    var f=FIXED_HOLIDAYS[i], base=iso(p.y,f[0],f[1]), wd=weekday(base), obs=base;
+    if (wd===6) obs=addDays(base,-1); else if (wd===0) obs=addDays(base,1);
+    if (obs===s) return f[2]+(obs!==base?"補假":"")+"（推估）";
+  }
+  return null;
+}
+function restReason(s){
+  var wd=weekday(s), h=holidayName(s);
+  if (h) return h;
+  if (wd===0||wd===6) return "週末休市";
+  return null;
+}
+function isTradingDay(s){ return !restReason(s); }
+function nextTradingDay(s){ var t=addDays(s,1); while(!isTradingDay(t)) t=addDays(t,1); return t; }
+
+/* ---------- 論斷核心 ---------- */
+var EL_VAL = [1.15, 1.5, -0.25, -0.7, 0.25]; /* 木生火、火主動能、土洩火悶盤、金收斂整理（流年金 -0.7，收斂不等於必跌）、水流動性；流月溫和校準（金 -0.45、火 1.0、水 0.75、分數 +0.10）與流日溫和校準（金 -0.15、水 0.50、偏多門檻 0.03）見 analyze，流年不動 */
+var EL_MEANING = [
+  "木主生發：資金活水與題材擴散，生火助漲",
+  "火主人氣與動能：旺則攻勢強，過旺易過熱回吐",
+  "土主承接與整理：旺則悶盤量縮、漲勢鈍化",
+  "金主收斂整理：獲利了結與避險，剋木傷生發之氣，但收斂不等於必跌",
+  "水主流動性：生木助修復，過旺則剋火壓盤"
+];
+var GENERATES = [[0,1,"木生火","生發之氣助燃人氣，漲勢有續航"],
+                 [1,2,"火生土","動能轉入承接整理，攻勢鈍化"],
+                 [2,3,"土生金","整理中醞釀收斂，追價意願降溫"],
+                 [3,4,"金生水","避險情緒轉為流動性觀望"],
+                 [4,0,"水生木","流動性滋養生發，利止跌修復"]];
+var CONTROLS  = [[4,1,"水剋火","流動性與避險情緒壓制人氣"],
+                 [3,0,"金剋木","收斂之氣砍傷生發，題材熄火"],
+                 [2,4,"土剋水","資金被悶住，追價意願打折"],
+                 [1,3,"火剋金","人氣攻克收斂之氣，多空交戰激烈"],
+                 [0,2,"木剋土","生發之氣鬆動悶盤，整理中有突破機會"]];
+var HE_PAIRS = {"0-1":"合土","2-11":"合木","3-10":"合火","4-9":"合金","5-8":"合水","6-7":"合土"};
+var SANHE = [{br:[8,0,4], el:4, name:"申子辰水局"},{br:[11,3,7], el:0, name:"亥卯未木局"},
+             {br:[2,6,10], el:1, name:"寅午戌火局"},{br:[5,9,1], el:3, name:"巳酉丑金局"}];
+var XING_PAIRS = {"2-5":1,"5-8":1,"2-8":1,"1-10":1,"10-7":1,"1-7":1,"0-3":1};
+var SELF_XING = {4:1,6:1,9:1,11:1,0:1};
+
+function analyze(pillars){ /* pillars: [{label,stem,branch,weight}] */
+  var strength=[0,0,0,0,0], i, j;
+  pillars.forEach(function(p){
+    strength[STEM_EL[p.stem]] += 1.0*p.weight;
+    strength[BR_EL[p.branch]] += 1.1*p.weight;
+    var hid=HIDDEN[p.branch];
+    hid.forEach(function(h,k){
+      strength[STEM_EL[h]] += 0.35*(hid.length===1?1:HIDDEN_W[k])*p.weight;
+    });
+  });
+  var total=strength.reduce(function(a,b){return a+b;},0);
+  var share=strength.map(function(v){return v/total;});
+  var isDay = pillars.length===3;   /* 流日三層論斷 */
+  var isMonth = pillars.length===2; /* 流月兩層論斷（流年＋流月） */
+  var score=0;
+  /* 近10年回測溫和校準（流年不動）：
+     流月：金 -0.45、火 1.0、水 0.75、分數整體加 0.10；
+           木火相生、水生木加分不計（見下方生剋調整），
+           水占比逾45%超出部分扣分由2.5倍降回0.5倍，
+           看資金方向的金占比門檻由35%提高到40%。
+     流日：偏多門檻由0.09降到0.03、水由0.25提高到0.50、
+           金由-0.30減輕到-0.15（金主收斂整理，不等於必跌）；
+           強勢門檻維持 0.65、開高震盪防開高走低校準不動 */
+  for (i=0;i<5;i++){
+    var v=EL_VAL[i];
+    if (isMonth && i===1) v=1.0;
+    else if (isMonth && i===3) v=-0.45;
+    else if (isMonth && i===4) v=0.75;
+    else if (isDay && i===3) v=-0.15;
+    else if (isDay && i===4) v=0.50;
+    score += share[i]*v;
+  }
+  if (isMonth) score += 0.10;
+  /* 生剋調整（流月溫和校準：木火相生、水生木加分不計，流年、流日維持） */
+  if (!isMonth){
+    score += 0.35*Math.min(share[0],share[1]);   /* 木火相生 */
+    score += 0.20*Math.min(share[4],share[0]);   /* 水生木 */
+  }
+  score -= 0.55*Math.min(share[4],share[1]);   /* 水剋火 */
+  score -= 0.35*Math.min(share[3],share[0]);   /* 金剋木 */
+  score -= 0.25*Math.min(share[2],share[4]);   /* 土剋水 */
+  score -= 0.10*Math.min(share[1],share[3]);   /* 火剋金交戰 */
+  /* 過旺 */
+  if (share[1]>0.45) score -= (share[1]-0.45)*0.5;
+  if (share[2]>0.38) score -= (share[2]-0.38)*0.6;
+  if (share[3]>0.38) score -= (share[3]-0.38)*0.6;
+  /* 水過旺扣分：流日水占比逾45%時超出部分扣2.5倍；
+     流月溫和校準由2.5倍降回0.5倍，與流年相同；
+     水旺生木本偏多，過旺則水勢壓盤、剋火 */
+  var waterExcessDay = isDay && share[4]>0.45;
+  var waterExcessMonth = isMonth && share[4]>0.45;
+  if (share[4]>0.45) score -= (share[4]-0.45)*(isDay ? 2.5 : 0.5);
+  /* 土極旺洩火：土占比逾45%時加重扣分，火氣動能被土洩去（回測校準） */
+  var earthExtreme = share[2] > 0.45;
+  if (earthExtreme) score -= 1.2 * Math.min(share[1], share[2]-0.45);
+  /* 流年天干校準（依天干統計表）：甲、丙、丁、癸年上漲機率100%，年論斷加0.25分；
+     己年上漲機率80%，但己土本身土重、原分數偏低，加0.90分使己年至少偏多震盪、己丑年偏多；
+     乙年上漲機率40%、偏空，年論斷扣0.70分使乙未年（如2015年）論斷偏空；
+     戊年上漲機率40%、偏空機率較高（不看平均漲幅，2008戊子年大跌），
+     年論斷扣0.95分使戊年論斷偏空（戊寅、戊午亦落到偏空，2028戊申年偏空，
+     且戊年不套下方金水旺「看資金方向」字樣，見 metalWater）；
+     壬年上漲機率20%、跌多，年論斷扣0.95分（取代原壬年扣0.3分）。
+     只套用於年的論斷（單一流年柱），流月（年＋月）、流日（年＋月＋日）論斷不套 */
+  var YEAR_STEM_CALIB = {0:0.25, 1:-0.70, 2:0.25, 3:0.25, 4:-0.95, 5:0.90, 9:0.25, 8:-0.95};
+  var yearStemCalib = pillars.length===1 ? (YEAR_STEM_CALIB[pillars[0].stem] || 0) : 0;
+  score += yearStemCalib;
+  /* 沖合刑 */
+  var relations=[], clash=0, he=0, xing=0;
+  for (i=0;i<pillars.length;i++) for (j=i+1;j<pillars.length;j++){
+    var a=pillars[i], b=pillars[j];
+    var key=Math.min(a.branch,b.branch)+"-"+Math.max(a.branch,b.branch);
+    var pair=a.label+BRANCHES[a.branch]+"與"+b.label+BRANCHES[b.branch];
+    if (a.branch!==b.branch && Math.abs(a.branch-b.branch)===6){
+      clash++; score-=0.08;
+      relations.push({type:"沖", pair:pair,
+        ziWu:(a.branch===0&&b.branch===6)||(a.branch===6&&b.branch===0),
+        ziWuMonth:((a.branch===0&&b.branch===6)||(a.branch===6&&b.branch===0))
+          && ((a.label==="流年"&&b.label==="流月")||(a.label==="流月"&&b.label==="流年"))});
+    } else if (HE_PAIRS[key]){
+      he++; score+=0.06;
+      relations.push({type:"合", text:pair+HE_PAIRS[key]+"：合則穩，承接力道增強、拉回有人接"});
+    } else if (a.branch===b.branch && SELF_XING[a.branch]){
+      xing++; score-=0.03;
+      relations.push({type:"刑", text:pair+"自刑：情緒反覆、走勢糾結"});
+    } else if (XING_PAIRS[key]){
+      xing++; score-=0.05;
+      relations.push({type:"刑", text:pair+"相刑：多空互不相讓，震盪磨人"});
+    }
+  }
+  /* 三合半合 */
+  var branches=pillars.map(function(p){return p.branch;});
+  SANHE.forEach(function(g){
+    var present=g.br.filter(function(br){return branches.indexOf(br)>=0;});
+    if (present.length>=2){
+      var bonus=[0.08,0.12,0,-0.10,-0.06][g.el];
+      var drainedFire = earthExtreme && g.el===1; /* 土極旺洩火，半合火不加分 */
+      if (drainedFire) bonus=0;
+      score+=bonus;
+      relations.push({type:"半合", text:present.map(function(br){return BRANCHES[br];}).join("")+"半合"+g.name.slice(3)+"（"+g.name+"）："
+        +(drainedFire ? "土極旺洩火，火氣被土洩去，半合火不成勢"
+                      : EL[g.el]+"氣成局放大，"+EL_MEANING[g.el].split("：")[1])});
+    }
+  });
+  relations.forEach(function(r){
+    if (r.type==="沖" && r.ziWu)
+      r.text=r.pair+"相沖（子午沖）：水火相沖最烈，注意探底風險，防急殺探底與衝高回落，震盪幅度放大";
+    else if (r.type==="沖")
+      r.text=r.pair+"相沖：沖則動，"+(score>=0?"高檔震盪加劇、防衝高回落":"探底震盪、亦有沖出反彈的機會");
+  });
+  var ziWuMonth = relations.some(function(r){ return r.ziWuMonth; });
+  var ziWuAny = relations.some(function(r){ return r.ziWu; });
+  /* 趨勢（強勢偏多門檻0.65從嚴；流日溫和校準偏多門檻由0.09降到0.03，
+     流年、流月維持0.09） */
+  var upThreshold = isDay ? 0.03 : 0.09;
+  var trend, dir;
+  if (score>=0.65){ trend="強勢偏多"; dir="up"; }
+  else if (score>=0.30){ trend="偏多"; dir="up"; }
+  else if (score>=upThreshold){ trend="偏多震盪"; dir="up"; }
+  else if (score>=-0.10){ trend="震盪整理"; dir="flat"; }
+  else if (score>=-0.28){ trend="偏空震盪"; dir="down"; }
+  else if (score>=-0.5){ trend="偏空"; dir="down"; }
+  else { trend="弱勢偏空"; dir="down"; }
+  /* 型態分類 */
+  var cat;
+  if (score>=0.65) cat=(clash>0||share[1]>0.36)?"strong_hot":"strong";
+  else if (score>=0.30) cat=share[2]>0.15?"up_consolidate":"up";
+  else if (score>=upThreshold) cat=share[4]>0.30?"dip_recover":(share[2]>0.15?"up_consolidate":(clash>0?"volatile_up":"up"));
+  else if (score>=-0.10) cat=share[2]>0.18?"flat_earth":"flat";
+  else if (score>=-0.28) cat=he>0?"down_rebound":"down_volatile";
+  else if (score>=-0.5) cat="down";
+  else cat="weak";
+  /* 型態校準（只套流日）：偏多以上、木火合計逾55%且火占33%以上，攻勢強易開高，
+     但遇子午沖水火相沖壓制人氣（如2026-12-18丙寅日，丙午年庚子月），
+     盤中型態改「開高震盪，防開高走低」，示意圖同步畫開高衝高後回落
+     （分數與趨勢標籤不變，僅型態與示意圖校準） */
+  var fireZiWuDay = pillars.length===3 && dir==="up" && score>=0.30
+    && share[1]>=0.33 && (share[0]+share[1])>=0.55 && ziWuAny;
+  if (fireZiWuDay) cat="strong_hot";
+  /* 標籤校準：木火合計逾60%且幾乎無水（水占比不到3%）時無水制火，
+     型態改「先盛後震、防漲多回吐」，強勢標籤降一級（分數與方向不變） */
+  var overheat = (share[0]+share[1] > 0.60) && share[4] < 0.03;
+  if (overheat && dir==="up"){
+    if (trend==="強勢偏多") trend="偏多";
+    cat="overheat";
+  }
+  /* 標籤校準：木占50%以上且火不到10%時木旺無火洩秀，
+     強勢偏多降一級為偏多（分數與方向不變） */
+  var woodNoFire = share[0] >= 0.50 && share[1] < 0.10;
+  var woodNoFireDowngraded = false;
+  if (woodNoFire && trend==="強勢偏多"){
+    trend="偏多";
+    woodNoFireDowngraded=true;
+    if (cat==="strong") cat="up";
+  }
+  /* 整理月波動校準：震盪整理但金木交戰（木、金各占15%以上）或沖刑明顯時，
+     月內型態改「大幅震盪、方向未明」（趨勢標籤與分數不變，僅月層級套用） */
+  var metalWoodClash = Math.min(share[0], share[3]) >= 0.15;
+  var volatileFlat = dir==="flat" && (metalWoodClash || clash>0 || xing>0);
+  /* 金水旺字樣校準：流年、流月、流日都套。原論偏空，且金占比達門檻、有水、
+     金水合計45%以上（如2020庚子、2021辛丑年）時，不寫死偏空，趨勢改「看資金方向」，
+     型態與一句話論「金水旺、資金面為主，看資金方向」（分數不變，僅字樣校準）。
+     流月溫和校準：金占比門檻由35%提高到40%；流年、流日維持35%（流年不動）。
+     例外：戊年年論斷已扣分到偏空，不套此字樣（如2028戊申年論偏空，
+     不改「看資金方向」）；流月、流日論斷不受此例外影響 */
+  var metalWater = dir==="down"
+    && !(pillars.length===1 && pillars[0].stem===4)
+    && share[3]>=(isMonth?0.40:0.35) && share[4]>0 && (share[3]+share[4])>=0.45;
+  if (metalWater){ trend="看資金方向"; dir="flat"; cat="flat"; }
+  /* 溫和版三：流日土極旺（土占比逾45%）且不論偏多時，盤中型態論
+     「土重壓盤、反彈有限」，示意圖同步畫反彈受壓、震盪走低
+     （趨勢標籤與分數不變；土重日子未必開低，不寫開低走低；
+       論偏多的土極旺日與金水旺看資金方向者不套，流月土重悶盤字樣不動） */
+  var earthPressDay = isDay && earthExtreme && dir!=="up" && !metalWater;
+  return {strength:strength, share:share, score:score, trend:trend, dir:dir, cat:cat,
+          metalWater:metalWater, isDay:isDay, isMonth:isMonth,
+          waterExcessDay:waterExcessDay, waterExcessMonth:waterExcessMonth,
+          earthPressDay:earthPressDay,
+          relations:relations, clash:clash, he:he, xing:xing, earthExtreme:earthExtreme,
+          yearStemCalib:yearStemCalib,
+          yearStemCalibStem:yearStemCalib ? pillars[0].stem : -1,
+          overheat:overheat, woodNoFire:woodNoFire, woodNoFireDowngraded:woodNoFireDowngraded,
+          ziWuMonth:ziWuMonth, fireZiWuDay:fireZiWuDay,
+          metalWoodClash:metalWoodClash, volatileFlat:volatileFlat};
+}
+var PATTERNS = {
+  overheat:     {day:"先盛後震、防漲多回吐", month:"先盛後震、防漲多回吐", year:"先盛後震、防漲多回吐"},
+  strong_hot:   {day:"開高震盪，防開高走低", month:"先盛後震，防漲多回吐", year:"先盛後震，火旺過熱防回吐"},
+  /* 流日保守版：強勢型態由「強勢上攻，拉回有限」改論「震盪走高、防拉回」，
+     示意圖同步畫震盪走高、中段明顯拉回後再攻（月、年字樣不動） */
+  strong:       {day:"震盪走高、防拉回",     month:"震盪走高，拉回有撐",   year:"震盪走高，多頭格局"},
+  /* 溫和版四：流日開高震盪改論「開高震盪，防開高走低」，示意圖同步畫開高衝高後震盪回落（月、年字樣不動） */
+  up_consolidate:{day:"開高震盪，防開高走低",  month:"高檔整理、換手後再攻", year:"高檔整理、進三退一"},
+  up:           {day:"震盪走高",             month:"震盪走高",             year:"震盪走高"},
+  dip_recover:  {day:"開低走高，止跌回穩",   month:"先蹲後跳，止跌回穩",   year:"先蹲後跳，築底回升"},
+  volatile_up:  {day:"大幅震盪，偏多看待",   month:"大幅震盪，偏多看待",   year:"大幅震盪，偏多看待"},
+  flat_earth:   {day:"區間整理、量縮悶盤",   month:"區間整理、悶盤築底",   year:"區間整理、以盤代跌"},
+  flat:         {day:"震盪整理，多空拉鋸",   month:"震盪整理，多空拉鋸",   year:"震盪整理，多空拉鋸"},
+  down_rebound: {day:"開低走高，止跌反彈",   month:"先探底、後反彈",       year:"先探底、後反彈"},
+  down_volatile:{day:"偏空震盪，反彈有限",   month:"偏空震盪，反彈有限",   year:"偏空震盪，反彈有限"},
+  down:         {day:"開低走低，弱勢整理",   month:"震盪走低，弱勢整理",   year:"震盪走低，弱勢整理"},
+  weak:         {day:"弱勢下探，謹慎保守",   month:"弱勢下探，謹慎保守",   year:"弱勢格局，謹慎保守"}
+};
+function patternText(a, period){
+  /* 金水旺（流年、流月、流日都套）：型態論金水旺、資金面為主，看資金方向，不寫死偏空 */
+  /* 土極旺月份：型態論土重悶盤、方向未明（僅改型態字樣，趨勢標籤與分數不變） */
+  var base=a.metalWater ? "金水旺、資金面為主，看資金方向"
+         : (period==="day" && a.earthPressDay) ? "土重壓盤、反彈有限"
+         : (period==="month" && a.earthExtreme) ? "土重悶盤、方向未明"
+         : (period==="month" && a.volatileFlat) ? "大幅震盪、方向未明" : PATTERNS[a.cat][period];
+  /* 子午沖月份：型態措辭提醒注意探底風險 */
+  if (a.ziWuMonth) return base+"，注意子午沖探底風險";
+  return base;
+}
+function dominantNote(a){
+  if (a.overheat) return "木火過旺、幾乎無水";
+  var s=a.share, max=0;
+  for (var i=1;i<5;i++) if (s[i]>s[max]) max=i;
+  if (s[0]>0.14 && s[1]>0.22) return "木火相生";
+  if (max===4 && s[0]>0.10) return "水旺生木";
+  if (s[max]<0.24) return "五行拉鋸";
+  return ["木氣生發","火氣旺盛","土重悶盤","金氣收斂","水勢壓盤"][max];
+}
+function oneLine(pillarStr, a, period){
+  /* 金水旺一句話直接用指定字樣（流年、流月、流日都套），避免與趨勢標籤重覆 */
+  if (a.metalWater)
+    return pillarStr+"，金水旺、資金面為主，看資金方向。";
+  /* 土極旺月份型態已含「土重悶盤」、流日土重壓盤型態已含「土重」，
+     主氣改寫土極旺洩火，避免一句重覆 */
+  var note=((period==="month" && a.earthExtreme) || (period==="day" && a.earthPressDay))
+    ? "土極旺洩火" : dominantNote(a);
+  return pillarStr+"，"+note+"，趨勢"+a.trend+"，"+patternText(a,period)+"。";
+}
+function shengKeNotes(a, period){
+  var notes=[], s=a.share;
+  if (a.fireZiWuDay) notes.push("火旺遇子午沖（流日）：木火合計逾五成半、火占三分之一以上，攻勢強易開高，但子午水火相沖壓制人氣，盤中型態論開高震盪、防開高走低（分數與趨勢不變，僅型態與示意圖校準；只套流日）");
+  if (a.overheat) notes.push("木火過旺、幾乎無水：木火合計逾六成且水占比不到3%，無水制火，漲勢易過熱，先盛後震、防漲多回吐");
+  if (a.woodNoFireDowngraded) notes.push("木旺無火洩秀：木占五成以上、火不到一成，生發之氣無火宣洩，強勢標籤降一級為偏多");
+  if (a.isMonth) notes.push("流月溫和校準（近10年回測）：金-0.45、火1.0、水0.75、分數整體加0.10；木火相生與水生木加分不計，水占比逾四成半超出部分扣0.5倍（由2.5倍降回），看資金方向的金占比門檻提高到四成；只套流月，流年不動");
+  if (a.isDay) notes.push("流日溫和校準（近10年回測）：偏多門檻由0.09降到0.03，水由0.25提高到0.50，金由-0.30減輕到-0.15（金主收斂整理、不等於必跌；流月金-0.45、流年維持-0.7）；強勢型態論震盪走高、防拉回，流年不動");
+  if (a.waterExcessDay) notes.push("流日水過旺加重扣分（溫和版）：水占比"+Math.round(s[4]*100)
+    +"%、逾四成半，水勢壓盤剋火，超出部分扣2.5倍（流年扣0.5倍）");
+  if (a.waterExcessMonth) notes.push("流月水過旺扣分（溫和校準）：水占比"+Math.round(s[4]*100)
+    +"%、逾四成半，水勢壓盤剋火，超出部分扣0.5倍（由2.5倍降回，與流年相同）");
+  if (a.earthExtreme) notes.push("土極旺洩火：土占比逾四成半，火氣動能被土洩去，漲勢鈍化轉弱"
+    +(period==="month" ? "，月內型態論土重悶盤、方向未明"
+      : (period==="day" && a.earthPressDay) ? "，盤中型態論土重壓盤、反彈有限（趨勢與分數不變，示意圖同步畫反彈受壓、震盪走低）" : ""));
+  if (a.metalWater) notes.push("金水旺：金水合計占"+Math.round((s[3]+s[4])*100)
+    +"%，金水旺、資金面為主，看資金方向，不寫死偏空（分數不變，僅字樣校準；流月金占比門檻四成，流年、流日三成半）");
+  if (a.yearStemCalib>0) notes.push("流年天干校準：依天干統計，甲、丙、丁、癸年上漲機率100%加0.25分、己年80%加0.90分（己土重原分數偏低，加分使己年至少偏多震盪、己丑年偏多），本年（"+STEMS[a.yearStemCalibStem]+"年）論斷加"+a.yearStemCalib.toFixed(2)+"分；此校準只套用於年，流月、流日不加");
+  if (a.yearStemCalib<0) notes.push(a.yearStemCalibStem===1
+    ? "流年天干校準：依天干統計，乙年上漲機率40%、偏空，乙年年論斷扣0.70分，使乙未年（如2015年）論斷偏空；此校準只套用於年，流月、流日不扣"
+    : a.yearStemCalibStem===4
+    ? "流年天干校準：依天干統計，戊年上漲機率40%、偏空機率較高（不看平均漲幅，2008戊子年大跌），戊年年論斷扣0.95分，使戊年論斷偏空（如2028戊申年偏空，不套金水旺看資金方向）；此校準只套用於年，流月、流日不扣"
+    : "流年天干校準：依天干統計，壬年上漲機率20%、跌多，壬年年論斷扣0.95分；此校準只套用於年，流月、流日不扣");
+  GENERATES.forEach(function(g){
+    if (a.earthExtreme && g[0]===1 && g[1]===2) return; /* 已由土極旺洩火說明 */
+    if (s[g[0]]>0.09 && s[g[1]]>0.09) notes.push(g[2]+"："+g[3]);
+  });
+  CONTROLS.forEach(function(g){
+    if (s[g[0]]>0.09 && s[g[1]]>0.09) notes.push(g[2]+"："+g[3]);
+  });
+  return notes;
+}
+function strengthTag(v, max){
+  if (v>=max*0.85) return "最旺";
+  if (v>=max*0.55) return "偏旺";
+  if (v>=max*0.3) return "中和";
+  if (v>0.001) return "偏弱";
+  return "缺";
+}
+
+/* ---------- 狀態 ---------- */
+var today = (function(){ var t=new Date(); return iso(t.getFullYear(), t.getMonth()+1, t.getDate()); })();
+var loc0 = locate(today);
+var state = { mode:"day", prevMode:"day", version:"brief", baziYear:loc0.baziYear, monthIdx:loc0.monthIdx, date:today,
+              turningAnchor:today, turningDays:30, personalDate:today };
+var YEAR_MIN=1990, YEAR_MAX=2060;
+
+function pillarsFor(mode){
+  var y=yearPillar(state.baziYear);
+  var list=[{label:"流年", stem:y.stem, branch:y.branch, weight:mode==="day"?0.7:(mode==="month"?0.8:1.0)}];
+  if (mode==="month"||mode==="day"){
+    var m=monthPillar(state.baziYear, state.monthIdx);
+    list.push({label:"流月", stem:m.stem, branch:m.branch, weight:mode==="day"?1.6:1.8});
+  }
+  if (mode==="day"){
+    var d=dayPillar(state.date);
+    list.push({label:"流日", stem:d.stem, branch:d.branch, weight:1.4});
+  }
+  return list;
+}
+function monthInfo(){ return monthsOfYear(state.baziYear)[state.monthIdx]; }
+
+/* ---------- 渲染 ---------- */
+function el(html){ var d=document.createElement("div"); d.innerHTML=html; return d; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function renderPicker(){
+  var p=document.getElementById("picker"), html="";
+  var yearOpts="";
+  var y0=Math.min(YEAR_MIN,state.baziYear), y1=Math.max(YEAR_MAX,state.baziYear);
+  for (var y=y0;y<=y1;y++){
+    yearOpts+='<option value="'+y+'"'+(y===state.baziYear?" selected":"")+'>'+y+" 年（"+gz(yearPillar(y))+"年）</option>";
+  }
+  if (state.mode==="year"){
+    html='<label for="sel-year">流年</label><select id="sel-year">'+yearOpts+"</select>"
+       + '<span class="hint">以立春交節為年界</span><span class="spacer"></span>'
+       + '<button type="button" class="btn" id="btn-thisyear">今年</button>';
+  } else if (state.mode==="month"){
+    var months=monthsOfYear(state.baziYear), opts="";
+    months.forEach(function(m){
+      opts+='<option value="'+m.idx+'"'+(m.idx===state.monthIdx?" selected":"")+">"
+          + gz(m.pillar)+"月（"+m.jie+"起 "+fmtShort(m.start)+"）</option>";
+    });
+    html='<label for="sel-year">流年</label><select id="sel-year">'+yearOpts+"</select>"
+       + '<label for="sel-month">節氣月</label><select id="sel-month">'+opts+"</select>"
+       + '<span class="spacer"></span><button type="button" class="btn" id="btn-thismonth">本月</button>';
+  } else {
+    html='<label for="inp-date">日期</label><input type="date" id="inp-date" value="'+state.date+'">'
+       + '<button type="button" class="btn" id="btn-prev" aria-label="前一日">‹ 前一日</button>'
+       + '<button type="button" class="btn" id="btn-next" aria-label="後一日">後一日 ›</button>'
+       + '<span class="spacer"></span>'
+       + '<button type="button" class="btn" id="btn-today">今天</button>'
+       + '<button type="button" class="btn" id="btn-nexttrade">下一個交易日</button>';
+  }
+  p.innerHTML=html;
+  var sy=document.getElementById("sel-year");
+  if (sy) sy.addEventListener("change",function(){
+    state.baziYear=+sy.value;
+    if (state.mode==="day") syncDateToMonth();
+    render();
+  });
+  var sm=document.getElementById("sel-month");
+  if (sm) sm.addEventListener("change",function(){ state.monthIdx=+sm.value; render(); });
+  var id=document.getElementById("inp-date");
+  if (id) id.addEventListener("change",function(){
+    if (!id.value) return;
+    setDate(id.value); render();
+  });
+  function on(idn,fn){ var b=document.getElementById(idn); if(b) b.addEventListener("click",fn); }
+  on("btn-thisyear",function(){ state.baziYear=locate(today).baziYear; render(); });
+  on("btn-thismonth",function(){ var l=locate(today); state.baziYear=l.baziYear; state.monthIdx=l.monthIdx; render(); });
+  on("btn-prev",function(){ setDate(addDays(state.date,-1)); render(); });
+  on("btn-next",function(){ setDate(addDays(state.date,1)); render(); });
+  on("btn-today",function(){ setDate(today); render(); });
+  on("btn-nexttrade",function(){ setDate(nextTradingDay(state.date)); render(); });
+}
+function setDate(s){
+  state.date=s;
+  var l=locate(s); state.baziYear=l.baziYear; state.monthIdx=l.monthIdx;
+}
+function syncDateToMonth(){
+  var m=monthInfo();
+  if (state.date<m.start || state.date>m.end) state.date=m.start;
+}
+
+function arrowFor(dir){ return dir==="up"?"▲":dir==="down"?"▼":"◆"; }
+
+/* 標籤顏色分級（呈現而已，門檻與論斷不動）：強勢偏多／偏多深紅、
+   偏多震盪淺紅、震盪整理／看資金方向金、偏空震盪淺綠、
+   偏空／弱勢偏空深綠。簡易版趨勢大字、專業版每日表與各處標籤共用，
+   避免偏多月份整片同色紅、看不出強弱層次 */
+function trendClass(trend, dir){
+  if (trend==="強勢偏多" || trend==="偏多") return "up-strong";
+  if (trend==="偏多震盪") return "up-soft";
+  if (trend==="偏空震盪") return "down-soft";
+  if (trend==="偏空" || trend==="弱勢偏空") return "down-strong";
+  if (trend==="震盪整理" || trend==="看資金方向") return "flat";
+  return dir;
+}
+
+/* 相對強弱底色（轉折日曆色階，年、月、日格子共用）：pct 為該格在所屬
+   期間內的強弱百分位（0 最弱、1 最強），紅強、綠弱、中段米黃，
+   越深越極端。底色只表相對強弱，綠色不等於看空，文字才是論斷；
+   標籤文字深淺分級（trendClass）照舊保留，兩套並行不互斥 */
+function relPcts(scores){
+  var sorted=scores.slice().sort(function(x,y){return x-y;});
+  return scores.map(function(s){
+    return scores.length>1 ? sorted.indexOf(s)/(scores.length-1) : 0.5;
+  });
+}
+function heatBg(pct){
+  if (pct>=0.62) return "rgba(192,57,43,"+(0.14+0.30*(pct-0.62)/0.38).toFixed(2)+")";
+  if (pct<=0.38) return "rgba(14,122,79,"+(0.14+0.28*(0.38-pct)/0.38).toFixed(2)+")";
+  return "rgba(176,125,43,0.14)";
+}
+/* 同色階淡版：流日趨勢卡面積大，濃度約減半，色系與每日格一致 */
+function heatBgSoft(pct){
+  if (pct>=0.62) return "rgba(192,57,43,"+(0.07+0.15*(pct-0.62)/0.38).toFixed(2)+")";
+  if (pct<=0.38) return "rgba(14,122,79,"+(0.07+0.14*(0.38-pct)/0.38).toFixed(2)+")";
+  return "rgba(176,125,43,0.08)";
+}
+function relLabel(pct){
+  return pct>=0.62 ? "相對強勢" : pct<=0.38 ? "相對弱勢" : "強弱中段";
+}
+
+/* 歷史同類期間區間統計（台股 1998–2025，依趨勢方向分組；看資金方向歸震盪組） */
+var HIST_STATS = {
+  year: {
+    up:   {n:16,  upPct:75, median:17.3,  lo:7.7,   hi:25.7, scale:40},
+    down: {n:9,   upPct:22, median:-14.4, lo:-35.2, hi:-10.7, scale:40},
+    flat: null /* 樣本僅 3 年，不列區間 */
+  },
+  month: {
+    up:   {n:237, upPct:62, median:1.5,  lo:-2.8, hi:4.6, scale:10},
+    down: {n:42,  upPct:45, median:-0.1, lo:-3.6, hi:3.5, scale:10},
+    flat: {n:57,  upPct:44, median:-0.9, lo:-4.6, hi:2.9, scale:10}
+  }
+};
+function fmtPct(v){ return (v>0?"+":"")+v.toFixed(1)+"%"; }
+function historyRangeHtml(a, period){
+  var isYear = period==="year";
+  var title = isYear ? "歷史同類流年區間" : "歷史同類流月區間";
+  var groupLabel = a.dir==="up" ? "偏多" : a.dir==="down" ? "偏空" : "震盪";
+  var s = HIST_STATS[period][a.dir];
+  if (!s){
+    return '<div class="hist"><div class="hist-head"><h3>'+title+'</h3></div>'
+      + '<p class="hist-empty">1998–2025 年同為震盪的流年樣本不足，不列區間。歷史統計僅供參考，非點數預測。</p></div>';
+  }
+  var unit = isYear ? "年" : "個月";
+  var pos = function(v){ return Math.max(0, Math.min(100, (v+s.scale)/(2*s.scale)*100)); };
+  var rangeText = fmtPct(s.lo)+"～"+fmtPct(s.hi);
+  return '<div class="hist"><div class="hist-head"><h3>'+title+"</h3>"
+    + '<span class="sample">1998–2025 · '+groupLabel+" "+s.n+" "+unit+"</span></div>"
+    + '<div class="hist-stats">'
+    + '<div class="hist-stat"><div class="lab">歷史上漲比例</div><div class="val '+a.dir+'">'+s.upPct+"%</div></div>"
+    + '<div class="hist-stat"><div class="lab">中位漲跌幅</div><div class="val '+a.dir+'">'+fmtPct(s.median)+"</div></div>"
+    + '<div class="hist-stat"><div class="lab">中間一半區間</div><div class="val '+a.dir+'">'+rangeText+"</div></div>"
+    + "</div>"
+    + '<div class="hist-band" role="img" aria-label="中間一半區間 '+rangeText+"，中位數 "+fmtPct(s.median)+'，灰線為 0%">'
+    + '<span class="hist-range '+a.dir+'" style="left:'+pos(s.lo)+"%;width:"+(pos(s.hi)-pos(s.lo))+'%"></span>'
+    + '<span class="hist-zero" style="left:'+pos(0)+'%"></span>'
+    + '<span class="hist-median '+a.dir+'" style="left:'+pos(s.median)+'%"></span>'
+    + "</div>"
+    + '<div class="hist-scale"><span class="lo">-'+s.scale+'%</span><span style="left:'+pos(0)+'%">0%</span>'
+    + '<span class="hi">+'+s.scale+"%</span></div>"
+    + '<p class="hist-note">樣本：1998–2025 年同為'+groupLabel+"的"+(isYear?"流年":"流月")+"共 "+s.n+" "+unit
+    + "。色帶為中間一半區間，粗線為中位數。歷史統計僅供參考，非點數預測。</p></div>";
+}
+
+/* 推演路徑圖（僅專業版流年、流月）：K 線風格＋隨時間變寬的區間帶，不標點數。
+   換算口徑：以期間論斷定整體方向（期末相對起點的高低依期間分數），
+   起伏由更細一層的逐日強弱相對本期平均累計：流月逐日成日 K 線，
+   流年逐日累計、按節氣月彙成月 K 線（一月一根，共十二根），
+   開高低收取月內逐日路徑，弱勢月份在偏多年也會收綠；
+   紅綠實體長度依歷史幅度校準（1998–2025）：上漲年下跌月平均跌幅
+   約為上漲月平均漲幅的八成、下跌日實體約比上漲日長一成多，
+   影線中位數約為實體的三分之一。據此起伏係數放大（流年逐日
+   0.10→0.15、流月 0.75→1.05），下跌段實體再乘倍率（流年月 K
+   1.6、流月日 K 1.3），流月影線縮短（倍率 1.5→0.8），放大總額
+   以均勻微調補回、期末位置不變；流年月 K 倍率依 2006–2025 實際
+   漲跌月幅度校準（下跌月平均跌幅約為上漲月平均漲幅的 1.02 倍，
+   模型綠／紅實體比由 1.3 倍時的約 0.95 對齊到約 1.03），流月
+   下跌日／上漲日約 0.86–1.22，與歷史接近。
+   流年月 K 另設偏空月跌幅下限：月論斷偏空（偏空／偏空震盪／
+   弱勢偏空）且跌幅不足 0.85 單位者補足到 0.85，跌勢通常較急，
+   偏空月不畫成小回檔；如 2026 戊戌月（土極旺洩火、偏空震盪）
+   綠 K 拉長到與一般偏多月紅 K 相當。
+   金水旺看資金方向者期末回起點、區間帶加寬，
+   土重悶盤／大幅震盪方向未明者方向減弱、區間帶加寬，使圖與型態字樣一致。
+   流月區間帶半寬另設上限為路徑全高（收盤路徑含起點的高低差）的 38%，
+   方向未明加寬 1.5 倍後仍受此上限，避免論斷越弱、路徑越平時
+   固定帶寬反蓋過 K 線；流年帶寬不設此上限。
+   影線依型態：開高走低／漲多回吐上影線長，開低走高／探底反彈下影線長，
+   大幅震盪雙影線長，悶盤影線短。縱軸無刻度，非點數預測。 */
+function pathChartHtml(a, period){
+  var isYear = period==="year";
+  var items=[];
+  if (isYear){
+    var y=yearPillar(state.baziYear);
+    monthsOfYear(state.baziYear).forEach(function(m){
+      var ma=analyze([{label:"流年",stem:y.stem,branch:y.branch,weight:0.8},
+                      {label:"流月",stem:m.pillar.stem,branch:m.pillar.branch,weight:1.8}]);
+      var cur=m.start;
+      var item={a:ma, label:gz(m.pillar), extLabel:gz(m.pillar)+"月",
+                monthStart:true, dayScores:[],
+                attr:'data-path-month="'+m.idx+'"',
+                title:gz(m.pillar)+"月 "+fmtShort(m.start)+"～"+fmtShort(m.end)+" "+ma.trend};
+      items.push(item);
+      while (cur<=m.end){
+        if (isTradingDay(cur))
+          item.dayScores.push(analyze(pillarsForDay(cur)).score);
+        cur=addDays(cur,1);
+      }
+    });
+  } else {
+    var m=monthInfo(), cur=m.start;
+    while (cur<=m.end){
+      if (isTradingDay(cur)){
+        var da=analyze(pillarsForDay(cur)), p=parseISO(cur);
+        items.push({a:da, label:p.m+"/"+p.d, extLabel:p.m+"/"+p.d,
+                    attr:'data-path-date="'+cur+'"',
+                    title:fmtShort(cur)+" "+gz(dayPillar(cur))+"日 "+da.trend});
+      }
+      cur=addDays(cur,1);
+    }
+  }
+  var n=items.length;
+  /* 流年以全年逐日分數平均為基準，逐日累計後按節氣月彙整成月 K；
+     流月維持逐日分數相對本月平均（原口徑不動） */
+  var mean, totalDays=0;
+  if (isYear){
+    var scoreSum=0;
+    items.forEach(function(it){ it.dayScores.forEach(function(s){ scoreSum+=s; totalDays++; }); });
+    mean=scoreSum/totalDays;
+  } else {
+    mean=items.reduce(function(s,it){return s+it.a.score;},0)/n;
+  }
+  var unclear = a.metalWater || (!isYear && (a.earthExtreme || a.volatileFlat));
+  var effScore = a.metalWater ? 0 : a.score * ((!isYear && (a.earthExtreme || a.volatileFlat)) ? 0.4 : 1);
+  var k = isYear ? 0.15 : 1.05;          /* 起伏幅度（流年為逐日係數，累計約 250 日；依歷史紅綠幅度校準放大） */
+  var target = effScore * (isYear ? 2.8 : 2.6); /* 期末相對起點 */
+  /* 下跌段實體放大（僅呈現，論斷與分數不變）：流年下跌月乘 1.6、
+     流月下跌日乘 1.3，流年偏空月跌幅下限 0.85；放大總額以均勻
+     微調補回，期末位置維持 target */
+  if (isYear){
+    var desiredSum=0;
+    items.forEach(function(it){
+      var rawDelta=0;
+      it.dayScores.forEach(function(s){ rawDelta += k*(s-mean) + target/totalDays; });
+      it.rawDelta=rawDelta;
+      var d = rawDelta<0 ? rawDelta*1.6 : rawDelta;
+      if (it.a.dir==="down" && d<0 && d>-0.85) d=-0.85;
+      it.desired=d; desiredSum+=d;
+    });
+    var shiftPerDay=(target-desiredSum)/totalDays;
+    items.forEach(function(it){
+      it.adj=(it.desired-it.rawDelta)/it.dayScores.length + shiftPerDay;
+    });
+  } else {
+    var daySum=0;
+    items.forEach(function(it){
+      var d=k*(it.a.score-mean) + target/n;
+      it.delta = d<0 ? d*1.3 : d;
+      daySum+=it.delta;
+    });
+    var dayShift=(target-daySum)/n;
+    items.forEach(function(it){ it.delta+=dayShift; });
+  }
+  var cum=0;
+  items.forEach(function(it,i){
+    it.open=cum;
+    if (isYear){
+      var rawHigh=cum, rawLow=cum;
+      it.dayScores.forEach(function(s){
+        cum += k*(s-mean) + target/totalDays + it.adj;
+        rawHigh=Math.max(rawHigh,cum); rawLow=Math.min(rawLow,cum);
+      });
+      it.close=cum;
+      it.delta=it.close-it.open;
+      it.rawHigh=rawHigh; it.rawLow=rawLow;
+    } else {
+      cum+=it.delta;
+      it.close=cum;
+    }
+    var vol=(0.05 + 0.05*Math.min(1,Math.abs(it.a.score))
+             + 0.03*Math.min(2,it.a.clash+it.a.xing)) * (isYear?1.2:0.8);
+    var upW=vol, dnW=vol, key=patternKey(it.a, isYear?"month":"day");
+    if (key==="strong_hot"||key==="overheat"||key==="up_consolidate"){ upW*=1.9; dnW*=0.6; }
+    else if (key==="dip_recover"||key==="down_rebound"){ dnW*=1.9; upW*=0.6; }
+    else if (key==="volatile_up"||key==="volatile_flat"){ upW*=1.7; dnW*=1.7; }
+    else if (key==="flat_earth"||key==="earth_stuck"||key==="earth_press"){ upW*=0.55; dnW*=0.55; }
+    it.high=(isYear?it.rawHigh:Math.max(it.open,it.close))+upW;
+    it.low=(isYear?it.rawLow:Math.min(it.open,it.close))-dnW;
+    it.band=((isYear?0.20:0.16) + (isYear?0.50:0.5)*Math.sqrt((i+1)/n)) * (unclear?1.5:1);
+  });
+  /* 流月區間帶半寬上限：路徑全高（收盤路徑最高至最低，含起點 0）
+     的 38%（如 2026 庚子月路徑全高約 0.80，原末端帶全寬 1.32
+     為全高 165%，封頂後全寬降為全高 76%）。在方向未明 ×1.5
+     之後才封頂，起點帶寬一併受限；流年不改。封頂須在下方
+     lo/hi 範圍計算之前，縱軸才不會被未封頂的帶寬撐開、
+     把 K 線壓在中間。 */
+  var bandCap=Infinity;
+  if (!isYear){
+    var pathHi=0, pathLo=0;
+    items.forEach(function(it){
+      pathHi=Math.max(pathHi,it.close);
+      pathLo=Math.min(pathLo,it.close);
+    });
+    bandCap=0.38*(pathHi-pathLo);
+    items.forEach(function(it){ it.band=Math.min(it.band,bandCap); });
+  }
+  /* 軟壓縮極端值後置中；縱軸範圍有下限，整理期不放大成大行情。
+     流年 R 由 5 放寬到 8：原壓縮使高檔區間的月 K（如下半年拉回）
+     被壓得比年初同幅度漲幅小很多，後段綠 K 看起來像小回檔 */
+  var R=isYear?8:3;
+  function soft(v){ return R*Math.tanh(v/R); }
+  var startBand=Math.min((isYear?0.20:0.16)*(unclear?1.5:1),bandCap);
+  var lo=soft(-startBand), hi=-lo;
+  items.forEach(function(it){
+    lo=Math.min(lo,soft(it.low),soft(it.close-it.band));
+    hi=Math.max(hi,soft(it.high),soft(it.close+it.band));
+  });
+  var X0=64, X1=688, Y0=36, Y1=isYear?306:250; /* 流年月 K 圖拉高，讓月與月起伏在手機上看得清 */
+  var scale=(Y1-Y0)/Math.max(isYear?2.4:1.7,hi-lo);
+  var mid=(lo+hi)/2;
+  function Y(v){ return (Y0+Y1)/2 - (soft(v)-mid)*scale; }
+  function X(i){ return X0+(X1-X0)*(i+0.5)/n; }
+  var slot=(X1-X0)/n, bodyW=Math.max(4.5,Math.min(34,slot*(isYear?0.62:0.58)));
+  /* 區間帶（含起點，起點帶寬最小、往後變寬；流月受 bandCap 封頂） */
+  var upper=[[X0,Y(startBand)]], lower=[[X0,Y(-startBand)]];
+  items.forEach(function(it,i){
+    upper.push([X(i),Y(it.close+it.band)]);
+    lower.push([X(i),Y(it.close-it.band)]);
+  });
+  var bandPath=smoothPath(upper)+" L"+lower.slice().reverse().map(function(p){
+    return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" L")+" Z";
+  var svg='<svg viewBox="0 0 720 '+(isYear?372:316)+'" role="img" aria-label="'
+    + (isYear?state.baziYear+"年推演路徑圖，逐月K線":"本月推演路徑圖，逐日K線")
+    + '，區間帶隨時間變寬，縱軸無點數刻度">';
+  svg+='<path d="'+bandPath+'" fill="var(--gold)" fill-opacity="0.18" stroke="var(--gold)" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="6 5"/>';
+  svg+='<line x1="'+X0+'" y1="'+Y(0)+'" x2="'+X1+'" y2="'+Y(0)+'" stroke="var(--rest)" stroke-width="1.5" stroke-dasharray="5 5"/>';
+  /* 軸標籤碰撞修復：起點標籤放虛線上方；高／低與起點標籤距離
+     不足 20 時隱藏該軸標籤（偏多年起點貼圖底、偏空年貼圖頂，
+     原本會與低／高疊字） */
+  var yStartLabel=Y(0)-8;
+  if (Math.abs((Y0+6)-yStartLabel)>=20)
+    svg+='<text x="'+(X0-8)+'" y="'+(Y0+6)+'" text-anchor="end" font-size="16" fill="var(--muted)">高</text>';
+  if (Math.abs(Y1-yStartLabel)>=20)
+    svg+='<text x="'+(X0-8)+'" y="'+Y1+'" text-anchor="end" font-size="16" fill="var(--muted)">低</text>';
+  svg+='<text x="'+(X0-8)+'" y="'+yStartLabel+'" text-anchor="end" font-size="16" font-weight="700" fill="var(--muted)">起點</text>';
+  /* 收盤連線 */
+  var closePts=[[X0,Y(0)]].concat(items.map(function(it,i){return [X(i),Y(it.close)];}));
+  svg+='<path d="'+smoothPath(closePts)+'" fill="none" stroke="var(--gold)" stroke-width="'+(isYear?2.2:2.5)+'" stroke-linecap="round"/>';
+  /* K 線（台股慣例：紅漲綠跌） */
+  items.forEach(function(it,i){
+    var color=it.delta>0.008?"var(--up)":it.delta<-0.008?"var(--down)":"var(--flat)";
+    var x=X(i), yO=Y(it.open), yC=Y(it.close);
+    svg+='<line x1="'+x+'" y1="'+Y(it.high)+'" x2="'+x+'" y2="'+Y(it.low)+'" stroke="'+color+'" stroke-width="2"/>';
+    svg+='<rect x="'+(x-bodyW/2)+'" y="'+Math.min(yO,yC)+'" width="'+bodyW+'" height="'+Math.max(2.5,Math.abs(yC-yO))
+       + '" rx="1.5" fill="'+color+'"/>';
+    svg+='<rect class="pt" '+it.attr+' x="'+(x-slot/2)+'" y="'+Y0+'" width="'+slot+'" height="'+(Y1-Y0)
+       + '" fill="transparent"><title>'+it.title+"</title></rect>";
+    if ((isYear && it.monthStart) || (!isYear && (i%5===0 || i===n-1)))
+      svg+='<text x="'+x+'" y="'+(Y1+28)+'" text-anchor="middle" font-size="'+(isYear?17:16)+'" fill="var(--muted)">'+it.label+"</text>";
+  });
+  svg+='<circle cx="'+X0+'" cy="'+Y(0)+'" r="5" fill="var(--gold)" stroke="var(--panel)" stroke-width="2"/>';
+  svg+='<circle cx="'+X(n-1)+'" cy="'+Y(items[n-1].close)+'" r="5.5" fill="var(--gold)" stroke="var(--panel)" stroke-width="2"/>';
+  /* 推演高低點標註：依收盤最高／最低（非影線高低），在端點者不重覆標 */
+  var hiIdx=0, loIdx=0;
+  items.forEach(function(it,i){
+    if (it.close>items[hiIdx].close) hiIdx=i;
+    if (it.close<items[loIdx].close) loIdx=i;
+  });
+  function extLabel(idx, isHigh){
+    var it=items[idx], x=X(idx);
+    var anchor=x<X0+90?"start":x>X1-90?"end":"middle";
+    var y=isHigh?Math.max(Y0+2,Y(it.high)-10):Math.min(Y1+22,Y(it.low)+24);
+    return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="17" font-weight="700" fill="'
+      + (isHigh?"var(--up)":"var(--down)")+'">'+(isHigh?"高點 ":"低點 ")+it.extLabel+"</text>";
+  }
+  /* 高低點須真的高／低於起點，否則起點本身即極值，不標 */
+  if (hiIdx>0 && hiIdx<n-1 && items[hiIdx].close>0) svg+=extLabel(hiIdx,true);
+  if (loIdx>0 && loIdx<n-1 && loIdx!==hiIdx && items[loIdx].close<0) svg+=extLabel(loIdx,false);
+  if (a.ziWuMonth)
+    svg+='<text x="'+X1+'" y="'+(Y1+54)+'" text-anchor="end" font-size="16" font-weight="700" fill="var(--down)">子午沖探底風險</text>';
+  svg+="</svg>";
+  /* 形狀註記（動態措辭）：高點後回吐幅度夠大才明講，避免圖看起來一路向上；
+     期末相對起點依實際收盤位置分高於／接近／低於 */
+  var endClose=items[n-1].close, hiClose=items[hiIdx].close, pullback=hiClose-endClose;
+  var shapeNote;
+  if (hiIdx>0 && hiIdx<n-1 && hiClose>0 && pullback>Math.max(0.12,hiClose*0.12))
+    shapeNote="推演高點在"+items[hiIdx].extLabel+"，其後"
+      +(endClose>0.08?"回吐，期末仍高於起點":endClose<-0.08?"回落，期末低於起點":"回吐，期末回到起點附近")+"。";
+  else if (hiIdx===n-1 && hiClose>0.08)
+    shapeNote="推演高點在期末，期末高於起點。";
+  else
+    shapeNote="期末"+(endClose>0.08?"高於起點":endClose<-0.08?"低於起點":"接近起點")+"。";
+  var title=isYear ? state.baziYear+" 年推演路徑圖"
+                    : gz(monthPillar(state.baziYear,state.monthIdx))+"月推演路徑圖";
+  return '<div class="pathchart"><div class="pathchart-head"><h3>'+title+"</h3>"
+    + '<span class="sample">'+(isYear?"月 K 線 · 逐日傾向累計":"日 K 線 · 逐日傾向換算")+"</span></div>"
+    + '<p class="pathchart-warn">非大盤走勢重現<span> — 依干支強弱推演之相對路徑，紅綠為相對強弱</span></p>'
+    + svg
+    + '<div class="pathchart-legend"><span><i style="background:var(--up)"></i>相對強</span>'
+    + '<span><i style="background:var(--down)"></i>相對弱</span>'
+    + '<span><i style="background:var(--gold);opacity:.55"></i>推演區間（越往後越寬）</span></div>'
+    + '<p class="pathchart-note">以本'+(isYear?"年":"月")+"論斷定整體方向。"+shapeNote
+    + (isYear?"逐日強弱相對高低累計、按節氣月彙成月 K 線，紅綠實體依漲跌幅度校準（下跌月份拉長、跌勢較急，不以小回檔帶過）。"
+              +"綠 K 只代表相對本年平均較弱，不代表該月偏空；該月方向以每月標籤為準，"
+             :"逐日強弱相對高低定起伏，紅綠實體與影線依日線幅度校準（下跌日實體較長、影線較短）。"
+              +"綠 K 只代表相對本月平均較弱，不代表當日偏空；當日方向以下方每日表標籤為準，")
+    + "縱軸無刻度，非點數預測。"
+    + (isYear?"橫軸為節氣月，點任一根月 K 線看該節氣月。":"休市日不畫 K 線，點任一根日 K 線看該日。")+"</p></div>";
+}
+
+function renderResult(){
+  var box=document.getElementById("result");
+  var pillars=pillarsFor(state.mode);
+  var period=state.mode;
+  var ctxHtml="", pillarStr="", shareTitle="", shareSub="";
+  if (state.mode==="year"){
+    var months=monthsOfYear(state.baziYear);
+    ctxHtml="<b>"+state.baziYear+" 年 · "+gz(pillars[0])+"年</b>　立春 "+fmtShort(months[0].start)+" 起，至次年立春前";
+    pillarStr=gz(pillars[0])+"年";
+    shareTitle=state.baziYear+" 年 · "+gz(pillars[0])+"年";
+    shareSub="立春 "+fmtShort(months[0].start)+" 起，至次年立春前";
+  } else if (state.mode==="month"){
+    var m=monthInfo();
+    ctxHtml="<b>"+gz(pillars[0])+"年 · "+gz(pillars[1])+"月</b>　"+m.jie+"交節，"+fmtShort(m.start)+" ～ "+fmtShort(m.end);
+    pillarStr=gz(pillars[0])+"年"+gz(pillars[1])+"月";
+    shareTitle=gz(pillars[0])+"年 · "+gz(pillars[1])+"月";
+    shareSub=m.jie+"交節，"+fmtShort(m.start)+" ～ "+fmtShort(m.end);
+  } else {
+    ctxHtml="<b>"+fmtDate(state.date)+"</b>　"+gz(pillars[0])+"年 · "+gz(pillars[1])+"月 · "+gz(pillars[2])+"日";
+    pillarStr=gz(pillars[2])+"日";
+    shareTitle=fmtDate(state.date);
+    shareSub=gz(pillars[0])+"年 · "+gz(pillars[1])+"月 · "+gz(pillars[2])+"日";
+  }
+  var rest = state.mode==="day" ? restReason(state.date) : null;
+  var a = analyze(pillars);
+  var patLabel = state.mode==="day" ? "盤中型態" : (state.mode==="month" ? "月內型態" : "年內型態");
+  currentShare={
+    period:period, version:state.version, pillars:pillars, a:a, rest:rest,
+    title:shareTitle, sub:shareSub, pillarStr:pillarStr, patLabel:patLabel,
+    trend:rest?"本日無交易":a.trend, dir:rest?"rest":a.dir,
+    pattern:rest?rest:patternText(a,period),
+    oneline:rest?("本日無交易（"+rest+"），下一個交易日為 "+fmtDate(nextTradingDay(state.date))+"。")
+                :oneLine(pillarStr,a,period),
+    fileBase:"taigu-"+(period==="day"?state.date:period==="month"?state.baziYear+"-"+gz(pillars[1])+"月":state.baziYear+"年")
+  };
+  /* 流日趨勢卡底色：依該日在本節氣月交易日內的相對強弱上淡底色
+     （與下方每日格同一百分位、同一色階，濃度減半），休市灰底；
+     簡易版、專業版共用此渲染，兩版一致。年、月頁趨勢區不上底色，
+     相對底色在下方十二個月格／每日格呈現 */
+  var verdictBg=null;
+  if (period==="day"){
+    if (rest){
+      verdictBg="var(--rest-bg)";
+    } else {
+      var mm=monthInfo(), mScores=[], mIdx=-1, mCur=mm.start;
+      while (mCur<=mm.end){
+        if (!restReason(mCur)){
+          if (mCur===state.date) mIdx=mScores.length;
+          mScores.push(analyze(pillarsForDay(mCur)).score);
+        }
+        mCur=addDays(mCur,1);
+      }
+      verdictBg=heatBgSoft(mIdx>=0 ? relPcts(mScores)[mIdx] : 0.5);
+    }
+  }
+  var html=verdictBg ? '<div class="verdict-card" style="background:'+verdictBg+'">' : "";
+  html+='<div class="ctx">'+ctxHtml+"</div>";
+  if (rest){
+    html+='<div class="verdict"><span class="trend rest">本日無交易</span>'
+        + '<span class="pattern">'+esc(rest)+"<small>休市日不論趨勢，下一個交易日為 "+fmtDate(nextTradingDay(state.date))+"</small></span></div>";
+  } else {
+    html+='<div class="verdict"><span class="trend '+trendClass(a.trend,a.dir)+'">'+a.trend+'</span>'
+        + '<span class="arrow '+trendClass(a.trend,a.dir)+'" aria-hidden="true">'+arrowFor(a.dir)+"</span>"
+        + '<span class="pattern">'+patternText(a,period)+"<small>"+patLabel+"</small></span></div>"
+        + '<p class="oneline">'+esc(oneLine(pillarStr,a,period))+"</p>";
+  }
+  if (verdictBg) html+="</div>";
+  /* 年頁快捷鈕：美股流年收在頁面下方專業版區塊，論斷下方放金色小鈕直接捲過去，
+     不用自己滑；簡易版點了先切專業版再捲 */
+  if (period==="year"){
+    html+='<div class="us-jump-row"><button type="button" class="us-jump" id="btn-us-jump" '
+        + 'aria-label="捲動到下方美股流年區塊">美股流年 ↓</button></div>';
+  }
+  if (state.version==="full"){
+    /* 歷史區間與推演路徑圖：僅專業版流年、流月，一句話論斷下方、三柱干支上方；
+       簡易版與流日不顯示 */
+    if (!rest && (period==="year" || period==="month")){
+      html+=historyRangeHtml(a,period);
+      html+=pathChartHtml(a,period);
+    }
+    html+=fullHtml(pillars,a,rest,period,pillarStr);
+  }
+  html+='<p class="disclaimer">玄學論斷，僅供參考，非投資建議。</p>';
+  box.innerHTML=html;
+  var usJump=document.getElementById("btn-us-jump");
+  if (usJump) usJump.addEventListener("click",function(){
+    if (state.version!=="full"){ state.version="full"; render(); }
+    var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("us").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+  });
+  box.querySelectorAll("[data-path-month]").forEach(function(c){
+    c.addEventListener("click",function(){
+      state.monthIdx=+c.getAttribute("data-path-month"); state.mode="month"; render();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+  box.querySelectorAll("[data-path-date]").forEach(function(c){
+    c.addEventListener("click",function(){
+      setDate(c.getAttribute("data-path-date")); state.mode="day"; render();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+}
+
+function fullHtml(pillars,a,rest,period,pillarStr){
+  var cls = pillars.length===1?"one":pillars.length===2?"two":"";
+  var html='<div class="full"><div class="pillars '+cls+'">';
+  pillars.forEach(function(p){
+    var hid=HIDDEN[p.branch].map(function(h){return STEMS[h]+EL[STEM_EL[h]];}).join("、");
+    html+='<div class="pillar"><div class="lab">'+p.label+'</div><div class="gz">'+gz(p)+"</div>"
+        + '<div class="el">'+STEMS[p.stem]+EL[STEM_EL[p.stem]]+" · "+BRANCHES[p.branch]+EL[BR_EL[p.branch]]+"</div>"
+        + '<div class="hidden">藏干 '+hid+"</div></div>";
+  });
+  html+="</div>";
+  /* 五行力量 */
+  var max=Math.max.apply(null,a.strength);
+  html+="<h3>五行力量</h3><div class=\"bars\">";
+  for (var i=0;i<5;i++){
+    var pct=max>0?Math.round(a.strength[i]/max*100):0;
+    html+='<div class="bar"><span class="name" style="color:'+EL_COLOR[i]+'">'+EL[i]+"</span>"
+        + '<span class="track"><span class="fill" style="display:block;width:'+pct+"%;background:"+EL_COLOR[i]+'"></span></span>'
+        + '<span class="tag">'+strengthTag(a.strength[i],max)+"</span></div>";
+  }
+  html+="</div><p>"+EL_MEANING[a.share.indexOf(Math.max.apply(null,a.share))]+"，為此局主氣。</p>";
+  /* 生剋 */
+  var sk=shengKeNotes(a, period);
+  html+="<h3>五行生剋</h3>";
+  if (sk.length){
+    html+="<ul>"+sk.map(function(n){return "<li>"+esc(n)+"</li>";}).join("")+"</ul>";
+  } else {
+    html+="<p>五行分布平穩，無明顯生剋交戰，氣勢中和。</p>";
+  }
+  /* 沖合 */
+  html+="<h3>地支沖合</h3>";
+  if (a.relations.length){
+    html+="<ul>"+a.relations.map(function(r){return "<li><b>"+r.type+"</b>　"+esc(r.text)+"</li>";}).join("")+"</ul>";
+  } else {
+    html+="<p>地支無沖、無合、無刑，氣勢平穩，趨勢以五行生剋為主。</p>";
+  }
+  /* 結論 */
+  html+="<h3>趨勢結論</h3>";
+  if (rest){
+    html+="<p>本日休市（"+esc(rest)+"），不論趨勢。干支氣勢留待下一個交易日承接："
+        + fmtDate(nextTradingDay(state.date))+"再論。</p>";
+  } else {
+    html+="<p>"+esc(oneLine(pillarStr,a,period))+"論斷依三層干支五行生剋與沖合："
+        + (a.metalWater?"金水旺、資金面為主，看資金方向，不寫死偏空，方向由資金面決定。"
+          :a.earthExtreme?("土極旺洩火，火氣動能被土洩去，攻勢受抑、漲勢鈍化。"
+            +(period==="month"?"月內型態論土重悶盤、方向未明。":""))
+          :a.dir==="up"?"木火生發之氣佔上風，趨勢偏多，拉回偏向承接看待。"
+          :a.dir==="down"?"金水收斂之氣佔上風，趨勢偏空，反彈偏向減碼看待。"
+          :"多空力量接近，趨勢以震盪整理看待，方向待下一層干支表態。")
+        + ((a.metalWater && a.earthExtreme)?"同時土極旺洩火，攻勢受抑、漲勢鈍化。":"")
+        + ((period==="day" && a.earthPressDay)?"土極旺壓盤，盤中型態論土重壓盤、反彈有限。":"")
+        + (a.isMonth?"流月溫和校準已套用（金-0.45、火1.0、水0.75、分數加0.10，木火相生與水生木加分不計，看資金方向金門檻四成），流年不動。":"")
+        + (a.isDay?"流日溫和校準已套用（偏多門檻0.03、水0.50、金-0.15），流年不動。":"")
+        + (a.waterExcessDay?"流日水占比逾四成半、水勢壓盤，已加重扣分。":"")
+        + (a.waterExcessMonth?"流月水占比逾四成半、水勢壓盤，超出部分已扣0.5倍。":"")
+        + (a.fireZiWuDay?"木火旺攻勢強易開高，但子午水火相沖壓制人氣，盤中型態論開高震盪、防開高走低。":"")
+        + (a.overheat?"木火合計逾六成、幾乎無水制火，強勢標籤降一級，型態先盛後震、防漲多回吐。":"")
+        + (a.woodNoFireDowngraded?"木占五成以上、火不到一成，木旺無火洩秀，強勢偏多降一級為偏多。":"")
+        + ((period==="month" && a.volatileFlat)
+            ? "此月雖論震盪整理，但"
+              + [a.metalWoodClash?"木金各占一成半以上、金木交戰明顯":null,
+                 (a.clash>0||a.xing>0)?"地支沖刑明顯":null].filter(Boolean).join("，且")
+              + "，月內波動放大，型態論大幅震盪、方向未明，方向待表態。"
+            : "")
+        + (a.ziWuMonth?"流年月子午相沖，水火相沖最烈，注意探底風險，防急殺探底。":"")
+        + (a.yearStemCalib>0?"流年天干校準已加"+a.yearStemCalib.toFixed(2)+"分（甲、丙、丁、癸年上漲機率100%加0.25分、己年80%加0.90分，己年至少偏多震盪、己丑年偏多），流月、流日不加。":"")
+        + (a.yearStemCalib<0?(a.yearStemCalibStem===1
+            ? "流年天干校準已扣0.70分（乙年上漲機率40%、偏空，乙未年論斷偏空），流月、流日不扣。"
+            : a.yearStemCalibStem===4
+            ? "流年天干校準已扣0.95分（戊年上漲機率40%、偏空，2028戊申年論斷偏空，不套金水旺看資金方向），流月、流日不扣。"
+            : "流年天干校準已扣0.95分（壬年上漲機率20%、跌多），流月、流日不扣。"):"")
+        + "</p>";
+  }
+  html+="</div>";
+  return html;
+}
+
+function renderExplore(){
+  var box=document.getElementById("explore"), html="";
+  if (state.mode==="year"){
+    html="<h2>"+state.baziYear+" 年的十二個節氣月</h2>"
+       + '<p class="sub">月以節氣交接為界（寅月起於立春）。點任一月，看該月趨勢。</p><div class="months">';
+    /* 格子底色為本年十二個月內的相對強弱（轉折日曆色階），
+       標籤文字深淺分級保留 */
+    var yMonths=monthsOfYear(state.baziYear);
+    var yAnalyses=yMonths.map(function(m){
+      return analyze([{label:"流年",stem:yearPillar(state.baziYear).stem,branch:yearPillar(state.baziYear).branch,weight:0.8},
+                      {label:"流月",stem:m.pillar.stem,branch:m.pillar.branch,weight:1.8}]);
+    });
+    var yPcts=relPcts(yAnalyses.map(function(a){return a.score;}));
+    yMonths.forEach(function(m,i){
+      var a=yAnalyses[i];
+      html+='<button type="button" class="month-card" data-month="'+m.idx+'" aria-current="'+(m.idx===state.monthIdx)+'"'
+          + ' style="background:'+heatBg(yPcts[i])+'"'
+          + ' aria-label="'+gz(m.pillar)+"月 "+a.trend+"，本年內"+relLabel(yPcts[i])+'">'
+          + '<span class="gz">'+gz(m.pillar)+'月</span><br><span class="range">'+m.jie+"起 "+fmtShort(m.start)+" ～ "+fmtShort(m.end)+"</span><br>"
+          + '<span class="tagchip '+trendClass(a.trend,a.dir)+'">'+a.trend+"</span></button>";
+    });
+    html+="</div>"
+       + '<div class="legend"><span><i style="background:rgba(192,57,43,.44)"></i>相對強勢（越深越強）</span>'
+       + '<span><i style="background:rgba(176,125,43,.35)"></i>強弱中段</span>'
+       + '<span><i style="background:rgba(14,122,79,.42)"></i>相對弱勢（較易拉回）</span></div>'
+       + '<p class="turn-note">底色為本年十二個月內的相對強弱：綠色只代表相對弱、較易拉回，不等於該月偏空；'
+       + "格子裡的標籤才是該月論斷，文字深淺依標籤強度分級。</p>";
+  } else {
+    var m=monthInfo();
+    html="<h2>"+gz(monthPillar(state.baziYear,state.monthIdx))+"月的每一天</h2>"
+       + '<p class="sub">'+m.jie+"交節，"+fmtShort(m.start)+" ～ "+fmtShort(m.end)
+       + "。點任一天看流日論斷；休市日顯示「休」。</p>"
+       + '<div class="cal-head"><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div></div>'
+       + '<div class="cal">';
+    var firstWd=(weekday(m.start)+6)%7; /* 週一為首 */
+    for (var b=0;b<firstWd;b++) html+='<div class="day blank"></div>';
+    /* 格子底色為本節氣月交易日內的相對強弱（轉折日曆色階），休市灰底；
+       標籤文字深淺分級保留。流日頁趨勢卡同此百分位上淡底色 */
+    var entries=[], cur=m.start;
+    while (cur<=m.end){
+      var rest=restReason(cur);
+      entries.push({date:cur, rest:rest, dp:dayPillar(cur),
+                    a:rest?null:analyze(pillarsForDay(cur))});
+      cur=addDays(cur,1);
+    }
+    var trading=entries.filter(function(e){return !e.rest;});
+    var dPcts=relPcts(trading.map(function(e){return e.a.score;}));
+    trading.forEach(function(e,i){ e.pct=dPcts[i]; });
+    entries.forEach(function(e){
+      var cls=e.rest ? "rest" : trendClass(e.a.trend,e.a.dir);
+      var tag=e.rest ? "休" : e.a.trend;
+      var p=parseISO(e.date);
+      html+='<button type="button" class="day '+cls+'" data-date="'+e.date+'" aria-current="'+(state.mode==="day"&&e.date===state.date)+'"'
+          + ' style="background:'+(e.rest?"var(--rest-bg)":heatBg(e.pct))+'"'
+          + ' aria-label="'+fmtDate(e.date)+" "+gz(e.dp)+"日 "+(e.rest?"本日無交易":tag+"，本月內"+relLabel(e.pct))+'">'
+          + '<span class="dnum">'+p.d+'</span><span class="dgz">'+gz(e.dp)+'日</span>'
+          + '<span class="dtag">'+tag+"</span></button>";
+    });
+    html+="</div>"
+       + '<div class="legend"><span><i style="background:rgba(192,57,43,.44)"></i>相對強勢（越深越強）</span>'
+       + '<span><i style="background:rgba(176,125,43,.35)"></i>強弱中段</span>'
+       + '<span><i style="background:rgba(14,122,79,.42)"></i>相對弱勢（較易拉回）</span>'
+       + '<span><i style="background:var(--rest-bg)"></i>本日無交易</span></div>'
+       + '<p class="turn-note">底色為本月內的相對強弱：綠色只代表相對弱、較易拉回，不等於論斷看空；'
+       + "格子裡的文字才是當日論斷，文字深淺依標籤強度分級。</p>";
+  }
+  box.innerHTML=html;
+  box.querySelectorAll("[data-month]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      state.monthIdx=+btn.getAttribute("data-month");
+      state.mode="month"; render();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+  box.querySelectorAll("[data-date]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      setDate(btn.getAttribute("data-date"));
+      state.mode="day"; render();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+}
+function pillarsForDay(s){
+  var l=locate(s), y=yearPillar(l.baziYear), m=monthPillar(l.baziYear,l.monthIdx), d=dayPillar(s);
+  return [{label:"流年",stem:y.stem,branch:y.branch,weight:0.7},
+          {label:"流月",stem:m.stem,branch:m.branch,weight:1.6},
+          {label:"流日",stem:d.stem,branch:d.branch,weight:1.4}];
+}
+
+
+/* ---------- 簡易圖表（相對強弱，無點數刻度） ---------- */
+function smoothPath(pts){
+  if (pts.length<2) return "";
+  var d="M"+pts[0][0].toFixed(1)+","+pts[0][1].toFixed(1);
+  for (var i=0;i<pts.length-1;i++){
+    var p0=pts[Math.max(0,i-1)], p1=pts[i], p2=pts[i+1], p3=pts[Math.min(pts.length-1,i+2)];
+    var c1x=p1[0]+(p2[0]-p0[0])/6, c1y=p1[1]+(p2[1]-p0[1])/6;
+    var c2x=p2[0]-(p3[0]-p1[0])/6, c2y=p2[1]-(p3[1]-p1[1])/6;
+    d+=" C"+c1x.toFixed(1)+","+c1y.toFixed(1)+" "+c2x.toFixed(1)+","+c2y.toFixed(1)+" "+p2[0].toFixed(1)+","+p2[1].toFixed(1);
+  }
+  return d;
+}
+/* 強弱傾向線（流年十二月、流月每日）：相對中心——值＝論斷分數減期間
+   平均（流年減十二月平均、流月減本月交易日平均），分界即期間平均，
+   線上相對強、線下相對弱，與年月日格子的相對底色同口徑（綠底全在
+   分界下、紅底全在分界上）。絕對方向交給圓點顏色：依論斷標籤深淺
+   分級（trendClass 同套），偏多月裡相對弱的日子點仍是淺紅、只是落在
+   分界下。縱軸 ±0.65 夾值，無點數刻度 */
+function scoreY(rel, top, bottom){
+  var v=Math.max(-0.65, Math.min(0.65, rel));
+  return (top+bottom)/2 - v/0.65*((bottom-top)/2);
+}
+function dirColor(dir){ return dir==="up"?"var(--up)":dir==="down"?"var(--down)":"var(--flat)"; }
+function trendColor(trend, dir){
+  var c=trendClass(trend,dir);
+  if (c==="up-strong") return "var(--up-strong)";
+  if (c==="up-soft") return "var(--up-soft)";
+  if (c==="down-soft") return "var(--down-soft)";
+  if (c==="down-strong") return "var(--down-strong)";
+  return dirColor(dir);
+}
+/* frame 省略＝流日盤中型態圖（偏多／分界／偏空，絕對方向）；
+   傾向線傳入相對標籤（相對強／本年或本月平均／相對弱），
+   viewBox 左擴讓四字分界標籤放得下 */
+function chartFrame(inner, ariaLabel, frame){
+  var f=frame||{top:"偏多",mid:"分界",bottom:"偏空"};
+  return '<svg viewBox="'+(frame?"-44 0 764 250":"0 0 720 250")+'" role="img" aria-label="'+ariaLabel+'">'
+    + '<line x1="56" y1="118" x2="684" y2="118" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 5"/>'
+    + '<text x="50" y="40" text-anchor="end" font-size="18" font-weight="700" fill="var(--up)">'+f.top+"</text>"
+    + '<text x="50" y="122" text-anchor="end" font-size="15" fill="var(--muted)">'+f.mid+"</text>"
+    + '<text x="50" y="208" text-anchor="end" font-size="18" font-weight="700" fill="var(--down)">'+f.bottom+"</text>"
+    + inner + "</svg>";
+}
+
+/* 型態示意圖（流日盤中）：依盤中型態字樣繪製，形狀與描述一致。
+   流年、流月改回強弱傾向線（見 renderChart），不畫型態示意。
+   座標為 [時間比例, 相對高低]，高低 0 為多空分界，正值偏多側、負值偏空側。
+   開高＝起點在偏多側、開低＝起點在偏空側；先盛＝前段衝高、後段回吐；
+   先蹲／先探底＝前段下探、後段拉回；區間／悶盤＝窄幅；大幅震盪＝寬幅跨分界；
+   金水旺看資金方向＝畫資金流入／流出兩條分支，不寫死方向。 */
+function patternKey(a, period){
+  /* 與 patternText 的字樣校準順序一致 */
+  if (a.metalWater) return "capital";
+  if (period==="day" && a.earthPressDay) return "earth_press";
+  if (period==="month" && a.earthExtreme) return "earth_stuck";
+  if (period==="month" && a.volatileFlat) return "volatile_flat";
+  return a.cat;
+}
+var PATTERN_SHAPES = {
+  /* 先盛後震、防漲多回吐：前段衝高，後段震盪回吐，收在分界上方 */
+  overheat: [[0,0.18],[0.16,0.62],[0.30,0.82],[0.46,0.55],[0.60,0.68],[0.76,0.38],[0.88,0.48],[1,0.22]],
+  strong_hot: {
+    /* 開高震盪，防開高走低：開在高檔、衝高後震盪走低，收低於開盤但仍在分界上方 */
+    day:   [[0,0.48],[0.18,0.74],[0.34,0.82],[0.52,0.52],[0.68,0.62],[0.84,0.34],[1,0.16]],
+    /* 先盛後震，防漲多回吐 */
+    month: [[0,0.15],[0.18,0.66],[0.34,0.85],[0.52,0.55],[0.68,0.70],[0.84,0.42],[1,0.28]],
+    year:  [[0,0.12],[0.20,0.70],[0.38,0.88],[0.56,0.58],[0.72,0.72],[0.88,0.45],[1,0.30]]
+  },
+  strong: {
+    /* 震盪走高、防拉回（流日保守版）：震盪中低點墊高，中段明顯拉回後再攻，收在高檔 */
+    day:   [[0,-0.24],[0.18,0.16],[0.34,0.48],[0.50,0.20],[0.66,0.56],[0.82,0.44],[1,0.74]],
+    /* 震盪走高，拉回有撐：拉回低點逐漸墊高 */
+    month: [[0,-0.30],[0.16,0.12],[0.30,-0.02],[0.46,0.34],[0.60,0.18],[0.76,0.55],[0.88,0.45],[1,0.78]],
+    /* 震盪走高，多頭格局 */
+    year:  [[0,-0.35],[0.15,0.05],[0.28,-0.12],[0.44,0.28],[0.58,0.10],[0.74,0.52],[0.87,0.38],[1,0.82]]
+  },
+  up_consolidate: {
+    /* 開高震盪，防開高走低（溫和版四）：開在高檔、衝高後震盪回落，收低於開盤但仍在分界上方 */
+    day:   [[0,0.48],[0.18,0.72],[0.36,0.52],[0.54,0.62],[0.72,0.38],[0.88,0.46],[1,0.24]],
+    /* 高檔整理、換手後再攻：高檔橫盤後末段再攻、收最高 */
+    month: [[0,0.05],[0.16,0.48],[0.32,0.62],[0.48,0.45],[0.64,0.58],[0.80,0.52],[1,0.85]],
+    /* 高檔整理、進三退一：階梯式上攻、小幅回退 */
+    year:  [[0,-0.05],[0.14,0.30],[0.26,0.18],[0.42,0.52],[0.54,0.40],[0.70,0.68],[0.82,0.56],[1,0.84]]
+  },
+  /* 震盪走高：震盪中低點墊高，收在高檔 */
+  up: [[0,-0.38],[0.18,-0.02],[0.32,-0.18],[0.50,0.18],[0.64,0.02],[0.82,0.42],[1,0.62]],
+  dip_recover: {
+    /* 開低走高，止跌回穩：開在低檔、止跌後一路拉回分界上方 */
+    day:   [[0,-0.52],[0.16,-0.66],[0.34,-0.34],[0.54,-0.02],[0.74,0.28],[1,0.48]],
+    /* 先蹲後跳，止跌回穩：前段下蹲，後段跳升 */
+    month: [[0,0.08],[0.18,-0.48],[0.34,-0.62],[0.50,-0.18],[0.68,0.30],[0.84,0.22],[1,0.55]],
+    /* 先蹲後跳，築底回升：下蹲築底橫盤後回升 */
+    year:  [[0,0.10],[0.16,-0.42],[0.32,-0.58],[0.48,-0.52],[0.64,-0.10],[0.82,0.34],[1,0.62]]
+  },
+  /* 大幅震盪，偏多看待：寬幅跨分界震盪，低點墊高、收在分界上方 */
+  volatile_up: [[0,-0.30],[0.16,0.48],[0.32,-0.42],[0.48,0.55],[0.64,-0.18],[0.80,0.62],[1,0.45]],
+  flat_earth: {
+    /* 區間整理、量縮悶盤：窄幅貼著分界 */
+    day:   [[0,0.06],[0.20,-0.08],[0.40,0.05],[0.60,-0.06],[0.80,0.04],[1,-0.02]],
+    /* 區間整理、悶盤築底：低檔窄幅，末段微微墊高 */
+    month: [[0,-0.22],[0.22,-0.30],[0.44,-0.18],[0.66,-0.24],[0.84,-0.06],[1,0.08]],
+    /* 區間整理、以盤代跌：橫盤整理、不下殺 */
+    year:  [[0,0.18],[0.22,0.02],[0.44,0.12],[0.66,-0.02],[0.84,0.08],[1,0.02]]
+  },
+  /* 震盪整理，多空拉鋸：來回跨分界，收回分界附近 */
+  flat: [[0,0.22],[0.18,-0.28],[0.36,0.30],[0.54,-0.30],[0.72,0.26],[0.88,-0.12],[1,0.04]],
+  down_rebound: {
+    /* 開低走高，止跌反彈：開低探底後反彈，但仍收在分界下方（偏空震盪） */
+    day:   [[0,-0.48],[0.18,-0.72],[0.38,-0.55],[0.58,-0.30],[0.78,-0.42],[1,-0.22]],
+    /* 先探底、後反彈：探底後反彈，收仍低於起點 */
+    month: [[0,0.28],[0.18,-0.30],[0.36,-0.68],[0.54,-0.48],[0.72,-0.18],[0.88,-0.30],[1,-0.08]],
+    year:  [[0,0.28],[0.18,-0.30],[0.36,-0.68],[0.54,-0.48],[0.72,-0.18],[0.88,-0.30],[1,-0.08]]
+  },
+  /* 偏空震盪，反彈有限：反彈高點逐漸降低，收在低檔 */
+  down_volatile: [[0,0.10],[0.18,-0.30],[0.34,-0.08],[0.52,-0.48],[0.68,-0.28],[0.84,-0.62],[1,-0.70]],
+  down: {
+    /* 開低走低，弱勢整理：開在低檔、弱勢反彈後再破低 */
+    day:   [[0,-0.42],[0.18,-0.28],[0.38,-0.55],[0.58,-0.45],[0.78,-0.72],[1,-0.80]],
+    /* 震盪走低，弱勢整理 */
+    month: [[0,0.42],[0.18,0.08],[0.34,0.24],[0.52,-0.18],[0.68,-0.02],[0.84,-0.48],[1,-0.62]],
+    year:  [[0,0.42],[0.18,0.08],[0.34,0.24],[0.52,-0.18],[0.68,-0.02],[0.84,-0.48],[1,-0.62]]
+  },
+  weak: {
+    /* 弱勢下探，謹慎保守：下探、弱勢反彈、再探低收最低 */
+    day:   [[0,-0.10],[0.20,-0.45],[0.38,-0.34],[0.58,-0.68],[0.78,-0.60],[1,-0.88]],
+    month: [[0,0.05],[0.20,-0.38],[0.38,-0.24],[0.58,-0.62],[0.78,-0.50],[1,-0.85]],
+    /* 弱勢格局，謹慎保守：高低點逐漸降低 */
+    year:  [[0,0.35],[0.18,-0.05],[0.34,0.12],[0.52,-0.38],[0.68,-0.22],[0.84,-0.62],[1,-0.78]]
+  },
+  /* 金水旺、資金面為主，看資金方向：主線貼分界震盪，末段分資金流入／流出兩分支 */
+  capital: [[0,0.05],[0.16,-0.14],[0.32,0.12],[0.46,-0.08],[0.58,0.02]],
+  /* 土重悶盤、方向未明：極窄幅貼分界，方向不表態 */
+  earth_stuck: [[0,-0.04],[0.25,0.05],[0.50,-0.05],[0.75,0.04],[1,0]],
+  /* 土重壓盤、反彈有限（溫和版三，流日）：未必開低，反彈高點受壓逐漸降低，震盪走低收在分界下方 */
+  earth_press: [[0,0.12],[0.18,-0.18],[0.36,-0.02],[0.54,-0.34],[0.72,-0.20],[0.88,-0.48],[1,-0.56]],
+  /* 大幅震盪、方向未明：寬幅跨分界震盪，收回分界 */
+  volatile_flat: [[0,0.05],[0.16,0.62],[0.32,-0.58],[0.48,0.55],[0.64,-0.62],[0.80,0.48],[1,0.02]]
+};
+function baseShape(key, period){
+  var s=PATTERN_SHAPES[key];
+  return Array.isArray(s) ? s : (s[period]||s.month||s.day);
+}
+function levelAt(points, t){
+  if (t<=points[0][0]) return points[0][1];
+  for (var i=1;i<points.length;i++){
+    if (t<=points[i][0]){
+      var p0=points[i-1], p1=points[i];
+      return p0[1]+(p1[1]-p0[1])*(t-p0[0])/(p1[0]-p0[0]);
+    }
+  }
+  return points[points.length-1][1];
+}
+/* 子午沖注意探底風險：主線照型態字樣走，另以虛線畫一段探底風險
+   （中段淺探分界下方再拉回主線，只探到 -0.36，避免看起來像大跌），
+   表示風險而非必然走勢；
+   原形狀本身已深探底者（如先蹲後跳、先探底、大幅震盪）不重覆畫 */
+function ziWuDipOverlay(points){
+  var min=Math.min.apply(null,points.map(function(p){return p[1];}));
+  if (min<=-0.60) return "";
+  var dipLevel=-0.36;
+  var x1=SHAPE_X0+(SHAPE_X1-SHAPE_X0)*0.30, x2=SHAPE_X0+(SHAPE_X1-SHAPE_X0)*0.40,
+      x3=SHAPE_X0+(SHAPE_X1-SHAPE_X0)*0.54;
+  var dip=[[x1,levelY(levelAt(points,0.30))],[x2,levelY(dipLevel)],[x3,levelY(levelAt(points,0.54))]];
+  return '<path d="'+smoothPath(dip)+'" fill="none" stroke="var(--down)" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>'
+    + '<text x="'+x2+'" y="'+(levelY(dipLevel)+25)+'" text-anchor="middle" font-size="17" font-weight="700" fill="var(--down)">探底風險</text>';
+}
+var SHAPE_X0=76, SHAPE_X1=665, SHAPE_Y0=118, SHAPE_SCALE=82;
+function shapeXY(points){
+  return points.map(function(p){
+    return [SHAPE_X0+(SHAPE_X1-SHAPE_X0)*p[0], SHAPE_Y0-SHAPE_SCALE*p[1]];
+  });
+}
+function levelY(level){ return SHAPE_Y0-SHAPE_SCALE*level; }
+/* 示意線（平滑曲線）在 x 處的 y，供年／月圓點落在線上 */
+function shapeYAt(xy, x){
+  if (x<=xy[0][0]) return xy[0][1];
+  for (var i=0;i<xy.length-1;i++){
+    var p1=xy[i], p2=xy[i+1];
+    if (x<=p2[0]){
+      var p0=xy[Math.max(0,i-1)], p3=xy[Math.min(xy.length-1,i+2)];
+      var u=(x-p1[0])/(p2[0]-p1[0]);
+      return 0.5*((2*p1[1])+(-p0[1]+p2[1])*u
+        +(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*u*u
+        +(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*u*u*u);
+    }
+  }
+  return xy[xy.length-1][1];
+}
+/* markers: [{t, dir, rest, attr, title, label}]，圓點落在示意線上，
+   顏色為該月／該日趨勢；label 顯示於圖下方 */
+function schematicInner(a, period, markers){
+  var key=patternKey(a,period);
+  var pts=baseShape(key,period);
+  var xy=shapeXY(pts);
+  var color=(key==="capital"||key==="earth_stuck"||key==="volatile_flat")
+    ? "var(--flat)" : (key==="earth_press" ? "var(--down)" : dirColor(a.dir));
+  var inner='<path d="'+smoothPath(xy)+'" fill="none" stroke="'+color+'" stroke-width="4" stroke-linecap="round"/>';
+  if (a.ziWuMonth) inner+=ziWuDipOverlay(pts);
+  if (key==="capital"){
+    var bx=xy[xy.length-1][0], by=xy[xy.length-1][1];
+    inner+='<line x1="'+bx+'" y1="'+by+'" x2="'+SHAPE_X1+'" y2="'+by+'" stroke="var(--rest)" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>'
+      + '<path d="'+smoothPath([[bx,by],[bx+90,levelY(0.34)],[SHAPE_X1,levelY(0.68)]])+'" fill="none" stroke="var(--up)" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round"/>'
+      + '<path d="'+smoothPath([[bx,by],[bx+90,levelY(-0.34)],[SHAPE_X1,levelY(-0.68)]])+'" fill="none" stroke="var(--down)" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round"/>'
+      + '<circle cx="'+SHAPE_X1+'" cy="'+levelY(0.68)+'" r="5.5" fill="var(--up)"/>'
+      + '<circle cx="'+SHAPE_X1+'" cy="'+levelY(-0.68)+'" r="5.5" fill="var(--down)"/>'
+      + '<text x="'+SHAPE_X1+'" y="'+(levelY(0.68)-13)+'" text-anchor="end" font-size="18" font-weight="700" fill="var(--up)">資金流入</text>'
+      + '<text x="'+SHAPE_X1+'" y="'+(levelY(-0.68)+25)+'" text-anchor="end" font-size="18" font-weight="700" fill="var(--down)">資金流出</text>';
+  } else {
+    inner+='<circle cx="'+xy[xy.length-1][0]+'" cy="'+xy[xy.length-1][1]+'" r="6" fill="'+color+'"/>';
+  }
+  inner+='<circle cx="'+xy[0][0]+'" cy="'+xy[0][1]+'" r="6" fill="'+color+'"/>';
+  (markers||[]).forEach(function(mk){
+    var x=SHAPE_X0+(SHAPE_X1-SHAPE_X0)*mk.t;
+    var y=(key==="capital" && mk.t>0.58) ? levelY(0.02) : shapeYAt(xy,x);
+    if (mk.rest){
+      inner+='<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="var(--panel)" stroke="var(--rest)" stroke-width="2"><title>'+mk.title+"</title></circle>";
+    } else {
+      inner+='<circle class="pt" '+mk.attr+' cx="'+x+'" cy="'+y+'" r="15" fill="transparent"><title>'+mk.title+"</title></circle>"
+        + '<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="'+dirColor(mk.dir)+'" stroke="var(--panel)" stroke-width="2" pointer-events="none"/>';
+    }
+    if (mk.label)
+      inner+='<text x="'+x+'" y="238" text-anchor="middle" font-size="19" fill="var(--muted)">'+mk.label+"</text>";
+  });
+  if (period==="day"){
+    inner+='<text x="'+SHAPE_X0+'" y="238" text-anchor="middle" font-size="18" fill="var(--muted)">開盤</text>'
+      + '<text x="370" y="238" text-anchor="middle" font-size="18" fill="var(--muted)">盤中</text>'
+      + '<text x="'+SHAPE_X1+'" y="238" text-anchor="middle" font-size="18" fill="var(--muted)">收盤</text>';
+  }
+  return inner;
+}
+function renderChart(){
+  var box=document.getElementById("chart"), html="";
+  var W0=76, W1=672, TOP=26, BOT=210;
+  if (state.mode==="year"){
+    /* 流年：全年十二月強弱傾向線，相對中心（月分數減十二月平均） */
+    var months=monthsOfYear(state.baziYear), pts=[], dots="", labels="";
+    var yP=yearPillar(state.baziYear);
+    var mAnalyses=months.map(function(m){
+      return analyze([{label:"流年",stem:yP.stem,branch:yP.branch,weight:0.8},
+                      {label:"流月",stem:m.pillar.stem,branch:m.pillar.branch,weight:1.8}]);
+    });
+    var yAvg=mAnalyses.reduce(function(s,a){return s+a.score;},0)/mAnalyses.length;
+    months.forEach(function(m,i){
+      var a=mAnalyses[i], rel=a.score-yAvg;
+      var x=W0+(W1-W0)*i/11, yy=scoreY(rel,TOP,BOT);
+      pts.push([x,yy]);
+      dots+='<circle class="pt" data-chart-month="'+m.idx+'" cx="'+x+'" cy="'+yy+'" r="17" fill="transparent"><title>'
+          + gz(m.pillar)+"月 "+a.trend+"，本年內"+(rel>=0?"相對強":"相對弱")+"</title></circle>"
+          + '<circle cx="'+x+'" cy="'+yy+'" r="6" fill="'+trendColor(a.trend,a.dir)+'" stroke="var(--panel)" stroke-width="2" pointer-events="none"/>';
+      labels+='<text x="'+x+'" y="238" text-anchor="middle" font-size="18" fill="var(--muted)">'+gz(m.pillar)+"</text>";
+    });
+    html="<h2>全年十二月強弱傾向線</h2><p class=\"sub\">相對強弱示意，無點數刻度；虛線為本年平均，線上相對強、線下相對弱。圓點顏色深淺為該月論斷，點任一點看該月。</p>"
+       + chartFrame('<path d="'+smoothPath(pts)+'" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>'+dots+labels,
+                    state.baziYear+"年十二個節氣月的強弱傾向線（以本年平均為中心）",
+                    {top:"相對強",mid:"本年平均",bottom:"相對弱"});
+  } else if (state.mode==="month"){
+    /* 流月：每日強弱傾向線，相對中心（日分數減本月交易日平均），休市日斷線 */
+    var m=monthInfo(), days=[], cur=m.start;
+    while (cur<=m.end){ days.push(cur); cur=addDays(cur,1); }
+    var dAnalyses=days.map(function(s){ return restReason(s)?null:analyze(pillarsForDay(s)); });
+    var tradingScores=dAnalyses.filter(Boolean).map(function(a){return a.score;});
+    var mAvg=tradingScores.reduce(function(s,v){return s+v;},0)/tradingScores.length;
+    var seg=[], paths="", dots2="", labels2="";
+    function flush(){ if (seg.length>1) paths+='<path d="'+smoothPath(seg)+'" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>'; seg=[]; }
+    days.forEach(function(s,i){
+      var x=W0+(W1-W0)*i/(days.length-1), a=dAnalyses[i];
+      if (!a){
+        flush();
+        dots2+='<circle cx="'+x+'" cy="118" r="4.5" fill="none" stroke="var(--rest)" stroke-width="2"><title>'+fmtShort(s)+" 本日無交易</title></circle>";
+      } else {
+        var rel=a.score-mAvg, yy=scoreY(rel,TOP,BOT);
+        seg.push([x,yy]);
+        dots2+='<circle class="pt" data-chart-date="'+s+'" cx="'+x+'" cy="'+yy+'" r="15" fill="transparent"><title>'
+             + fmtShort(s)+" "+gz(dayPillar(s))+"日 "+a.trend+"，本月內"+(rel>=0?"相對強":"相對弱")+"</title></circle>"
+             + '<circle cx="'+x+'" cy="'+yy+'" r="5" fill="'+trendColor(a.trend,a.dir)+'" stroke="var(--panel)" stroke-width="2" pointer-events="none"/>';
+      }
+      if (i%5===0 || i===days.length-1)
+        labels2+='<text x="'+x+'" y="238" text-anchor="middle" font-size="17" fill="var(--muted)">'+parseISO(s).d+"</text>";
+    });
+    flush();
+    html="<h2>"+gz(monthPillar(state.baziYear,state.monthIdx))+"月每日強弱傾向線</h2>"
+       + '<p class="sub">相對強弱示意，無點數刻度；虛線為本月平均，線上相對強、線下相對弱，空心點為本日無交易。圓點顏色深淺為當日論斷，點任一點看該日。</p>'
+       + chartFrame(paths+dots2+labels2, "本月每日強弱傾向線（以本月平均為中心）",
+                    {top:"相對強",mid:"本月平均",bottom:"相對弱"});
+  } else {
+    var rest=restReason(state.date);
+    var da2=analyze(pillarsFor("day"));
+    var inner, dTitle, sub;
+    if (rest){
+      dTitle="盤中型態示意";
+      sub="本日無交易（"+rest+"），無盤中走勢。";
+      inner='<line x1="'+SHAPE_X0+'" y1="118" x2="'+SHAPE_X1+'" y2="118" stroke="var(--rest)" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/>'
+          + '<text x="370" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="var(--rest)">本日無交易</text>'
+          + '<text x="'+SHAPE_X0+'" y="238" text-anchor="middle" font-size="18" fill="var(--muted)">開盤</text>'
+          + '<text x="370" y="238" text-anchor="middle" font-size="18" fill="var(--muted)">盤中</text>'
+          + '<text x="'+SHAPE_X1+'" y="238" text-anchor="middle" font-size="18" fill="var(--muted)">收盤</text>';
+    } else {
+      dTitle="盤中型態示意："+patternText(da2,"day");
+      sub="依盤中型態描述繪製，無點數刻度；虛線為多空分界。";
+      inner=schematicInner(da2,"day",[]);
+    }
+    html="<h2>"+esc(dTitle)+'</h2><p class="sub">'+esc(sub)+"</p>"
+       + chartFrame(inner, dTitle);
+  }
+  box.innerHTML=html;
+  box.querySelectorAll("[data-chart-month]").forEach(function(c){
+    c.addEventListener("click",function(){
+      state.monthIdx=+c.getAttribute("data-chart-month"); state.mode="month"; render();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+  box.querySelectorAll("[data-chart-date]").forEach(function(c){
+    c.addEventListener("click",function(){
+      setDate(c.getAttribute("data-chart-date")); state.mode="day"; render();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+}
+
+/* ---------- 關鍵轉折日曆（專業版） ----------
+   自起算日起 30／90 個曆日：交易日依流日論斷強弱排行
+   （順勢日取分數最高五日、小心日取相對弱勢五日），
+   下方熱力月曆以「期間內相對強弱」上色（紅強、綠弱、中段米黃），
+   不以絕對論斷方向上色：流年、流月背景偏多時，多數日子論偏多，
+   若整片染紅會給人天天上漲的錯覺；相對上色才看得出哪幾天較弱、
+   較易拉回。格子裡的文字仍是當日論斷，綠色不等於看空。
+   不顯示分數、不標點數。
+   「看資金方向」日論斷不寫死偏空，不列入相對弱勢排行。 */
+function shortTrend(trend){
+  var map={"強勢偏多":"強多","偏多":"偏多","偏多震盪":"多震","震盪整理":"震盪",
+           "看資金方向":"資金","偏空震盪":"空震","偏空":"偏空","弱勢偏空":"弱空"};
+  return map[trend]||trend;
+}
+/* 熱力上色用 heatBg／relLabel（定義在 trendClass 下方，年月日格子共用） */
+function renderTurning(){
+  var box=document.getElementById("turning");
+  if (state.version!=="full"){
+    currentShare=null;
+    box.innerHTML='<div class="turn-teaser"><div><h2>關鍵轉折日曆</h2>'
+      + '<p class="sub">專業版新增：未來 30／90 天最強、最弱交易日排行＋月曆熱力圖，一眼看哪幾天順勢、哪幾天小心。</p></div>'
+      + '<button type="button" class="btn" id="turn-teaser-btn">看專業版</button></div>';
+    document.getElementById("turn-teaser-btn").addEventListener("click",function(){
+      state.version="full"; render();
+    });
+    return;
+  }
+  var anchor=state.turningAnchor, nDays=state.turningDays;
+  var end=addDays(anchor,nDays-1);
+  var days=[], rows=[];
+  for (var i=0;i<nDays;i++){
+    var s=addDays(anchor,i), rest=restReason(s);
+    var row={date:s, rest:rest, a:rest?null:analyze(pillarsForDay(s))};
+    days.push(row);
+    if (!rest) rows.push(row);
+  }
+  /* 期間內相對強弱百分位，供熱力上色（見上方說明） */
+  var sortedScores=rows.map(function(r){return r.a.score;}).sort(function(x,y){return x-y;});
+  rows.forEach(function(r){
+    r.pct=rows.length>1 ? sortedScores.indexOf(r.a.score)/(rows.length-1) : 0.5;
+  });
+  var strongest=rows.slice().sort(function(x,y){return y.a.score-x.a.score;}).slice(0,5);
+  var weakest=rows.filter(function(r){return !r.a.metalWater;})
+    .sort(function(x,y){return x.a.score-y.a.score;}).slice(0,5);
+  var strongSet={}, weakSet={};
+  strongest.forEach(function(r){ strongSet[r.date]=1; });
+  weakest.forEach(function(r){ weakSet[r.date]=1; });
+  /* 右上「分享圖卡」在日曆分頁分享日曆圖卡（排行＋熱力月曆） */
+  currentShare={
+    kind:"turning", version:"full", title:"關鍵轉折日曆",
+    anchor:anchor, end:end, nDays:nDays, days:days,
+    strongest:strongest, weakest:weakest,
+    strongSet:strongSet, weakSet:weakSet,
+    fileBase:"taigu-轉折日曆-"+anchor+"-"+nDays+"天"
+  };
+  function rankHtml(list){
+    return list.map(function(r,idx){
+      var p=parseISO(r.date);
+      return '<button type="button" class="turn-row" data-turn-date="'+r.date+'" style="background:'+heatBg(r.pct)+'"'
+        + ' aria-current="'+(state.date===r.date)+'"'
+        + ' aria-label="'+fmtDate(r.date)+" "+gz(dayPillar(r.date))+"日 "+r.a.trend+"，"+relLabel(r.pct)+'">'
+        + '<span class="turn-num">'+(idx+1)+"</span>"
+        + '<span class="turn-main"><b>'+p.m+"/"+p.d+"（週"+WD[weekday(r.date)]+"）"+gz(dayPillar(r.date))+"日</b>"
+        + "<small>"+esc(patternText(r.a,"day"))+"</small></span>"
+        + '<span class="tagchip '+trendClass(r.a.trend,r.a.dir)+'">'+r.a.trend+"</span></button>";
+    }).join("");
+  }
+  var html='<div class="turning-head"><div><h2>關鍵轉折日曆</h2>'
+    + '<p class="sub">自 '+fmtShort(anchor)+" 起 "+nDays+" 天（至 "+fmtShort(end)
+    + "），依流日論斷強弱排行；顏色是這段期間內的相對強弱（紅強、綠弱），不是漲跌保證。點任一天看該日論斷。</p></div>"
+    + '<div class="turn-controls"><div class="seg" role="group" aria-label="選擇天數">'
+    + '<button type="button" data-turn-days="30" aria-pressed="'+(nDays===30)+'">30 天</button>'
+    + '<button type="button" data-turn-days="90" aria-pressed="'+(nDays===90)+'">90 天</button></div>'
+    + '<label for="turn-anchor">起算日</label><input type="date" id="turn-anchor" value="'+anchor+'">'
+    + (anchor!==today ? '<button type="button" class="btn" id="turn-today">回到今天</button>' : "")
+    + "</div></div>";
+  html+='<div class="turn-rank">'
+      + '<div class="turn-col"><h3>順勢日 · 最強勢</h3><div class="turn-list">'+rankHtml(strongest)+"</div></div>"
+      + '<div class="turn-col"><h3>小心日 · 相對弱勢</h3><div class="turn-list">'+rankHtml(weakest)+"</div></div></div>";
+  html+='<div class="cal-head"><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div></div>'
+      + '<div class="heat">';
+  var firstWd=(weekday(anchor)+6)%7; /* 週一為首 */
+  for (var b=0;b<firstWd;b++) html+='<div class="day blank"></div>';
+  days.forEach(function(r,idx){
+    var p=parseISO(r.date), dp=dayPillar(r.date);
+    var label=(idx===0||p.d===1) ? p.m+"/"+p.d : String(p.d);
+    var cur=(state.date===r.date);
+    if (r.rest){
+      html+='<button type="button" class="heat-cell rest" data-turn-date="'+r.date+'" aria-current="'+cur+'"'
+          + ' aria-label="'+fmtDate(r.date)+" "+gz(dp)+'日 本日無交易">'
+          + '<span class="heat-top"><span class="dnum">'+label+'</span></span><span class="dgz">'+gz(dp)+'日</span>'
+          + '<span class="dtag">休</span></button>';
+    } else {
+      var badge=strongSet[r.date] ? '<span class="heat-badge up">強</span>'
+              : weakSet[r.date] ? '<span class="heat-badge down">弱</span>' : "";
+      html+='<button type="button" class="heat-cell" data-turn-date="'+r.date+'" aria-current="'+cur+'"'
+          + ' style="background:'+heatBg(r.pct)+'"'
+          + ' aria-label="'+fmtDate(r.date)+" "+gz(dp)+"日 "+r.a.trend+"，"+relLabel(r.pct)+'">'
+          + '<span class="heat-top"><span class="dnum">'+label+'</span>'+badge+'</span><span class="dgz">'+gz(dp)+'日</span>'
+          + '<span class="dtag '+trendClass(r.a.trend,r.a.dir)+'">'+shortTrend(r.a.trend)+"</span></button>";
+    }
+  });
+  html+="</div>";
+  html+='<div class="legend"><span><i style="background:rgba(192,57,43,.44)"></i>相對強勢（越深越強）</span>'
+      + '<span><i style="background:rgba(176,125,43,.35)"></i>強弱中段</span>'
+      + '<span><i style="background:rgba(14,122,79,.42)"></i>相對弱勢（較易拉回）</span>'
+      + '<span><i style="background:var(--rest-bg)"></i>本日無交易</span>'
+      + '<span>「強／弱」為排行前五日</span></div>';
+  html+='<p class="turn-note">顏色是這段期間內的相對強弱：綠色只代表相對弱、較易拉回，不等於論斷看空；格子裡的文字才是當日論斷。'
+      + "「看資金方向」日不列入相對弱勢排行。玄學論斷僅供參考，非投資建議。</p>";
+  box.innerHTML=html;
+  box.querySelectorAll("[data-turn-days]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      state.turningDays=+btn.getAttribute("data-turn-days"); render();
+    });
+  });
+  var ai=document.getElementById("turn-anchor");
+  ai.addEventListener("change",function(){
+    if (!ai.value) return;
+    state.turningAnchor=ai.value; render();
+  });
+  var tb=document.getElementById("turn-today");
+  if (tb) tb.addEventListener("click",function(){ state.turningAnchor=today; render(); });
+  box.querySelectorAll("[data-turn-date]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      setDate(btn.getAttribute("data-turn-date"));
+      state.mode="day"; render();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+}
+
+/* ---------- 美股流年（專業版） ----------
+   同一套流年干支論斷套到美股，只論流年：回測（2006–2025 完整流年、
+   立春為界）流年方向命中 S&P 500 16/18、Nasdaq 綜合 15/18、
+   道瓊工業 16/18、費城半導體 15/18（震盪／看資金方向 2 年不計），
+   但流月、流日套到美股不成立（命中率低於一直猜漲），所以不做。
+   校準沿用台股流年（含天干統計校準），未針對美股重新校準。
+   下方區間為 2006–2025 年同方向流年的指數價格漲跌統計
+   （不含股息；中間一半區間為四分位距），震盪組樣本僅 2 年不列。 */
+var US_STATS = [
+  {name:"S&P 500", up:{n:13, upPct:92, median:19.1, lo:15.1, hi:20.2},
+                     down:{n:5, upPct:20, median:-6.6, lo:-7.6, hi:-2.0}, flat:null},
+  {name:"Nasdaq 綜合", up:{n:13, upPct:92, median:25.7, lo:18.3, hi:27.8},
+                     down:{n:5, upPct:40, median:-4.6, lo:-13.5, hi:0.3}, flat:null},
+  {name:"道瓊工業", up:{n:13, upPct:92, median:14.9, lo:10.8, hi:17.4},
+                     down:{n:5, upPct:20, median:-3.4, lo:-7.1, hi:-1.8}, flat:null},
+  {name:"費城半導體", up:{n:13, upPct:77, median:36.7, lo:13.6, hi:45.1},
+                     down:{n:5, upPct:0, median:-8.9, lo:-10.2, hi:-2.3}, flat:null}
+];
+/* 美股流年收在年頁專業版下方區塊（render 只在年頁＋專業版時呼叫），
+   年份跟隨年頁所選流年，不再有獨立分頁與自己的年份選擇 */
+function renderUS(){
+  var box=document.getElementById("us");
+  var Y=state.baziYear, yp=yearPillar(Y);
+  var pillars=[{label:"流年", stem:yp.stem, branch:yp.branch, weight:1.0}];
+  var a=analyze(pillars);
+  var months=monthsOfYear(Y);
+  var pillarStr=gz(yp)+"年";
+  var oneline=oneLine(pillarStr+"美股",a,"year");
+  /* 美股區塊自己的分享按鈕分享美股圖卡，不覆蓋右上的台股圖卡 */
+  var usShare={
+    kind:"us", period:"year", version:"full", pillars:pillars, a:a, rest:null,
+    title:"美股流年 · "+Y+" 年 · "+pillarStr,
+    sub:"立春 "+fmtShort(months[0].start)+" 起，至次年立春前 · 只論流年",
+    pillarStr:pillarStr, patLabel:"年內型態",
+    trend:a.trend, dir:a.dir, pattern:patternText(a,"year"), oneline:oneline,
+    hashtags:"#美股 #台股玄學預測",
+    footer:"台股玄學預測 · 美股流年，只論趨勢、不含點數",
+    fileBase:"meigu-"+Y+"年"
+  };
+  var html='<div class="turning-head"><div><h2>美股流年</h2></div>'
+    + '<button type="button" class="share-btn us-share" id="us-share-btn">美股分享圖卡</button></div>';
+  html+='<div class="ctx" style="margin-top:10px"><b>'+Y+" 年 · "+pillarStr+"</b>　立春 "
+      + fmtShort(months[0].start)+" 起，至次年立春前</div>";
+  html+='<div class="verdict"><span class="trend '+trendClass(a.trend,a.dir)+'">'+a.trend+"</span>"
+      + '<span class="arrow '+trendClass(a.trend,a.dir)+'" aria-hidden="true">'+arrowFor(a.dir)+"</span>"
+      + '<span class="pattern">'+patternText(a,"year")+"<small>年內型態</small></span></div>"
+      + '<p class="oneline">'+esc(oneline)+"</p>";
+  /* 五行力量（與專業版論斷相同呈現） */
+  var max=Math.max.apply(null,a.strength);
+  html+='<div class="full"><h3>五行力量</h3><div class="bars">';
+  for (var i=0;i<5;i++){
+    var pct=max>0?Math.round(a.strength[i]/max*100):0;
+    html+='<div class="bar"><span class="name" style="color:'+EL_COLOR[i]+'">'+EL[i]+"</span>"
+        + '<span class="track"><span class="fill" style="display:block;width:'+pct+"%;background:"+EL_COLOR[i]+'"></span></span>'
+        + '<span class="tag">'+strengthTag(a.strength[i],max)+"</span></div>";
+  }
+  html+="</div><p>"+EL_MEANING[a.share.indexOf(Math.max.apply(null,a.share))]+"，為此局主氣。</p>";
+  /* 四大指數歷史同類流年區間 */
+  var groupLabel = a.dir==="up" ? "偏多" : a.dir==="down" ? "偏空" : "震盪";
+  html+="<h3>四大指數歷史同類流年區間</h3>";
+  html+='<div class="us-idx">';
+  US_STATS.forEach(function(idx){
+    var s=idx[a.dir];
+    html+='<div class="us-card"><h4>'+idx.name+"</h4>";
+    if (!s){
+      html+='<p class="empty">2006–2025 年同為震盪的流年樣本僅 2 年，不列區間。</p>';
+    } else {
+      html+='<div class="us-row"><span class="lab">歷史上漲比例</span><span class="val '+a.dir+'">'+s.upPct+"%</span></div>"
+          + '<div class="us-row"><span class="lab">中位漲跌幅</span><span class="val '+a.dir+'">'+fmtPct(s.median)+"</span></div>"
+          + '<div class="us-row"><span class="lab">中間一半區間</span><span class="val '+a.dir+'">'
+          + fmtPct(s.lo)+"～"+fmtPct(s.hi)+"</span></div>";
+    }
+    html+="</div>";
+  });
+  html+="</div>";
+  var sampleN = US_STATS[0][a.dir] ? US_STATS[0][a.dir].n : 2;
+  html+='<p class="turn-note">樣本：2006–2025 年同為'+groupLabel+"的流年共 "+sampleN
+      + " 年（立春為界，指數價格漲跌、不含股息）。歷史統計僅供參考，非點數預測。</p>";
+  /* 未來十年一覽 */
+  var curY=locate(today).baziYear;
+  html+="<h3>未來十年流年一覽</h3>";
+  html+='<div class="months">';
+  for (var fy=curY; fy<curY+10; fy++){
+    var fp=yearPillar(fy);
+    var fa=analyze([{label:"流年", stem:fp.stem, branch:fp.branch, weight:1.0}]);
+    html+='<button type="button" class="month-card" data-us-year="'+fy+'" aria-current="'+(fy===Y)+'">'
+        + '<span class="gz">'+gz(fp)+'年</span> <span class="range">'+fy+" 年</span><br>"
+        + '<span class="tagchip '+trendClass(fa.trend,fa.dir)+'">'+fa.trend+"</span>"
+        + '<span class="range" style="display:block;margin-top:6px">'+esc(patternText(fa,"year"))+"</span>"
+        + "</button>";
+  }
+  html+="</div></div>";
+  html+='<p class="turn-note">回測（2006–2025 完整流年）：方向命中 S&amp;P 500 16/18、Nasdaq 綜合 15/18、'
+      + "道瓊工業 16/18、費城半導體 15/18（震盪／看資金方向 2 年不計）；流月、流日套到美股命中率低於一直猜漲，所以只做流年。"
+      + "校準沿用台股流年、未針對美股重新校準，樣本僅 20 年。玄學論斷僅供參考，非投資建議。</p>";
+  box.innerHTML=html;
+  document.getElementById("us-share-btn").addEventListener("click",function(){
+    openShareCard(usShare);
+  });
+  /* 未來十年卡片點選＝切換年頁流年，台股、美股一起換年 */
+  box.querySelectorAll("[data-us-year]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      state.baziYear=+btn.getAttribute("data-us-year"); render();
+      document.getElementById("us").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+}
+
+/* ---------- 個人流日（專業版） ----------
+   輸入出生年月日時，排個人八字四柱（年以立春、月以節氣為界；
+   子時以午夜分界，23 時仍算國曆當日、0 時起算國曆隔日；
+   不校正真太陽時），以扶抑計分定喜忌：
+   同黨（印星＋比劫）與異黨（食傷＋財星＋官殺）比力量，
+   身弱喜印比、身強喜食傷財官；格局十神作型態註記（財生殺、
+   食傷生財、比劫奪財、殺印相生、官印相生、食神制殺）；
+   調候只在極端寒燥時啟動。每日把大盤趨勢與個人順逆合併論：
+   流日干、支本氣五行，喜各加 1 分、忌各減 1 分，為八字計分；
+   再加紫微四化加成：化祿入本命命宮、財帛宮或田宅宮加 2 分、
+   化忌入本命命宮、財帛宮或田宅宮減 2 分；另以斗君法算流日命宮
+   （流年支起正月逆數生月、順數生時得斗君，順行流月、流日；
+   閏月十五日前作本月、十六日後作下月），化祿入流日財帛宮或
+   流日田宅宮亦加 2 分、化忌入流日財帛宮或流日田宅宮減 2 分。
+   八字計分 −2 到 +2、紫微加成淨 −2 到 +2，總分 −4 到 +4。
+   同一條四化同時符合本命三宮與流日宮位只算一次；化祿、化忌
+   同時計分淨加成為 0，時辰不詳（命宮未定）不加。順逆標籤與
+   四象限結論都用加成後的總分判定。
+   紫微部分取流日四化（祿權科忌全論）落入個人命盤宮位，
+   四化表與命盤排法同作者的紫微排盤口徑（庚干天府化科）。
+   出生資料只存這台裝置的瀏覽器本機，可隨時清除，不上傳。
+   個人流日無法回測，定位為個人參考，非投資建議。 */
+var PERSONAL_KEY="taigu-personal-profile";
+var personalProfile=null, personalEditing=false;
+try {
+  var personalRaw=localStorage.getItem(PERSONAL_KEY);
+  if (personalRaw) personalProfile=JSON.parse(personalRaw);
+} catch (e) { personalProfile=null; }
+function savePersonalProfile(p){
+  personalProfile=p;
+  try {
+    if (p) localStorage.setItem(PERSONAL_KEY,JSON.stringify(p));
+    else localStorage.removeItem(PERSONAL_KEY);
+  } catch (e) {}
+}
+function tenGod(dayStem, otherStem){
+  var dEl=STEM_EL[dayStem], oEl=STEM_EL[otherStem];
+  var same=(dayStem%2)===(otherStem%2);
+  if (oEl===dEl) return same?"比肩":"劫財";
+  if (oEl===(dEl+1)%5) return same?"食神":"傷官";
+  if (oEl===(dEl+2)%5) return same?"偏財":"正財";
+  if (oEl===(dEl+3)%5) return same?"七殺":"正官";
+  return same?"偏印":"正印";
+}
+var GOD_THEME={
+  "比肩":"自我主張與同儕競爭","劫財":"競爭分潤、合夥帳目",
+  "食神":"才華表現與享受","傷官":"表現突破、不喜受束縛",
+  "正財":"穩定收入與務實理財","偏財":"機會財與人脈財",
+  "正官":"工作規範與名位","七殺":"壓力挑戰與果斷行動",
+  "正印":"貴人扶持與休息充電","偏印":"學習思考與偏門機會"
+};
+function hourBranchOf(hour){ return Math.floor(((hour+1)%24)/2); }
+/* 出生四柱：年、月依交節時刻（台北時間）判定；時辰不詳只排年月日三柱 */
+function birthPillars(profile){
+  var p=parseISO(profile.date);
+  var hour=(profile.hour==null?12:profile.hour);
+  var instant=Date.UTC(p.y,p.m-1,p.d,hour-8,0);
+  var best=null;
+  for (var cy=p.y-1; cy<=p.y+1; cy++){
+    for (var i=0;i<12;i++){
+      var t=jieInstant(cy,i);
+      if (t<=instant && (!best || t>best.t)) best={t:t, calYear:cy, jieIdx:i};
+    }
+  }
+  var baziYear=best.jieIdx===11 ? best.calYear-1 : best.calYear;
+  /* 子時以午夜分界：日柱照國曆出生日期，23 時不換日 */
+  var dp=dayPillar(profile.date);
+  var pillars=[
+    {label:"年柱", stem:yearPillar(baziYear).stem, branch:yearPillar(baziYear).branch},
+    {label:"月柱", stem:monthPillar(baziYear,best.jieIdx).stem, branch:monthPillar(baziYear,best.jieIdx).branch},
+    {label:"日柱", stem:dp.stem, branch:dp.branch}
+  ];
+  if (profile.hour!=null){
+    var hb=hourBranchOf(profile.hour);
+    pillars.push({label:"時柱", stem:((dp.stem%5)*2+hb)%10, branch:hb});
+  }
+  return pillars;
+}
+/* 扶抑計分：天干（日主不計）各 1 分，地支本氣月支 3 分、日支 2 分、
+   年支時支 1 分，藏干中氣 0.5 分、餘氣 0.25 分。
+   同黨（生我＋同我）占比過半為身強、未過半為身弱，
+   四成半至五成半之間標中和並註明偏向，喜忌依偏向定。 */
+function personalChart(profile){
+  var pillars=birthPillars(profile);
+  var dayStem=pillars[2].stem, dayEl=STEM_EL[dayStem];
+  var elScore=[0,0,0,0,0];
+  var branchW=[1,3,2,1];
+  pillars.forEach(function(p,i){
+    if (i!==2) elScore[STEM_EL[p.stem]]+=1;
+    elScore[BR_EL[p.branch]]+=branchW[i];
+    HIDDEN[p.branch].forEach(function(h,k){
+      if (k===1) elScore[STEM_EL[h]]+=0.5;
+      else if (k===2) elScore[STEM_EL[h]]+=0.25;
+    });
+  });
+  var total=elScore.reduce(function(a,b){return a+b;},0);
+  var sameParty=elScore[dayEl]+elScore[(dayEl+4)%5];
+  var share=sameParty/total;
+  var strong=share>=0.5;
+  var strengthLabel=share>=0.55?"身強":share<=0.45?"身弱":(strong?"中和偏強":"中和偏弱");
+  var favEls=strong
+    ? [(dayEl+1)%5,(dayEl+2)%5,(dayEl+3)%5]
+    : [(dayEl+4)%5,dayEl];
+  /* 調候：只在極端寒燥啟動。寒局（月令亥子丑、水金過半、火弱）喜火；
+     燥局（月令巳午未、火土過半、水弱）喜水。啟動時該五行改列喜神。 */
+  var monthBranch=pillars[1].branch, tiaoHou=null;
+  var fireShare=elScore[1]/total, waterShare=elScore[4]/total;
+  if ([11,0,1].indexOf(monthBranch)>=0
+      && (elScore[4]+elScore[3])/total>0.5 && fireShare<0.10)
+    tiaoHou={el:1, text:"寒局調候喜火，火改列喜神"};
+  else if ([5,6,7].indexOf(monthBranch)>=0
+      && (elScore[1]+elScore[2])/total>0.55 && waterShare<0.08)
+    tiaoHou={el:4, text:"燥局調候喜水，水改列喜神"};
+  if (tiaoHou && favEls.indexOf(tiaoHou.el)<0) favEls.push(tiaoHou.el);
+  var avoidEls=[0,1,2,3,4].filter(function(e){return favEls.indexOf(e)<0;});
+  return {profile:profile, pillars:pillars, dayStem:dayStem, dayEl:dayEl,
+          elScore:elScore, share:share, strong:strong,
+          strengthLabel:strengthLabel, favEls:favEls, avoidEls:avoidEls,
+          tiaoHou:tiaoHou, ziwei:ziweiChart(profile,pillars)};
+}
+/* ---------- 紫微命盤（定命宮與主星落宮，供流日四化用） ---------- */
+var PALACE_NAMES=["命宮","兄弟","夫妻","子女","財帛","疾厄","遷移","僕役","官祿","田宅","福德","父母"];
+var PALACE_THEME={"命宮":"自身狀態","兄弟":"手足與母親","夫妻":"感情關係","子女":"子女與合作",
+  "財帛":"錢財進出","疾厄":"身體狀況","遷移":"出外與外在機會","僕役":"朋友同事",
+  "官祿":"工作事業","田宅":"家庭房產","福德":"心情與享受","父母":"長輩與文書"};
+var NAYIN=["海中金","爐中火","大林木","路旁土","劍鋒金","山頭火","澗下水","城頭土","白蠟金","楊柳木",
+  "泉中水","屋上土","霹靂火","松柏木","長流水","沙中金","山下火","平地木","壁上土","金箔金",
+  "覆燈火","天河水","大驛土","釵釧金","桑柘木","大溪水","沙中土","天上火","石榴木","大海水"];
+var NAYIN_JU={"水":2,"木":3,"金":4,"土":5,"火":6};
+/* 流日四化表（祿、權、科、忌），庚干天府化科 */
+var SIHUA=[
+  ["廉貞","破軍","武曲","太陽"],["天機","天梁","紫微","太陰"],
+  ["天同","天機","文昌","廉貞"],["太陰","天同","天機","巨門"],
+  ["貪狼","太陰","右弼","天機"],["武曲","貪狼","天梁","文曲"],
+  ["太陽","武曲","天府","天同"],["巨門","太陽","文曲","文昌"],
+  ["天梁","紫微","左輔","武曲"],["破軍","巨門","太陰","貪狼"]
+];
+/* 農曆換算用內建曆表（1900–2100），不靠瀏覽器 Intl 農曆格式：
+   iPhone Safari 的 Intl 農曆輸出格式與桌面瀏覽器不同，舊寫法解析失敗
+   會讓紫微命盤整段算不出來，還誤報「時辰不詳」。
+   每年一值：低 4 位為閏月（0 為無閏），bit16 為閏月 30 天，
+   bit15–bit4 依序為正月至臘月是否 30 天（0 為 29 天）。
+   基準日 1900-01-31 為農曆 1900 年正月初一。 */
+var LUNAR_INFO=[
+  0x4bd8,0x4ae0,0xa570,0x54d5,0xd260,0xd950,0x16554,0x56a0,0x9ad0,0x55d2,0x4ae0,0xa5b6,
+  0xa4d0,0xd250,0x1d255,0xb540,0xd6a0,0x18da3,0x95b0,0x14977,0x4970,0xa4b0,0x1b0b6,0x6a50,
+  0x6d40,0x1ab54,0x2b60,0x9570,0x52f2,0x4970,0x6566,0xd4a0,0xea50,0x16a95,0x5ad0,0x2b60,
+  0x186e3,0x92e0,0x1c8d7,0xc950,0xd4a0,0x1d8a6,0xb550,0x56a0,0x1a5b4,0x25d0,0x92d0,0xd2b2,
+  0xa950,0xb557,0x6ca0,0xb550,0x15355,0x4db0,0x25b0,0x18573,0x52b0,0xa9a8,0xe950,0x6aa0,
+  0xaea6,0xab50,0x4b60,0xaae4,0xa570,0x5260,0xf263,0xd950,0x5b57,0x56a0,0x96d0,0x4dd5,
+  0x4ad0,0xa4d0,0xd4d4,0xd250,0xd558,0xb540,0xb6a0,0x195a6,0x95b0,0x49b0,0xa974,0xa4b0,
+  0xb27a,0x6a50,0x6d40,0x1ad47,0xab60,0x9570,0x4af5,0x4970,0x64b0,0x74a3,0xea50,0x6b58,
+  0x5ac0,0xab60,0x96e5,0x92e0,0xc960,0xd954,0xd4a0,0xda50,0x7552,0x56a0,0xabb7,0x25d0,
+  0x92d0,0xcab5,0xa950,0xb4a0,0xbca4,0xad50,0x55d9,0x4ba0,0xa5b0,0x15176,0x5270,0xa930,
+  0x7954,0x6aa0,0xad50,0x5b52,0x4b60,0xa6e6,0xa4f0,0x5260,0xea65,0xd520,0xdaa0,0x76a3,
+  0x96d0,0x4afb,0x4ad0,0xa4d0,0x1d0b6,0xd250,0xd520,0xdd45,0xb5a0,0x56d0,0x55b2,0x49b0,
+  0xa577,0xa4b0,0xaa50,0x1b255,0x6d20,0xada0,0x14b63,0x9370,0x49f8,0x4970,0x64b0,0x168a6,
+  0xea50,0x6b20,0x1a6c4,0xaae0,0x92e0,0xd2e3,0xc960,0xd557,0xd4a0,0xda50,0x5d55,0x56a0,
+  0xa6d0,0x55d4,0x92d0,0xa9b8,0xa950,0xb4a0,0xb6a6,0xad50,0x55a0,0xaba4,0xa5b0,0x52b0,
+  0xb273,0x6930,0x7337,0x6aa0,0xad50,0x14b55,0x4b60,0xa570,0x54e4,0xd160,0xe968,0xd520,
+  0xdaa0,0x16aa6,0x56d0,0x4ae0,0xa9d4,0xa2d0,0xd150,0xf252,0xd520
+];
+function lunarDateOf(s){
+  var p=parseISO(s);
+  var offset=Math.round((Date.UTC(p.y,p.m-1,p.d)-Date.UTC(1900,0,31))/86400000);
+  if (offset<0) return null;
+  function leapMonth(info){ return info&0xf; }
+  function leapDays(info){ return leapMonth(info)?((info&0x10000)?30:29):0; }
+  function monthDays(info,m){ return (info&(0x8000>>(m-1)))?30:29; }
+  function yearDays(info){
+    var sum=348;
+    for (var i=0x8000;i>0x8;i>>=1) if (info&i) sum++;
+    return sum+leapDays(info);
+  }
+  var year=1900;
+  while (year<=2100){
+    var yd=yearDays(LUNAR_INFO[year-1900]);
+    if (offset<yd) break;
+    offset-=yd; year++;
+  }
+  if (year>2100) return null;
+  var info=LUNAR_INFO[year-1900], lm=leapMonth(info);
+  var month=1, leap=false;
+  while (month<=12){
+    var md=monthDays(info,month);
+    if (offset<md) break;
+    offset-=md;
+    if (month===lm){
+      var ld=leapDays(info);
+      if (offset<ld){ leap=true; break; }
+      offset-=ld;
+    }
+    month++;
+  }
+  return {year:year, month:month, day:offset+1, leap:leap};
+}
+/* 閏月口徑：十五日前作本月、十六日後作下月（本命排盤與流月共用） */
+function effectiveLunarMonth(lunar){
+  return lunar.month+((lunar.leap && lunar.day>15)?1:0);
+}
+function ziweiChart(profile, pillars){
+  if (profile.hour==null) return null;
+  /* 子時以午夜分界：農曆日期照國曆出生日期，23 時不換日 */
+  var lunar=lunarDateOf(profile.date);
+  if (!lunar) return null;
+  var hb=hourBranchOf(profile.hour);
+  var birthMonth=effectiveLunarMonth(lunar);
+  var mingBranch=((2+(birthMonth-1)-hb)%12+12)%12;
+  var shenBranch=(2+(birthMonth-1)+hb)%12;
+  var yearStem=yearPillar(lunar.year).stem;
+  var yinStem=((yearStem%5)*2+2)%10;
+  var mingStem=(yinStem+((mingBranch-2+12)%12))%10;
+  var cycleIdx=0;
+  for (var i=0;i<60;i++) if (i%10===mingStem && i%12===mingBranch) cycleIdx=i;
+  var nayin=NAYIN[Math.floor(cycleIdx/2)];
+  var ju=NAYIN_JU[nayin.charAt(2)];
+  var q=Math.ceil(lunar.day/ju), diff=q*ju-lunar.day;
+  var ziweiBranch=((2+q-1+(diff%2===0?diff:-diff))%12+12)%12;
+  var tianfuBranch=((4-ziweiBranch)%12+12)%12;
+  var stars={};
+  [["紫微",0],["天機",-1],["太陽",-3],["武曲",-4],["天同",-5],["廉貞",-8]].forEach(function(s){
+    stars[s[0]]=((ziweiBranch+s[1])%12+12)%12;
+  });
+  [["天府",0],["太陰",1],["貪狼",2],["巨門",3],["天相",4],["天梁",5],["七殺",6],["破軍",10]].forEach(function(s){
+    stars[s[0]]=(tianfuBranch+s[1])%12;
+  });
+  stars["文昌"]=((10-hb)%12+12)%12;
+  stars["文曲"]=(4+hb)%12;
+  stars["左輔"]=(4+birthMonth-1)%12;
+  stars["右弼"]=((10-(birthMonth-1))%12+12)%12;
+  return {lunar:lunar, birthMonth:birthMonth, hourBranch:hb,
+          mingBranch:mingBranch, mingStem:mingStem,
+          shenBranch:shenBranch, nayin:nayin, ju:ju, stars:stars};
+}
+function palaceNameOf(zw, branch){
+  return PALACE_NAMES[((zw.mingBranch-branch)%12+12)%12];
+}
+/* 流日命宮（斗君法）：流年太歲宮起正月逆數至生月，再起子時順數至
+   生時得斗君（該年正月流月命宮）；流月命宮自斗君順行至當月，
+   流日命宮自流月命宮起初一順行至當日。宮位逆行排：財帛在命宮
+   逆數四宮、田宅逆數九宮。流年以農曆年為界，閏月同十五日分界。 */
+function flowDayPalaces(zw, dateStr){
+  var lunar=lunarDateOf(dateStr);
+  if (!lunar) return null;
+  var yearBranch=yearPillar(lunar.year).branch;
+  var douJun=((yearBranch-(zw.birthMonth-1)+zw.hourBranch)%12+12)%12;
+  var flowMonthBranch=(douJun+effectiveLunarMonth(lunar)-1)%12;
+  var mingBranch=(flowMonthBranch+lunar.day-1)%12;
+  return {lunar:lunar, douJunBranch:douJun, flowMonthBranch:flowMonthBranch,
+          mingBranch:mingBranch,
+          caiBranch:((mingBranch-4)%12+12)%12,
+          tianBranch:((mingBranch-9)%12+12)%12};
+}
+function flowPalaceNameOf(flow, branch){
+  return PALACE_NAMES[((flow.mingBranch-branch)%12+12)%12];
+}
+/* 每日個人論斷：大盤趨勢＋個人順逆＋十神主題＋格局註記＋沖合＋四化 */
+function personalDay(chart, dateStr){
+  var dp=dayPillar(dateStr);
+  var market=analyze(pillarsForDay(dateStr));
+  var rest=restReason(dateStr);
+  var stemEl=STEM_EL[dp.stem], branchEl=BR_EL[dp.branch];
+  function pts(e){ return chart.favEls.indexOf(e)>=0?1:-1; }
+  var baseScore=pts(stemEl)+pts(branchEl);
+  var stemGod=tenGod(chart.dayStem,dp.stem);
+  var branchMainStem=HIDDEN[dp.branch][0];
+  var branchGod=tenGod(chart.dayStem,branchMainStem);
+  var natalStemGods=chart.pillars.filter(function(p,i){return i!==2;})
+    .map(function(p){return tenGod(chart.dayStem,p.stem);});
+  function natalHas(gods){
+    return gods.some(function(g){return natalStemGods.indexOf(g)>=0;});
+  }
+  var isWealth=function(g){return g==="正財"||g==="偏財";};
+  var isOfficer=function(g){return g==="正官"||g==="七殺";};
+  var isSeal=function(g){return g==="正印"||g==="偏印";};
+  var isOutput=function(g){return g==="食神"||g==="傷官";};
+  var isPeer=function(g){return g==="比肩"||g==="劫財";};
+  /* 格局註記：以流日天干十神為主觸發，地支與命局透干為輔 */
+  var notes=[];
+  if (isSeal(stemGod)){
+    if (branchGod==="正官")
+      notes.push({name:"官印相生", text:"印星透干、官星坐支，名位與貴人相生，穩中求進"});
+    else if (branchGod==="七殺" || natalHas(["七殺"]))
+      notes.push({name:"殺印相生", text:"印星化殺，壓力轉為助力，適合扛事與突破"});
+    else if (natalHas(["正官"]))
+      notes.push({name:"官印相生", text:"印星引動命局官星，名位與貴人相生，穩中求進"});
+  }
+  if (((isWealth(stemGod) || isWealth(branchGod))
+        && (isOfficer(stemGod) || isOfficer(branchGod) || natalHas(["正官","七殺"])))
+      && (isWealth(stemGod) || isOfficer(stemGod)))
+    notes.push({name:"財生殺", text:"財星生助官殺，追財先加重壓力，忌衝動加碼"});
+  if (isOutput(stemGod) && (isWealth(branchGod) || natalHas(["正財","偏財"])))
+    notes.push({name:"食傷生財", text:"才華與表現生財，適合主動求財、推出作品"});
+  if (stemGod==="食神" && (branchGod==="七殺" || natalHas(["七殺"])))
+    notes.push({name:"食神制殺", text:"以柔制剛，壓力有解，適合談判與化解衝突"});
+  var hiddenPeer=HIDDEN[dp.branch].some(function(h){
+    return isPeer(tenGod(chart.dayStem,h));
+  });
+  if ((isPeer(stemGod) || hiddenPeer)
+      && (isWealth(stemGod) || isWealth(branchGod) || natalHas(["正財","偏財"])))
+    notes.push({name:"比劫奪財", text:"競爭分潤在暗處，獲利先落袋，合夥帳目算清楚"});
+  /* 沖合命局：流日支對年、月、日、時支 */
+  var relations=[];
+  var pillarRole=["年支（長輩與環境）","月支（工作環境）","日支（自身與感情）","時支（計畫與晚景）"];
+  chart.pillars.forEach(function(p,i){
+    var a=dp.branch, b=p.branch;
+    var key=Math.min(a,b)+"-"+Math.max(a,b);
+    if (a!==b && Math.abs(a-b)===6)
+      relations.push({type:"沖", text:"流日"+BRANCHES[a]+"沖"+pillarRole[i]
+        +"：變動與衝突，"+(i===2?"自身狀態與感情先穩住":"留意該面向的變動")});
+    else if (HE_PAIRS[key])
+      relations.push({type:"合", text:"流日"+BRANCHES[a]+"與"+pillarRole[i]+HE_PAIRS[key]
+        +"：牽絆與合作，承接力道增強"});
+    else if (a===b && SELF_XING[a])
+      relations.push({type:"刑", text:"流日"+BRANCHES[a]+"與"+pillarRole[i]+"自刑：情緒反覆，決定先緩一緩"});
+    else if (XING_PAIRS[key])
+      relations.push({type:"刑", text:"流日"+BRANCHES[a]+"與"+pillarRole[i]+"相刑：摩擦磨人，溝通留餘地"});
+    else {
+      SANHE.forEach(function(g){
+        if (a!==b && g.br.indexOf(a)>=0 && g.br.indexOf(b)>=0){
+          var fav=chart.favEls.indexOf(g.el)>=0;
+          relations.push({type:"半合", text:"流日"+BRANCHES[a]+"與"+BRANCHES[b]
+            +"半合"+EL[g.el]+"局："+EL[g.el]+"氣增強，"
+            +(fav?"正合喜神，是助力":"屬忌神，壓力加重")});
+        }
+      });
+    }
+  });
+  /* 紫微流日四化落宮（本命宮位＋流日宮位） */
+  var sihua=null, flow=null;
+  if (chart.ziwei){
+    flow=flowDayPalaces(chart.ziwei,dateStr);
+    var huaNames=["化祿","化權","化科","化忌"];
+    var huaMeaning=["財祿與機會","掌控與表現","名聲與貴人","糾結與留意"];
+    sihua=SIHUA[dp.stem].map(function(star,i){
+      var branch=chart.ziwei.stars[star];
+      var palace=palaceNameOf(chart.ziwei,branch);
+      var theme=PALACE_THEME[palace];
+      if (palace==="田宅" && i===0) theme="財庫房產";
+      else if (palace==="子女" && i===1) theme="子女、下屬與合作";
+      return {star:star, hua:huaNames[i], palace:palace, branch:branch,
+              flowPalace:flow?flowPalaceNameOf(flow,branch):null,
+              text:theme+"見"+huaMeaning[i], bonus:0};
+    });
+  }
+  /* 紫微四化加成：化祿入本命命宮／財帛宮／田宅宮 +2、
+     化忌入本命命宮／財帛宮／田宅宮 −2；化祿入流日財帛宮／
+     流日田宅宮 +2、化忌入流日財帛宮／流日田宅宮 −2。
+     同一條四化同時符合本命與流日只算一次；化祿、化忌同時
+     計分淨 0；時辰不詳（sihua 為 null）不加。 */
+  var ziweiBonus=0, bonusDetail=[];
+  if (sihua){
+    sihua.forEach(function(s){
+      if (s.hua!=="化祿" && s.hua!=="化忌") return;
+      var natalHit=["命宮","財帛","田宅"].indexOf(s.palace)>=0;
+      var flowHit=(s.flowPalace==="財帛" || s.flowPalace==="田宅");
+      if (!natalHit && !flowHit) return;
+      s.bonus=(s.hua==="化祿")?2:-2;
+      var where;
+      if (natalHit && flowHit)
+        where=s.star+s.hua+"入"+s.palace+"疊流日"+s.flowPalace+"（只算一次）";
+      else if (flowHit)
+        where=s.star+s.hua+"入流日"+s.flowPalace+"（本命"+s.palace+"）";
+      else
+        where=s.star+s.hua+"入"+s.palace;
+      ziweiBonus+=s.bonus;
+      bonusDetail.push({text:where, value:s.bonus});
+    });
+  }
+  var score=baseScore+ziweiBonus;
+  var label=score>0?"順勢":score<0?"逆勢":"中性";
+  var dir=score>0?"up":score<0?"down":"flat";
+  /* 四象限合併結論（用加成後總分） */
+  var conclusion;
+  if (rest)
+    conclusion="本日休市（"+rest+"），個人"+label+"。適合做功課與資金規劃，不急著下決定。";
+  else if (market.dir==="up" && score>0)
+    conclusion="大盤偏多、個人順勢，順勢操作，把握行情。";
+  else if (market.dir==="up" && score===0)
+    conclusion="大盤偏多、個人中性，跟隨大盤，穩健參與。";
+  else if (market.dir==="up")
+    conclusion="大盤偏多、個人逆勢，看得到吃不到，保守為上、不追高。";
+  else if (market.dir==="down" && score>0)
+    conclusion="大盤偏空、個人順勢，逆勢有機會但控倉，精選標的。";
+  else if (market.dir==="down" && score===0)
+    conclusion="大盤偏空、個人中性，減碼觀望，等方向明朗。";
+  else if (market.dir==="down")
+    conclusion="大盤偏空、個人逆勢，兩邊都逆，休息為上。";
+  else if (score>0)
+    conclusion="大盤震盪、個人順勢，可主動選股，區間操作。";
+  else if (score===0)
+    conclusion="大盤震盪、個人中性，區間操作，不追高殺低。";
+  else
+    conclusion="大盤震盪、個人逆勢，少動多看，守成為上。";
+  return {date:dateStr, dp:dp, market:market, rest:rest, score:score,
+          baseScore:baseScore, ziweiBonus:ziweiBonus, bonusDetail:bonusDetail,
+          label:label, dir:dir, stemGod:stemGod, branchGod:branchGod,
+          notes:notes, relations:relations, sihua:sihua, flow:flow,
+          conclusion:conclusion};
+}
+function fmtScore(v){ return (v>0?"+":"")+v; }
+/* 紫微加成明細一行：畫面與分享文字共用 */
+function ziweiBonusText(pd){
+  if (!pd.sihua) return "紫微加成不計（時辰不詳，命宮未定）";
+  if (!pd.bonusDetail.length)
+    return "紫微加成 0（化祿、化忌未入本命命宮／財帛宮／田宅宮，亦未入流日財帛宮／田宅宮）";
+  return "紫微加成 "+fmtScore(pd.ziweiBonus)+"（"
+    + pd.bonusDetail.map(function(b){
+        return b.text+" "+fmtScore(b.value);}).join("、")
+    + (pd.bonusDetail.length>1 && pd.ziweiBonus===0?"，互相抵銷":"")
+    + "）";
+}
+function renderPersonal(){
+  var box=document.getElementById("personal");
+  var head='<div class="turning-head"><div><h2>個人流日</h2>'
+    + '<p class="sub">大盤趨勢 × 個人順逆：以出生四柱扶抑定喜忌，再合紫微流日四化。'
+    + "出生資料只存這台裝置，不上傳，可隨時清除。</p></div></div>";
+  if (!personalProfile || personalEditing){
+    currentShare=null;
+    var pf=personalProfile||{date:"",hour:null,gender:"男"};
+    var hourOpts='<option value=""'+(pf.hour==null?" selected":"")+">時辰不詳</option>";
+    for (var h=0;h<24;h++){
+      hourOpts+='<option value="'+h+'"'+(pf.hour===h?" selected":"")+">"
+        + h+" 時（"+BRANCHES[hourBranchOf(h)]+"時）</option>";
+    }
+    /* 出生日期改年／月／日三個下拉選單，不用原生日期滾輪：
+       iOS 滾輪往回選年份時會跳掉、也很難捲到幾十年前的出生年。 */
+    var bp=/^\d{4}-\d{2}-\d{2}$/.test(pf.date||"")?parseISO(pf.date):null;
+    var thisYear=parseISO(today).y;
+    var yearOpts='<option value=""'+(bp?"":" selected")+'>年份</option>';
+    for (var y=thisYear;y>=1900;y--)
+      yearOpts+='<option value="'+y+'"'+(bp&&bp.y===y?" selected":"")+">"+y+" 年</option>";
+    var monthOpts='<option value=""'+(bp?"":" selected")+'>月份</option>';
+    for (var mo=1;mo<=12;mo++)
+      monthOpts+='<option value="'+mo+'"'+(bp&&bp.m===mo?" selected":"")+">"+mo+" 月</option>";
+    var dayOpts='<option value=""'+(bp?"":" selected")+'>日期</option>';
+    for (var dy=1;dy<=31;dy++)
+      dayOpts+='<option value="'+dy+'"'+(bp&&bp.d===dy?" selected":"")+">"+dy+" 日</option>";
+    box.innerHTML=head
+      + '<form id="pf-form"><div class="pf-form">'
+      + '<div class="pf-field pf-birth"><label for="pf-year">出生日期</label>'
+      + '<div class="pf-ymd">'
+      + '<select id="pf-year" required aria-label="出生年份">'+yearOpts+"</select>"
+      + '<select id="pf-month" required aria-label="出生月份">'+monthOpts+"</select>"
+      + '<select id="pf-day" required aria-label="出生日期">'+dayOpts+"</select>"
+      + "</div></div>"
+      + '<div class="pf-field"><label for="pf-hour">出生時</label>'
+      + '<select id="pf-hour">'+hourOpts+"</select></div>"
+      + '<div class="pf-field"><label for="pf-gender">性別</label>'
+      + '<select id="pf-gender"><option value="男"'+(pf.gender==="男"?" selected":"")+">男</option>"
+      + '<option value="女"'+(pf.gender==="女"?" selected":"")+">女</option></select></div>"
+      + "</div>"
+      + '<p class="turn-note">子時以午夜分界：23 時仍算國曆當日，0 時起算國曆隔日，出生日期照國曆填。年以立春、月以節氣為界，不校正真太陽時。時辰不詳時只排年月日三柱，紫微四化需時辰定命宮，暫不論，紫微加成亦不計。</p>'
+      + '<div class="pf-actions"><button type="submit" class="share-btn">開始論斷</button>'
+      + (personalProfile?'<button type="button" class="btn" id="pf-cancel">取消</button>':"")
+      + "</div></form>";
+    /* 年／月改變時重排日期選項（2 月、30 天月份），已選的日期盡量保留 */
+    var yearSel=document.getElementById("pf-year"),
+        monthSel=document.getElementById("pf-month"),
+        daySel=document.getElementById("pf-day");
+    function syncDays(){
+      var yv=+yearSel.value, mv=+monthSel.value;
+      var maxDay=(yv&&mv)?new Date(Date.UTC(yv,mv,0)).getUTCDate():31;
+      var cur=daySel.value;
+      var opts='<option value=""'+(cur?"":" selected")+'>日期</option>';
+      for (var d=1;d<=maxDay;d++)
+        opts+='<option value="'+d+'"'+(+cur===d?" selected":"")+">"+d+" 日</option>";
+      daySel.innerHTML=opts;
+      if (cur&&+cur>maxDay) daySel.value=String(maxDay);
+    }
+    yearSel.addEventListener("change",syncDays);
+    monthSel.addEventListener("change",syncDays);
+    syncDays();
+    document.getElementById("pf-form").addEventListener("submit",function(e){
+      e.preventDefault();
+      if (!yearSel.value||!monthSel.value||!daySel.value) return;
+      var dateVal=iso(+yearSel.value,+monthSel.value,+daySel.value);
+      var hourVal=document.getElementById("pf-hour").value;
+      savePersonalProfile({
+        date:dateVal,
+        hour:hourVal===""?null:+hourVal,
+        gender:document.getElementById("pf-gender").value
+      });
+      personalEditing=false;
+      render();
+    });
+    var cancelBtn=document.getElementById("pf-cancel");
+    if (cancelBtn) cancelBtn.addEventListener("click",function(){
+      personalEditing=false; render();
+    });
+    return;
+  }
+  var chart=personalChart(personalProfile);
+  var pd=personalDay(chart,state.personalDate);
+  /* 右上「分享圖卡」分享個人流日圖卡，不含出生資料 */
+  currentShare={
+    kind:"personal", version:"full",
+    title:"個人流日 · "+fmtDate(pd.date),
+    sub:gz(pd.dp)+"日 · 大盤"+(pd.rest?"本日無交易":pd.market.trend)+" · 個人"+pd.label,
+    pd:pd, chart:chart,
+    fileBase:"geren-liuri-"+pd.date
+  };
+  var html=head;
+  /* 日期選擇固定兩列，評分卡緊接在下，一進頁面就看得到評比分；
+     命盤四柱移到評分與大盤之後，不再把分數推到畫面外 */
+  html+='<div class="pd-controls">'
+      + '<div class="pd-date-row"><label for="pd-date">論斷日期</label>'
+      + '<input type="date" id="pd-date" aria-label="論斷日期" value="'+state.personalDate+'">'
+      + '<span class="pd-hint">休市日照論個人順逆</span></div>'
+      + '<div class="pd-nav">'
+      + '<button type="button" class="btn" id="pd-prev" aria-label="前一日">‹ 前一日</button>'
+      + '<button type="button" class="btn" id="pd-today"'
+      + (state.personalDate===today?" disabled":"")+">今天</button>"
+      + '<button type="button" class="btn" id="pd-next" aria-label="後一日">後一日 ›</button>'
+      + "</div></div>";
+  html+='<div class="ctx" style="margin-top:12px"><span class="nowrap"><b>'
+      + fmtDate(pd.date)+'</b></span>　<span class="nowrap">'
+      + gz(pd.dp)+"日（"+STEMS[pd.dp.stem]+EL[STEM_EL[pd.dp.stem]]
+      + " · "+BRANCHES[pd.dp.branch]+EL[BR_EL[pd.dp.branch]]+"）</span></div>";
+  /* 個人順逆評分卡：總分大字＋八字／紫微拆分＋-4..+4 刻度 */
+  var scorePct=(Math.max(-4,Math.min(4,pd.score))+4)/8;
+  html+='<div class="score-hero '+pd.dir+'" role="img" aria-label="個人順逆評分 '
+      + fmtScore(pd.score)+" 分，個人"+pd.label+'">'
+      + '<div class="score-top"><div>'
+      + '<div class="score-lab">個人順逆評分</div>'
+      + '<div class="score-main"><span class="score-word">個人'+pd.label+"</span>"
+      + '<span class="score-num">'+fmtScore(pd.score)+"</span></div></div>"
+      + '<div class="score-break">'
+      + '<span class="score-chip">八字 <b>'+fmtScore(pd.baseScore)+"</b></span>"
+      + '<span class="score-chip">紫微加成 <b>'
+      + (pd.sihua?fmtScore(pd.ziweiBonus):"不計")+"</b></span>"
+      + "</div></div>"
+      + '<div class="score-scale" aria-hidden="true"><span class="score-zero"></span>'
+      + '<span class="score-marker" style="left:calc(10px + (100% - 20px) * '
+      + scorePct+')"></span></div>'
+      + '<div class="score-ticks" aria-hidden="true"><span>-4 逆勢</span>'
+      + "<span>0 中性</span><span>+4 順勢</span></div>"
+      + '<p class="oneline">'+esc(pd.conclusion)+"</p></div>";
+  /* 大盤 × 計分明細 */
+  html+='<div class="pd-grid">'
+      + '<div class="pd-card"><div class="lab">大盤趨勢</div>'
+      + (pd.rest
+          ? '<div class="big rest">本日無交易</div><div class="sub2">'+esc(pd.rest)
+            +"，下一個交易日 "+fmtDate(nextTradingDay(pd.date))+"</div>"
+          : '<div class="big '+trendClass(pd.market.trend,pd.market.dir)+'">'+pd.market.trend+" "+arrowFor(pd.market.dir)+"</div>"
+            + '<div class="sub2">盤中型態：'+esc(patternText(pd.market,"day"))+"</div>")
+      + "</div>"
+      + '<div class="pd-card"><div class="lab">計分明細</div>'
+      + '<div class="sub2" style="margin-top:6px">八字計分 '+fmtScore(pd.baseScore)+'：流日干支本氣'
+      + STEMS[pd.dp.stem]+EL[STEM_EL[pd.dp.stem]]
+      + (chart.favEls.indexOf(STEM_EL[pd.dp.stem])>=0?"（喜）":"（忌）")
+      + "、"+BRANCHES[pd.dp.branch]+EL[BR_EL[pd.dp.branch]]
+      + (chart.favEls.indexOf(BR_EL[pd.dp.branch])>=0?"（喜）":"（忌）")
+      + "，喜加 1 分、忌減 1 分</div>"
+      + '<div class="sub2">'+esc(ziweiBonusText(pd))+"</div></div></div>";
+  /* 個人命盤 */
+  html+='<div class="profile-bar"><span class="who">個人命盤</span>'
+      + '<span class="sub" style="margin:0">日主'+STEMS[chart.dayStem]+EL[chart.dayEl]
+      + " · "+chart.strengthLabel
+      + " · 大運"+(((chart.pillars[0].stem%2===0)===(personalProfile.gender==="男"))?"順行":"逆行")
+      + "</span><span class=\"spacer\"></span>"
+      + '<span class="profile-actions">'
+      + '<button type="button" class="btn" id="pf-edit">修改資料</button>'
+      + '<button type="button" class="btn" id="pf-clear">清除資料</button></span></div>';
+  var cls=chart.pillars.length===4?"four":"three";
+  html+='<div class="pillars '+cls+'" style="margin-top:10px">';
+  chart.pillars.forEach(function(p){
+    var hid=HIDDEN[p.branch].map(function(h){return STEMS[h]+EL[STEM_EL[h]];}).join("、");
+    html+='<div class="pillar"><div class="lab">'+p.label+'</div><div class="gz">'+gz(p)+"</div>"
+        + '<div class="el">'+(p.label==="日柱"?"日主":tenGod(chart.dayStem,p.stem))
+        + " · "+EL[STEM_EL[p.stem]]+EL[BR_EL[p.branch]]+"</div>"
+        + '<div class="hidden">藏干 '+hid+"</div></div>";
+  });
+  html+="</div>";
+  html+='<p class="fav-line">扶抑定喜忌：<span class="fav">喜 '
+      + chart.favEls.map(function(e){return EL[e];}).join("、")
+      + '</span>　<span class="avoid">忌 '
+      + chart.avoidEls.map(function(e){return EL[e];}).join("、")+"</span>"
+      + (chart.tiaoHou?"　（"+chart.tiaoHou.text+"）":"")
+      + (chart.ziwei?"　命宮"+gz({stem:chart.ziwei.mingStem,branch:chart.ziwei.mingBranch})
+          +"，"+chart.ziwei.nayin+"、"+["","水二局","木三局","金四局","土五局","火六局"][chart.ziwei.ju-1]
+          +"，身宮在"+palaceNameOf(chart.ziwei,chart.ziwei.shenBranch):"")
+      + "</p>";
+  html+='<div class="full">';
+  html+="<h3>十神主題</h3><p>流日天干"+STEMS[pd.dp.stem]+"為<b>"+pd.stemGod+"</b>（"
+      + GOD_THEME[pd.stemGod]+"），地支"+BRANCHES[pd.dp.branch]+"本氣為<b>"
+      + pd.branchGod+"</b>（"+GOD_THEME[pd.branchGod]+"）。</p>";
+  html+="<h3>格局註記</h3>";
+  if (pd.notes.length)
+    html+="<ul>"+pd.notes.map(function(n){
+      return "<li><b>"+n.name+"</b>　"+esc(n.text)+"</li>";}).join("")+"</ul>";
+  else
+    html+="<p>本日未觸發財生殺、食傷生財、比劫奪財、殺印相生、官印相生、食神制殺等格局型態，以喜忌順逆為主。</p>";
+  html+="<h3>沖合命局</h3>";
+  if (pd.relations.length)
+    html+="<ul>"+pd.relations.map(function(r){
+      return "<li><b>"+r.type+"</b>　"+esc(r.text)+"</li>";}).join("")+"</ul>";
+  else
+    html+="<p>流日支與命局四支無沖、無合、無刑、無半合，氣勢平穩。</p>";
+  html+="<h3>紫微流日四化</h3>";
+  if (pd.sihua){
+    if (pd.flow)
+      html+='<p class="turn-note" style="margin:0 0 4px">流日命宮在'
+        + BRANCHES[pd.flow.mingBranch]+"宮（疊本命"
+        + palaceNameOf(chart.ziwei,pd.flow.mingBranch)
+        + "），流日財帛宮在"+BRANCHES[pd.flow.caiBranch]
+        + "宮（疊本命"+palaceNameOf(chart.ziwei,pd.flow.caiBranch)
+        + "）、流日田宅宮在"+BRANCHES[pd.flow.tianBranch]
+        + "宮（疊本命"+palaceNameOf(chart.ziwei,pd.flow.tianBranch)
+        + "）。</p>";
+    html+='<div class="sihua-list">'+pd.sihua.map(function(s){
+      var cls2=s.hua==="化祿"?"hua-lu":s.hua==="化忌"?"hua-ji":"";
+      return '<div class="sihua-item"><b>'+s.star+'<span class="'+cls2+'">'+s.hua
+        + "</span>入"+s.palace+"</b><small>"+esc(s.text)
+        + (s.flowPalace?"，流日"+s.flowPalace:"")
+        + (s.bonus?"，順逆分加成 "+fmtScore(s.bonus):"")
+        + "</small></div>";
+    }).join("")+"</div>";
+  } else {
+    html+="<p>"+(personalProfile.hour==null
+      ? "時辰不詳，命宮未定，紫微流日四化暫不論，紫微加成亦不計；補上出生時即可顯示。"
+      : "出生日期超出農曆換算範圍（1900–2100），紫微流日四化暫不論，紫微加成亦不計。")
+      +"</p>";
+  }
+  html+="</div>";
+  html+='<p class="turn-note">玄學論斷僅供參考，非投資建議。</p>';
+  box.innerHTML=html;
+  document.getElementById("pf-edit").addEventListener("click",function(){
+    personalEditing=true; render();
+  });
+  document.getElementById("pf-clear").addEventListener("click",function(){
+    savePersonalProfile(null);
+    personalEditing=false;
+    render();
+  });
+  var dateInput=document.getElementById("pd-date");
+  dateInput.addEventListener("change",function(){
+    if (!dateInput.value) return;
+    state.personalDate=dateInput.value; render();
+  });
+  document.getElementById("pd-prev").addEventListener("click",function(){
+    state.personalDate=addDays(state.personalDate,-1); render();
+  });
+  document.getElementById("pd-next").addEventListener("click",function(){
+    state.personalDate=addDays(state.personalDate,1); render();
+  });
+  var todayBtn=document.getElementById("pd-today");
+  if (todayBtn) todayBtn.addEventListener("click",function(){
+    state.personalDate=today; render();
+  });
+}
+
+/* ---------- 分享圖卡 ----------
+   入口為標題右上的小按鈕。論斷（年／月／日皆可）畫成 1080×1350 直式 PNG，
+   Threads／IG 通用。簡易版圖卡含趨勢、型態、一句話、型態示意與干支；
+   專業版再多五行力量。轉折日曆分頁則分享日曆圖卡（順勢／小心排行＋
+   熱力月曆，90 天畫布自動拉長）。圖卡固定淺色版面，不隨系統深色模式變色，
+   分享出去在任何背景都看得清。分享走系統分享（支援檔案時），
+   否則下載 PNG；貼文文字可一併複製。下載 PNG 是真實連結（blob URL
+   ＋download 屬性），不用程式模擬點擊 data URL——App 內嵌網頁會把
+   模擬點擊直接擋掉、按了沒反應。手機觸控裝置的下載改走系統分享
+   存圖（分享面板選「儲存影像」），分享不可用或被擋時開全螢幕大圖
+   長按儲存，保證按下去一定有下文；桌面瀏覽器則照常下載檔案。 */
+var currentShare=null, activeShare=null, shareBlob=null, shareDataUrl=null, shareFile=null, shareLastFocus=null;
+var shareObjectUrl=null;
+var SHARE_COLORS={ink:"#1b2027",muted:"#5d6672",line:"#dde1e6",panel2:"#f6f7f8",
+  accent:"#b8351f",gold:"#9a6b1e",up:"#c0392b",down:"#0e7a4f",flat:"#8a6d1f",rest:"#7a828c",
+  upStrong:"#a52a1c",upSoft:"#cd5f4c",downSoft:"#2f8a64",downStrong:"#085c3a"};
+var SHARE_EL_COLORS=["#2e8b57","#c0392b","#b07d2b","#8d99a6","#2b6cb0"];
+function shareDirColor(dir){ return SHARE_COLORS[dir]||SHARE_COLORS.flat; }
+/* 圖卡標籤顏色與頁面同口徑分級（簡易版圖卡趨勢大字亦然） */
+function shareTrendColor(trend, dir){
+  var map={"up-strong":SHARE_COLORS.upStrong,"up-soft":SHARE_COLORS.upSoft,
+           "down-soft":SHARE_COLORS.downSoft,"down-strong":SHARE_COLORS.downStrong};
+  return map[trendClass(trend,dir)] || shareDirColor(dir);
+}
+function rr(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function fitFont(ctx,text,weight,size,family,maxW){
+  var s=size;
+  ctx.font=weight+" "+s+"px "+family;
+  while (s>20 && ctx.measureText(text).width>maxW){
+    s-=4; ctx.font=weight+" "+s+"px "+family;
+  }
+  return s;
+}
+function wrapLines(ctx,text,maxW){
+  var lines=[], line="";
+  text.split("").forEach(function(ch){
+    if (line && ctx.measureText(line+ch).width>maxW){ lines.push(line); line=ch; }
+    else line+=ch;
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+function drawSmooth(ctx,pts){
+  ctx.beginPath();
+  ctx.moveTo(pts[0][0],pts[0][1]);
+  for (var i=1;i<pts.length-1;i++){
+    var mx=(pts[i][0]+pts[i+1][0])/2, my=(pts[i][1]+pts[i+1][1])/2;
+    ctx.quadraticCurveTo(pts[i][0],pts[i][1],mx,my);
+  }
+  ctx.lineTo(pts[pts.length-1][0],pts[pts.length-1][1]);
+  ctx.stroke();
+}
+function turningCaption(d){
+  function fmtList(list){
+    return list.map(function(r){
+      var p=parseISO(r.date);
+      return p.m+"/"+p.d+"（週"+WD[weekday(r.date)]+"）"+gz(dayPillar(r.date))+"日（"+r.a.trend+"）";
+    }).join("、");
+  }
+  var lines=["【台股玄學預測】關鍵轉折日曆",
+    "自 "+fmtShort(d.anchor)+" 起 "+d.nDays+" 天（至 "+fmtShort(d.end)+"）",
+    "順勢日："+fmtList(d.strongest),
+    "小心日："+fmtList(d.weakest),
+    "顏色為期間內相對強弱，不是漲跌保證。",
+    "玄學預測僅供參考。非投資建議。",
+    "https://ajhsu0820.github.io/taigu-xuanxue/",
+    "#台股 #台股玄學預測"];
+  return lines.join("\n");
+}
+function personalCaption(d){
+  var pd=d.pd;
+  var lines=["【台股玄學預測】個人流日",
+    fmtDate(pd.date)+" "+gz(pd.dp)+"日",
+    "大盤："+(pd.rest?"本日無交易（"+pd.rest+"）":pd.market.trend+"，"+patternText(pd.market,"day")),
+    "個人："+pd.label+" "+fmtScore(pd.score)
+      +"（八字 "+fmtScore(pd.baseScore)+"，"+pd.stemGod+"日，"+GOD_THEME[pd.stemGod]+"）",
+    ziweiBonusText(pd),
+    pd.conclusion];
+  if (pd.notes.length)
+    lines.push("格局："+pd.notes.map(function(n){return n.name;}).join("、"));
+  if (pd.sihua)
+    lines.push("紫微四化："+pd.sihua.map(function(s){
+      return s.star+s.hua+"入"+s.palace
+        +(s.flowPalace?"（流日"+s.flowPalace+"）":"");}).join("、"));
+  lines.push("玄學預測僅供參考。非投資建議。");
+  lines.push("https://ajhsu0820.github.io/taigu-xuanxue/");
+  lines.push("#台股 #台股玄學預測");
+  return lines.join("\n");
+}
+function shareCaption(d){
+  if (d.kind==="turning") return turningCaption(d);
+  if (d.kind==="personal") return personalCaption(d);
+  var lines=["【台股玄學預測】"+d.title, d.sub,
+    "趨勢："+d.trend+(d.rest?"":" "+arrowFor(d.dir)),
+    d.patLabel+"："+d.pattern];
+  if (!d.rest) lines.push(d.oneline);
+  lines.push("玄學預測僅供參考。非投資建議。");
+  lines.push("https://ajhsu0820.github.io/taigu-xuanxue/");
+  lines.push(d.hashtags||"#台股 #台股玄學預測");
+  return lines.join("\n");
+}
+/* 轉折日曆圖卡版面：30 天維持 1080×1350；90 天格子多，畫布自動拉長，
+   排行與熱力月曆都完整呈現，不裁切 */
+function turningLayout(d){
+  var firstWd=(weekday(d.anchor)+6)%7;
+  var rows=Math.ceil((firstWd+d.days.length)/7);
+  var rankRowH=d.nDays<=30?56:52, rankGap=8;
+  var rankTop=340;
+  var rankBottom=rankTop+5*rankRowH+4*rankGap;
+  var gridTop=rankBottom+52, cellGap=d.nDays<=30?6:5;
+  var H, cellH;
+  if (d.nDays<=30){
+    H=1350;
+    cellH=Math.min(78,Math.floor((H-178-gridTop-(rows-1)*cellGap)/rows));
+  } else {
+    cellH=62;
+    H=gridTop+rows*cellH+(rows-1)*cellGap+178;
+  }
+  return {firstWd:firstWd, rows:rows, rankRowH:rankRowH, rankGap:rankGap,
+          rankTop:rankTop, gridTop:gridTop, cellGap:cellGap, cellH:cellH, H:H};
+}
+function drawTurningCard(d){
+  var W=1080,PAD=72,CW=W-PAD*2;
+  var L=turningLayout(d), H=L.H;
+  var SERIF='"Noto Serif TC","Songti TC",serif';
+  var SANS='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+  var canvas=document.createElement("canvas");
+  canvas.width=W; canvas.height=H;
+  var ctx=canvas.getContext("2d");
+  var C=SHARE_COLORS;
+  ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,W,H);
+  SHARE_EL_COLORS.forEach(function(c,i){
+    ctx.fillStyle=c; ctx.fillRect(i*(W/5),0,W/5,16);
+  });
+  ctx.fillStyle="rgba(184,53,31,0.05)";
+  ctx.font='900 340px '+SERIF; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText("卦",W-170,330);
+  /* 頁首：印章＋名稱＋版本（與論斷圖卡相同） */
+  ctx.fillStyle=C.accent; rr(ctx,PAD,58,76,76,14); ctx.fill();
+  ctx.fillStyle="#ffffff"; ctx.font='900 46px '+SERIF;
+  ctx.fillText("卦",PAD+38,98);
+  ctx.fillStyle=C.ink; ctx.textAlign="left";
+  ctx.font='900 48px '+SERIF;
+  ctx.fillText("台股玄學預測",PAD+96,98);
+  ctx.fillStyle=C.panel2; rr(ctx,W-PAD-150,70,150,52,26); ctx.fill();
+  ctx.strokeStyle=C.line; ctx.lineWidth=2; rr(ctx,W-PAD-150,70,150,52,26); ctx.stroke();
+  ctx.fillStyle=C.muted; ctx.font='700 30px '+SANS; ctx.textAlign="center";
+  ctx.fillText("專業版",W-PAD-75,97);
+  /* 標題、範圍 */
+  ctx.textAlign="left"; ctx.textBaseline="alphabetic";
+  ctx.fillStyle=C.ink; ctx.font='900 62px '+SERIF;
+  ctx.fillText("關鍵轉折日曆",PAD,212);
+  ctx.fillStyle=C.muted; ctx.font='500 33px '+SANS;
+  ctx.fillText("自 "+fmtShort(d.anchor)+" 起 "+d.nDays+" 天（至 "+fmtShort(d.end)+"）",PAD,258);
+  ctx.strokeStyle=C.line; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(PAD,284); ctx.lineTo(W-PAD,284); ctx.stroke();
+  /* 順勢／小心排行（左右兩欄） */
+  var colW=(CW-24)/2;
+  function rankCol(list,x,heading,color){
+    ctx.fillStyle=color; ctx.font='900 37px '+SERIF;
+    ctx.fillText(heading,x,324);
+    list.forEach(function(r,idx){
+      var y=L.rankTop+idx*(L.rankRowH+L.rankGap);
+      ctx.fillStyle=heatBg(r.pct); rr(ctx,x,y,colW,L.rankRowH,14); ctx.fill();
+      ctx.strokeStyle=C.line; ctx.lineWidth=1.5; rr(ctx,x,y,colW,L.rankRowH,14); ctx.stroke();
+      var cy=y+L.rankRowH/2;
+      ctx.fillStyle="#ffffff"; ctx.beginPath(); ctx.arc(x+34,cy,19,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle=C.line; ctx.stroke();
+      ctx.fillStyle=C.ink; ctx.font='900 28px '+SERIF; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText(String(idx+1),x+34,cy+1);
+      ctx.textAlign="left"; ctx.textBaseline="alphabetic";
+      /* 趨勢標籤（右） */
+      ctx.font='700 27px '+SANS;
+      var chipW=ctx.measureText(r.a.trend).width+30;
+      ctx.fillStyle="#ffffff"; rr(ctx,x+colW-chipW-12,cy-21,chipW,42,21); ctx.fill();
+      ctx.fillStyle=shareTrendColor(r.a.trend,r.a.dir); ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText(r.a.trend,x+colW-chipW/2-12,cy+1);
+      ctx.textAlign="left"; ctx.textBaseline="alphabetic";
+      var p=parseISO(r.date), mainW=colW-chipW-84;
+      ctx.fillStyle=C.ink;
+      fitFont(ctx,p.m+"/"+p.d+"（週"+WD[weekday(r.date)]+"）"+gz(dayPillar(r.date))+"日","700",30,SANS,mainW);
+      ctx.fillText(p.m+"/"+p.d+"（週"+WD[weekday(r.date)]+"）"+gz(dayPillar(r.date))+"日",x+66,y+L.rankRowH/2-2);
+      ctx.fillStyle=C.muted;
+      fitFont(ctx,patternText(r.a,"day"),"500",23,SANS,mainW);
+      ctx.fillText(patternText(r.a,"day"),x+66,y+L.rankRowH/2+22);
+    });
+  }
+  rankCol(d.strongest,PAD,"順勢日 · 最強勢",C.up);
+  rankCol(d.weakest,PAD+colW+24,"小心日 · 相對弱勢",C.down);
+  /* 熱力月曆 */
+  var cellW=(CW-6*L.cellGap)/7;
+  ctx.fillStyle=C.muted; ctx.font='700 27px '+SANS; ctx.textAlign="center";
+  "一二三四五六日".split("").forEach(function(w,i){
+    ctx.fillText(w,PAD+i*(cellW+L.cellGap)+cellW/2,L.gridTop-15);
+  });
+  ctx.textAlign="left";
+  d.days.forEach(function(r,idx){
+    var pos=L.firstWd+idx, col=pos%7, row=Math.floor(pos/7);
+    var x=PAD+col*(cellW+L.cellGap), y=L.gridTop+row*(L.cellH+L.cellGap);
+    var p=parseISO(r.date), dp=dayPillar(r.date);
+    var label=(idx===0||p.d===1) ? p.m+"/"+p.d : String(p.d);
+    ctx.fillStyle=r.rest?"#eceef0":heatBg(r.pct);
+    rr(ctx,x,y,cellW,L.cellH,12); ctx.fill();
+    ctx.strokeStyle=C.line; ctx.lineWidth=1.5; rr(ctx,x,y,cellW,L.cellH,12); ctx.stroke();
+    ctx.fillStyle=r.rest?C.muted:C.ink; ctx.font='700 26px '+SANS;
+    ctx.fillText(label,x+10,y+30);
+    var badge=d.strongSet[r.date]?"強":d.weakSet[r.date]?"弱":null;
+    if (badge){
+      ctx.font='800 21px '+SANS;
+      var bw=ctx.measureText(badge).width+14;
+      ctx.fillStyle="#ffffff"; rr(ctx,x+cellW-bw-6,y+6,bw,26,13); ctx.fill();
+      ctx.strokeStyle=C.line; ctx.lineWidth=1.5; rr(ctx,x+cellW-bw-6,y+6,bw,26,13); ctx.stroke();
+      ctx.fillStyle=badge==="強"?C.up:C.down; ctx.textAlign="center";
+      ctx.fillText(badge,x+cellW-bw/2-6,y+26);
+      ctx.textAlign="left";
+    }
+    ctx.fillStyle=C.muted; ctx.font='600 25px '+SERIF;
+    ctx.fillText(gz(dp),x+10,y+L.cellH-10);
+    ctx.textAlign="right"; ctx.font='700 25px '+SANS;
+    if (r.rest){
+      ctx.fillStyle=C.rest; ctx.fillText("休",x+cellW-10,y+L.cellH-10);
+    } else {
+      ctx.fillStyle=shareTrendColor(r.a.trend,r.a.dir);
+      ctx.fillText(shortTrend(r.a.trend),x+cellW-10,y+L.cellH-10);
+    }
+    ctx.textAlign="left";
+  });
+  /* 圖例與註記 */
+  var ly=H-146;
+  ctx.font='500 26px '+SANS;
+  var lx=PAD;
+  [["rgba(192,57,43,.44)","相對強勢"],["rgba(176,125,43,.35)","強弱中段"],
+   ["rgba(14,122,79,.42)","相對弱勢"],["#eceef0","本日無交易"]].forEach(function(it){
+    ctx.fillStyle=it[0]; rr(ctx,lx,ly-22,26,26,6); ctx.fill();
+    ctx.fillStyle=C.muted; ctx.fillText(it[1],lx+34,ly);
+    lx+=34+ctx.measureText(it[1]).width+30;
+  });
+  ctx.fillStyle=C.muted; ctx.fillText("「強／弱」為排行前五日",lx,ly);
+  var note="顏色為期間內相對強弱，綠色不等於看空，不是漲跌保證。";
+  fitFont(ctx,note,"500",27,SANS,CW);
+  ctx.fillStyle=C.muted; ctx.fillText(note,PAD,H-104);
+  /* 頁尾（與論斷圖卡相同） */
+  ctx.strokeStyle=C.line; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(PAD,H-82); ctx.lineTo(W-PAD,H-82); ctx.stroke();
+  ctx.fillStyle=C.muted; ctx.font='500 28px '+SANS; ctx.textAlign="center";
+  ctx.fillText("台股玄學預測 · 流年／流月／流日三層干支，只論趨勢、不含點數",W/2,H-44);
+  ctx.font='500 25px '+SANS;
+  ctx.fillText("玄學預測僅供參考。非投資建議。",W/2,H-14);
+  ctx.textAlign="left";
+  return canvas;
+}
+/* 個人流日圖卡：大盤 × 個人順逆＋結論＋十神主題＋四化，不含出生資料 */
+function drawPersonalCard(d){
+  var W=1080,H=1350,PAD=72,CW=W-PAD*2;
+  var SERIF='"Noto Serif TC","Songti TC",serif';
+  var SANS='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+  var canvas=document.createElement("canvas");
+  canvas.width=W; canvas.height=H;
+  var ctx=canvas.getContext("2d");
+  var C=SHARE_COLORS, pd=d.pd;
+  ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,W,H);
+  SHARE_EL_COLORS.forEach(function(c,i){
+    ctx.fillStyle=c; ctx.fillRect(i*(W/5),0,W/5,16);
+  });
+  ctx.fillStyle="rgba(184,53,31,0.05)";
+  ctx.font='900 340px '+SERIF; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText("卦",W-170,330);
+  ctx.fillStyle=C.accent; rr(ctx,PAD,58,76,76,14); ctx.fill();
+  ctx.fillStyle="#ffffff"; ctx.font='900 46px '+SERIF;
+  ctx.fillText("卦",PAD+38,98);
+  ctx.fillStyle=C.ink; ctx.textAlign="left";
+  ctx.font='900 48px '+SERIF;
+  ctx.fillText("台股玄學預測",PAD+96,98);
+  ctx.fillStyle=C.panel2; rr(ctx,W-PAD-150,70,150,52,26); ctx.fill();
+  ctx.strokeStyle=C.line; ctx.lineWidth=2; rr(ctx,W-PAD-150,70,150,52,26); ctx.stroke();
+  ctx.fillStyle=C.muted; ctx.font='700 30px '+SANS; ctx.textAlign="center";
+  ctx.fillText("專業版",W-PAD-75,97);
+  ctx.textAlign="left"; ctx.textBaseline="alphabetic";
+  ctx.fillStyle=C.ink; fitFont(ctx,d.title,"700",44,SANS,CW);
+  ctx.fillText(d.title,PAD,192);
+  ctx.fillStyle=C.muted; fitFont(ctx,d.sub,"500",35,SANS,CW);
+  ctx.fillText(d.sub,PAD,242);
+  ctx.strokeStyle=C.line; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(PAD,270); ctx.lineTo(W-PAD,270); ctx.stroke();
+  /* 大盤 × 個人 兩卡 */
+  var cardY=302, cardH=216, colW=(CW-24)/2;
+  function pdCard(x,lab,big,color,sub){
+    ctx.fillStyle=C.panel2; rr(ctx,x,cardY,colW,cardH,20); ctx.fill();
+    ctx.strokeStyle=C.line; ctx.lineWidth=2; rr(ctx,x,cardY,colW,cardH,20); ctx.stroke();
+    ctx.fillStyle=C.muted; ctx.font='700 30px '+SANS;
+    ctx.fillText(lab,x+30,cardY+52);
+    ctx.fillStyle=color;
+    fitFont(ctx,big,"900",76,SERIF,colW-60);
+    ctx.fillText(big,x+30,cardY+140);
+    ctx.fillStyle=C.muted;
+    fitFont(ctx,sub,"500",29,SANS,colW-60);
+    ctx.fillText(sub,x+30,cardY+188);
+  }
+  pdCard(PAD,"大盤趨勢",
+    pd.rest?"本日無交易":pd.market.trend+" "+arrowFor(pd.market.dir),
+    pd.rest?C.rest:shareTrendColor(pd.market.trend,pd.market.dir),
+    pd.rest?pd.rest:"盤中型態："+patternText(pd.market,"day"));
+  pdCard(PAD+colW+24,"個人順逆",
+    pd.label+" "+fmtScore(pd.score),
+    shareDirColor(pd.dir),
+    "八字 "+fmtScore(pd.baseScore)+" · 紫微加成 "
+      +(pd.sihua?fmtScore(pd.ziweiBonus):"不計"));
+  /* 合併結論 */
+  ctx.fillStyle=C.panel2; rr(ctx,PAD,548,CW,150,20); ctx.fill();
+  ctx.fillStyle=C.ink; ctx.font='700 40px '+SERIF;
+  var lines=wrapLines(ctx,pd.conclusion,CW-64).slice(0,2);
+  ctx.textBaseline="middle";
+  lines.forEach(function(line,i){
+    ctx.fillText(line,PAD+32,548+75+(i-(lines.length-1)/2)*58);
+  });
+  ctx.textBaseline="alphabetic";
+  /* 十神主題與格局 */
+  var y=772;
+  ctx.fillStyle=C.muted; ctx.font='700 31px '+SANS;
+  ctx.fillText("十神主題",PAD,y);
+  ctx.fillStyle=C.ink;
+  fitFont(ctx,pd.stemGod+"日 · "+GOD_THEME[pd.stemGod],"700",38,SANS,CW-170);
+  ctx.fillText(pd.stemGod+"日 · "+GOD_THEME[pd.stemGod],PAD+160,y);
+  y+=66;
+  ctx.fillStyle=C.muted; ctx.font='700 31px '+SANS;
+  ctx.fillText("格局註記",PAD,y);
+  ctx.fillStyle=C.ink;
+  var noteText=pd.notes.length
+    ? pd.notes.map(function(n){return n.name;}).join("、")
+    : "未觸發特定格局";
+  fitFont(ctx,noteText,"700",38,SANS,CW-170);
+  ctx.fillText(noteText,PAD+160,y);
+  /* 紫微流日四化 */
+  y+=84;
+  ctx.fillStyle=C.muted; ctx.font='700 31px '+SANS;
+  ctx.fillText("紫微流日四化",PAD,y);
+  if (pd.sihua){
+    pd.sihua.forEach(function(s,i){
+      var cx=PAD+(i%2)*(colW+24), cy=y+26+Math.floor(i/2)*104;
+      ctx.fillStyle="#ffffff"; rr(ctx,cx,cy,colW,88,16); ctx.fill();
+      ctx.strokeStyle=C.line; ctx.lineWidth=2; rr(ctx,cx,cy,colW,88,16); ctx.stroke();
+      ctx.fillStyle=C.ink; ctx.font='900 37px '+SERIF;
+      ctx.fillText(s.star+s.hua+"入"+s.palace,cx+26,cy+56);
+    });
+  } else {
+    ctx.fillStyle=C.ink; ctx.font='500 34px '+SANS;
+    ctx.fillText("時辰不詳，命宮未定，暫不論",PAD+220,y);
+  }
+  /* 頁尾 */
+  ctx.strokeStyle=C.line; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(PAD,1268); ctx.lineTo(W-PAD,1268); ctx.stroke();
+  ctx.fillStyle=C.muted; ctx.font='500 28px '+SANS; ctx.textAlign="center";
+  ctx.fillText("台股玄學預測 · 個人流日，大盤趨勢 × 個人順逆",W/2,1306);
+  ctx.font='500 25px '+SANS;
+  ctx.fillText("玄學預測僅供參考。非投資建議。",W/2,1338);
+  ctx.textAlign="left";
+  return canvas;
+}
+function drawShareCard(d){
+  if (d.kind==="turning") return drawTurningCard(d);
+  if (d.kind==="personal") return drawPersonalCard(d);
+  var W=1080,H=1350,PAD=72,CW=W-PAD*2;
+  var SERIF='"Noto Serif TC","Songti TC",serif';
+  var SANS='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+  var canvas=document.createElement("canvas");
+  canvas.width=W; canvas.height=H;
+  var ctx=canvas.getContext("2d");
+  var C=SHARE_COLORS, a=d.a;
+  ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,W,H);
+  /* 頂部五行色帶 */
+  SHARE_EL_COLORS.forEach(function(c,i){
+    ctx.fillStyle=c; ctx.fillRect(i*(W/5),0,W/5,16);
+  });
+  /* 淡色卦字浮水印 */
+  ctx.fillStyle="rgba(184,53,31,0.05)";
+  ctx.font='900 340px '+SERIF; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText("卦",W-170,330);
+  /* 頁首：印章＋名稱＋版本 */
+  ctx.fillStyle=C.accent; rr(ctx,PAD,58,76,76,14); ctx.fill();
+  ctx.fillStyle="#ffffff"; ctx.font='900 46px '+SERIF;
+  ctx.fillText("卦",PAD+38,98);
+  ctx.fillStyle=C.ink; ctx.textAlign="left";
+  ctx.font='900 48px '+SERIF;
+  ctx.fillText("台股玄學預測",PAD+96,98);
+  var verText=d.version==="full"?"專業版":"簡易版";
+  ctx.fillStyle=C.panel2; rr(ctx,W-PAD-150,70,150,52,26); ctx.fill();
+  ctx.strokeStyle=C.line; ctx.lineWidth=2; rr(ctx,W-PAD-150,70,150,52,26); ctx.stroke();
+  ctx.fillStyle=C.muted; ctx.font='700 30px '+SANS; ctx.textAlign="center";
+  ctx.fillText(verText,W-PAD-75,97);
+  /* 日期與干支 */
+  ctx.textAlign="left"; ctx.textBaseline="alphabetic";
+  ctx.fillStyle=C.ink; fitFont(ctx,d.title,"700",42,SANS,CW);
+  ctx.fillText(d.title,PAD,190);
+  ctx.fillStyle=C.muted; fitFont(ctx,d.sub,"500",35,SANS,CW);
+  ctx.fillText(d.sub,PAD,240);
+  ctx.strokeStyle=C.line; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(PAD,268); ctx.lineTo(W-PAD,268); ctx.stroke();
+  /* 趨勢大字＋箭頭 */
+  var trendColor=shareTrendColor(d.trend,d.dir);
+  ctx.fillStyle=trendColor;
+  fitFont(ctx,d.trend,"900",132,SERIF,CW-110);
+  ctx.fillText(d.trend,PAD,398);
+  if (!d.rest){
+    var tw=ctx.measureText(d.trend).width;
+    ctx.font='900 68px '+SANS;
+    ctx.fillText(arrowFor(d.dir),PAD+tw+26,398);
+  }
+  /* 型態 */
+  ctx.fillStyle=C.muted; ctx.font='700 32px '+SANS;
+  var lab=d.patLabel+"｜";
+  ctx.fillText(lab,PAD,464);
+  var labW=ctx.measureText(lab).width;
+  ctx.fillStyle=C.ink;
+  fitFont(ctx,d.pattern,"700",48,SANS,CW-labW);
+  ctx.fillText(d.pattern,PAD+labW,464);
+  /* 一句話 */
+  ctx.fillStyle=C.panel2; rr(ctx,PAD,496,CW,140,20); ctx.fill();
+  ctx.fillStyle=C.ink; ctx.font='700 39px '+SERIF;
+  var lines=wrapLines(ctx,d.oneline,CW-64).slice(0,2);
+  ctx.textBaseline="middle";
+  lines.forEach(function(line,i){
+    ctx.fillText(line,PAD+32,496+70+(i-(lines.length-1)/2)*56);
+  });
+  ctx.textBaseline="alphabetic";
+  /* 型態示意圖 */
+  var chartY=664, chartH=288;
+  ctx.fillStyle="#ffffff"; rr(ctx,PAD,chartY,CW,chartH,20); ctx.fill();
+  ctx.strokeStyle=C.line; ctx.lineWidth=2; rr(ctx,PAD,chartY,CW,chartH,20); ctx.stroke();
+  var chartTitle=d.period==="day"?"盤中型態示意":d.period==="month"?"月內型態示意":"年內型態示意";
+  ctx.fillStyle=C.muted; ctx.font='700 30px '+SANS;
+  ctx.fillText(chartTitle,PAD+28,chartY+44);
+  ctx.textAlign="right"; ctx.font='500 26px '+SANS;
+  ctx.fillText("無點數刻度",W-PAD-28,chartY+44);
+  ctx.textAlign="left";
+  var X0=PAD+78, X1=W-PAD-28, midY=chartY+164, scaleY=92;
+  function px(t){ return X0+(X1-X0)*t; }
+  function py(level){ return midY-scaleY*level; }
+  ctx.strokeStyle=C.line; ctx.lineWidth=2; ctx.setLineDash([8,8]);
+  ctx.beginPath(); ctx.moveTo(X0,midY); ctx.lineTo(X1,midY); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.font='700 28px '+SANS;
+  ctx.fillStyle=C.up; ctx.fillText("偏多",PAD+22,py(0.72));
+  ctx.fillStyle=C.down; ctx.fillText("偏空",PAD+22,py(-0.72)+10);
+  ctx.fillStyle=C.muted; ctx.font='500 24px '+SANS;
+  ctx.fillText("分界",PAD+22,midY+8);
+  ctx.lineCap="round"; ctx.lineJoin="round";
+  if (d.rest){
+    ctx.strokeStyle=C.rest; ctx.lineWidth=6; ctx.setLineDash([14,12]);
+    ctx.beginPath(); ctx.moveTo(X0,midY); ctx.lineTo(X1,midY); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle=C.rest; ctx.font='700 40px '+SANS; ctx.textAlign="center";
+    ctx.fillText("本日無交易",(X0+X1)/2,midY-34);
+    ctx.textAlign="left";
+  } else {
+    var key=patternKey(a,d.period);
+    var shape=baseShape(key,d.period);
+    var pts=shape.map(function(p){ return [px(p[0]),py(p[1])]; });
+    var lineColor=(key==="capital"||key==="earth_stuck"||key==="volatile_flat")?C.flat
+      :(key==="earth_press"?C.down:trendColor);
+    ctx.strokeStyle=lineColor; ctx.lineWidth=7;
+    drawSmooth(ctx,pts);
+    if (key==="capital"){
+      var bx=pts[pts.length-1][0], by=pts[pts.length-1][1];
+      ctx.lineWidth=5; ctx.setLineDash([12,10]);
+      ctx.strokeStyle=C.up;
+      drawSmooth(ctx,[[bx,by],[px(0.79),py(0.34)],[X1,py(0.68)]]);
+      ctx.strokeStyle=C.down;
+      drawSmooth(ctx,[[bx,by],[px(0.79),py(-0.34)],[X1,py(-0.68)]]);
+      ctx.setLineDash([]);
+      ctx.font='700 28px '+SANS; ctx.textAlign="right";
+      ctx.fillStyle=C.up; ctx.fillText("資金流入",X1,py(0.68)-18);
+      ctx.fillStyle=C.down; ctx.fillText("資金流出",X1,py(-0.68)+38);
+      ctx.textAlign="left";
+    } else {
+      ctx.fillStyle=lineColor;
+      [pts[0],pts[pts.length-1]].forEach(function(p){
+        ctx.beginPath(); ctx.arc(p[0],p[1],10,0,Math.PI*2); ctx.fill();
+      });
+    }
+    if (a.ziWuMonth && key!=="capital"){
+      var minLevel=Math.min.apply(null,shape.map(function(p){return p[1];}));
+      if (minLevel>-0.60){
+        ctx.strokeStyle=C.down; ctx.lineWidth=5; ctx.setLineDash([11,9]);
+        drawSmooth(ctx,[[px(0.30),py(levelAt(shape,0.30))],[px(0.40),py(-0.36)],[px(0.54),py(levelAt(shape,0.54))]]);
+        ctx.setLineDash([]);
+        ctx.fillStyle=C.down; ctx.font='700 28px '+SANS; ctx.textAlign="center";
+        ctx.fillText("探底風險",px(0.40),py(-0.36)+42);
+        ctx.textAlign="left";
+      }
+    }
+  }
+  var xLabels=d.period==="day"?["開盤","盤中","收盤"]
+    :d.period==="month"?["月初","月中","月末"]:["年初","年中","年末"];
+  ctx.fillStyle=C.muted; ctx.font='500 27px '+SANS; ctx.textAlign="center";
+  ctx.fillText(xLabels[0],X0,chartY+chartH-18);
+  ctx.fillText(xLabels[1],(X0+X1)/2,chartY+chartH-18);
+  ctx.fillText(xLabels[2],X1,chartY+chartH-18);
+  ctx.textAlign="left";
+  /* 干支柱 */
+  var pillarY=980, pillarH=132, n=d.pillars.length, gap=16;
+  var boxW=n===1?340:(CW-(n-1)*gap)/n;
+  var startX=n===1?(W-boxW)/2:PAD;
+  d.pillars.forEach(function(p,i){
+    var x=startX+i*(boxW+gap);
+    ctx.fillStyle=C.panel2; rr(ctx,x,pillarY,boxW,pillarH,18); ctx.fill();
+    ctx.strokeStyle=C.line; ctx.lineWidth=2; rr(ctx,x,pillarY,boxW,pillarH,18); ctx.stroke();
+    ctx.textAlign="center";
+    ctx.fillStyle=C.muted; ctx.font='700 28px '+SANS;
+    ctx.fillText(p.label.split("").join(" "),x+boxW/2,pillarY+40);
+    ctx.fillStyle=C.ink; ctx.font='900 60px '+SERIF;
+    ctx.fillText(gz(p),x+boxW/2,pillarY+102);
+  });
+  ctx.textAlign="left";
+  /* 專業版：五行力量；簡易版：主氣一行 */
+  if (d.version==="full"){
+    var maxS=Math.max.apply(null,a.strength);
+    for (var i=0;i<5;i++){
+      var cx=PAD+CW*(i+0.5)/5;
+      ctx.textAlign="center";
+      ctx.fillStyle=SHARE_EL_COLORS[i]; ctx.font='900 40px '+SERIF;
+      ctx.fillText(EL[i],cx,1172);
+      ctx.fillStyle=C.line; rr(ctx,cx-62,1186,124,14,7); ctx.fill();
+      ctx.fillStyle=SHARE_EL_COLORS[i];
+      rr(ctx,cx-62,1186,Math.max(14,124*(maxS>0?a.strength[i]/maxS:0)),14,7); ctx.fill();
+      ctx.fillStyle=C.muted; ctx.font='700 25px '+SANS;
+      ctx.fillText(strengthTag(a.strength[i],maxS),cx,1236);
+    }
+    ctx.textAlign="left";
+  } else {
+    ctx.fillStyle=C.muted; ctx.font='500 33px '+SANS; ctx.textAlign="center";
+    ctx.fillText(d.rest?"休市日不論趨勢":"主氣："+dominantNote(a)+"　·　只論趨勢、不含點數",W/2,1196);
+    ctx.textAlign="left";
+  }
+  /* 頁尾 */
+  ctx.strokeStyle=C.line; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(PAD,1268); ctx.lineTo(W-PAD,1268); ctx.stroke();
+  ctx.fillStyle=C.muted; ctx.font='500 28px '+SANS; ctx.textAlign="center";
+  ctx.fillText(d.footer||"台股玄學預測 · 流年／流月／流日三層干支，只論趨勢、不含點數",W/2,1306);
+  ctx.font='500 25px '+SANS;
+  ctx.fillText("玄學預測僅供參考。非投資建議。",W/2,1338);
+  ctx.textAlign="left";
+  return canvas;
+}
+function setShareStatus(msg){
+  document.getElementById("share-status").textContent=msg||"";
+}
+/* data 省略時分享目前頁面圖卡（currentShare）；美股區塊傳入自己的圖卡 */
+function openShareCard(data){
+  var d=data||currentShare;
+  if (!d) return;
+  activeShare=d;
+  shareLastFocus=document.activeElement;
+  var modal=document.getElementById("share-modal");
+  var loading=document.getElementById("share-loading");
+  var preview=document.getElementById("share-preview");
+  var nativeBtn=document.getElementById("share-native");
+  var downloadBtn=document.getElementById("share-download");
+  document.getElementById("share-caption").value=shareCaption(d);
+  document.getElementById("share-sub").textContent=d.kind==="turning"
+    ? "順勢日／小心日排行＋熱力月曆，直式圖片，Threads 合用"+(d.nDays>30?"（90 天圖卡較長）":"")+"。"
+    : d.kind==="us"
+    ? "美股流年圖卡，直式圖片，Threads／IG 都合用，含五行力量。"
+    : d.kind==="personal"
+    ? "個人流日圖卡，直式圖片，Threads／IG 都合用，不含出生資料。"
+    : "直式圖片，Threads／IG 都合用。專業版圖卡會多五行力量。";
+  loading.style.aspectRatio=d.kind==="turning" ? "1080 / "+turningLayout(d).H : "4 / 5";
+  setShareStatus("");
+  modal.hidden=false;
+  loading.hidden=false; preview.hidden=true;
+  nativeBtn.hidden=true;
+  downloadBtn.removeAttribute("href");
+  downloadBtn.setAttribute("aria-disabled","true");
+  document.getElementById("share-copy-img").disabled=true;
+  document.getElementById("share-save").hidden=true;
+  if (shareObjectUrl){ URL.revokeObjectURL(shareObjectUrl); shareObjectUrl=null; }
+  shareBlob=null; shareDataUrl=null; shareFile=null;
+  document.getElementById("share-close").focus();
+  var fontsReady=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+  fontsReady.then(function(){
+    var canvas=drawShareCard(d);
+    canvas.toBlob(function(blob){
+      if (!blob){ loading.textContent="圖卡產生失敗，請再試一次。"; return; }
+      shareBlob=blob;
+      shareDataUrl=canvas.toDataURL("image/png");
+      preview.src=shareDataUrl;
+      preview.alt=d.kind==="turning"
+        ? "分享圖卡預覽：關鍵轉折日曆，自 "+fmtShort(d.anchor)+" 起 "+d.nDays+" 天"
+        : d.kind==="personal"
+        ? "分享圖卡預覽："+d.title+"，"+d.sub
+        : "分享圖卡預覽："+d.title+"，趨勢"+d.trend+"，"+d.pattern;
+      loading.hidden=true; preview.hidden=false;
+      shareObjectUrl=URL.createObjectURL(blob);
+      downloadBtn.href=shareObjectUrl;
+      downloadBtn.download=d.fileBase+".png";
+      downloadBtn.setAttribute("aria-disabled","false");
+      document.getElementById("share-copy-img").disabled=false;
+      try {
+        shareFile=new File([blob],d.fileBase+".png",{type:"image/png"});
+        if (navigator.canShare&&navigator.canShare({files:[shareFile]}))
+          nativeBtn.hidden=false;
+      } catch (e) { shareFile=null; }
+    },"image/png");
+  });
+}
+function closeShareCard(){
+  document.getElementById("share-save").hidden=true;
+  document.getElementById("share-modal").hidden=true;
+  if (shareLastFocus&&shareLastFocus.focus) shareLastFocus.focus();
+}
+/* 手機存圖備援畫面：大圖長按儲存，按下載一定進得來 */
+function openShareSave(){
+  if (!shareDataUrl) return;
+  document.getElementById("share-save-img").src=shareDataUrl;
+  document.getElementById("share-save").hidden=false;
+  document.getElementById("share-save-close").focus();
+}
+function closeShareSave(){
+  document.getElementById("share-save").hidden=true;
+  document.getElementById("share-download").focus();
+}
+document.getElementById("btn-share-top").addEventListener("click",function(){ openShareCard(); });
+document.getElementById("share-close").addEventListener("click",closeShareCard);
+document.getElementById("share-modal").addEventListener("click",function(e){
+  if (e.target===this) closeShareCard();
+});
+document.addEventListener("keydown",function(e){
+  if (e.key!=="Escape") return;
+  if (!document.getElementById("share-save").hidden) closeShareSave();
+  else if (!document.getElementById("share-modal").hidden) closeShareCard();
+});
+document.getElementById("share-save-close").addEventListener("click",closeShareSave);
+document.getElementById("share-native").addEventListener("click",function(){
+  if (!shareFile||!activeShare) return;
+  navigator.share({files:[shareFile],title:"台股玄學預測",
+    text:shareCaption(activeShare)}).then(function(){
+    setShareStatus("已開啟分享。");
+  }).catch(function(err){
+    if (err&&err.name==="AbortError") return;
+    openShareSave();
+  });
+});
+document.getElementById("share-download").addEventListener("click",function(e){
+  if (!shareDataUrl||!activeShare||this.getAttribute("aria-disabled")==="true"){
+    e.preventDefault();
+    setShareStatus("圖卡產生中，請稍候再下載。");
+    return;
+  }
+  var isTouch=(window.matchMedia&&window.matchMedia("(pointer: coarse)").matches)
+    || "ontouchstart" in window;
+  if (!isTouch){
+    /* 桌面：不攔截，真實連結直接下載 PNG 檔案 */
+    setShareStatus("已送出下載。");
+    return;
+  }
+  /* 手機：App 內嵌網頁常擋下載連結，改走系統分享存圖；
+     分享不可用或被擋時開大圖長按儲存，不讓按鈕按了沒反應 */
+  e.preventDefault();
+  if (shareFile&&navigator.share&&navigator.canShare
+      &&navigator.canShare({files:[shareFile]})){
+    navigator.share({files:[shareFile],title:"台股玄學預測"}).then(function(){
+      setShareStatus("已開啟分享，選「儲存影像」即可存到相簿。");
+    }).catch(function(err){
+      if (err&&err.name==="AbortError") return;
+      openShareSave();
+    });
+  } else {
+    openShareSave();
+  }
+});
+document.getElementById("share-copy-img").addEventListener("click",function(){
+  if (!shareBlob) return;
+  function blocked(){
+    setShareStatus("複製圖片被擋：長按上方預覽圖，選「儲存圖片」或「分享」。");
+  }
+  try {
+    if (!navigator.clipboard||!navigator.clipboard.write||typeof ClipboardItem==="undefined"){
+      blocked(); return;
+    }
+    navigator.clipboard.write([new ClipboardItem({"image/png":shareBlob})])
+      .then(function(){ setShareStatus("圖片已複製，貼到 Threads／IG 即可。"); })
+      .catch(blocked);
+  } catch (e) { blocked(); }
+});
+document.getElementById("share-copy").addEventListener("click",function(){
+  var ta=document.getElementById("share-caption");
+  function done(){ setShareStatus("貼文文字已複製，貼到 Threads 即可。"); }
+  function fallback(){
+    ta.focus(); ta.select();
+    try {
+      if (document.execCommand("copy")) done();
+      else setShareStatus("複製未完成，請長按文字手動複製。");
+    } catch (e) { setShareStatus("複製未完成，請長按文字手動複製。"); }
+  }
+  if (navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(ta.value).then(done).catch(fallback);
+  else fallback();
+});
+
+function render(){
+  /* 關鍵轉折日曆、個人流日獨立分頁：與年／月／日並排，入口僅專業版顯示；
+     進入分頁時只顯示該分頁本身（控制項在分頁內），
+     論斷、傾向線與探索區隱藏。美股流年收在年頁專業版下方區塊，
+     年份跟隨年頁選擇，簡易版與其他頁不顯示 */
+  var inTurning = state.mode==="turning";
+  var inPersonal = state.mode==="personal";
+  var inTab = inTurning || inPersonal;
+  var showUS = state.mode==="year" && state.version==="full";
+  ["year","month","day","turning","personal"].forEach(function(m){
+    document.getElementById("mode-"+m).setAttribute("aria-pressed", state.mode===m?"true":"false");
+  });
+  document.getElementById("mode-turning").hidden = state.version!=="full";
+  document.getElementById("mode-personal").hidden = state.version!=="full";
+  document.getElementById("ver-brief").setAttribute("aria-pressed", state.version==="brief"?"true":"false");
+  document.getElementById("ver-full").setAttribute("aria-pressed", state.version==="full"?"true":"false");
+  document.getElementById("picker").hidden = inTab;
+  document.getElementById("result").hidden = inTab;
+  document.getElementById("chart").hidden = inTab;
+  document.getElementById("explore").hidden = inTab;
+  document.getElementById("turning").hidden = !inTurning;
+  document.getElementById("us").hidden = !showUS;
+  document.getElementById("personal").hidden = !inPersonal;
+  if (inTurning){
+    renderTurning();
+  } else if (inPersonal){
+    renderPersonal();
+  } else {
+    renderPicker();
+    renderResult();
+    renderChart();
+    renderExplore();
+    if (showUS) renderUS();
+  }
+}
+["year","month","day","turning","personal"].forEach(function(m){
+  document.getElementById("mode-"+m).addEventListener("click",function(){
+    if ((m==="turning"||m==="personal")
+        && state.mode!=="turning" && state.mode!=="personal")
+      state.prevMode=state.mode;
+    state.mode=m;
+    if (m==="day") syncDateToMonth();
+    render();
+  });
+});
+document.getElementById("ver-brief").addEventListener("click",function(){
+  state.version="brief";
+  if (state.mode==="turning"||state.mode==="personal") state.mode=state.prevMode||"day";
+  render();
+});
+document.getElementById("ver-full").addEventListener("click",function(){ state.version="full"; render(); });
+
+document.getElementById("foot").innerHTML =
+  "論斷方法：流年、流月、流日三層干支，依五行生剋與地支沖合論趨勢與型態，只論趨勢、不含點數。年以立春、月以節氣為界，休市依證交所公告。專業版個人流日以出生四柱扶抑喜忌合紫微流日四化論個人順逆，出生資料只存本機。玄學預測僅供參考。非投資建議。"
+  + '　<button type="button" class="foot-link" id="foot-backtest" aria-expanded="false" aria-controls="backtest">回測透明：歷年命中率攤開看</button>';
+document.getElementById("foot-backtest").addEventListener("click",function(){
+  var box=document.getElementById("backtest");
+  box.hidden=!box.hidden;
+  this.setAttribute("aria-expanded", box.hidden?"false":"true");
+  if (!box.hidden) box.scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("backtest-close").addEventListener("click",function(){
+  document.getElementById("backtest").hidden=true;
+  var link=document.getElementById("foot-backtest");
+  link.setAttribute("aria-expanded","false");
+  link.focus();
+});
+render();
+</script>
+</body>
+</html>
